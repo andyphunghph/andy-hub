@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Andy Threads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#0f0f0f;--mute:#8a8a8a;--mute2:#6b6b6b;--line:#ededed;--line2:#e3e3e3;--bg:#fafafa;--heart:#ff3040}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,system-ui,sans-serif;color:var(--ink);font-size:15px}
+a{color:var(--ink);text-decoration:none}
+button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+svg{display:block}
+.shell{display:flex;align-items:flex-start;min-height:100vh}
+.rail{flex:0 0 76px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 0;position:sticky;top:0;height:100vh}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;margin-bottom:28px;border:0;cursor:pointer}
+.navb{width:56px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:0;background:none;cursor:pointer;color:#9a9a9a}
+.navb:hover{background:#f0f0f0}.navb.on{color:var(--ink)}.navb.plus{background:#f2f2f2}
+.rail .grow{flex:1}
+main{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:14px 16px 80px}
+.top{width:100%;max-width:660px;display:flex;align-items:center;justify-content:space-between;padding:6px 4px 14px}
+.top h1{margin:0;font-size:15px;font-weight:700}
+.sync{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute2);border:0;background:none;cursor:pointer;min-width:90px;justify-content:flex-end}
+.dot{width:8px;height:8px;border-radius:50%;background:#2e9e5b}.dot.busy{background:#e0a100}.dot.err{background:#d33}
+.back{width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.panel{width:100%;max-width:660px;background:#fff;border:1px solid var(--line2);border-radius:24px;overflow:hidden}
+.panel+.panel{margin-top:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.chip{border:1px solid #dedede;background:#fff;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:500;cursor:pointer}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.quick{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;border-left:0;border-right:0;border-top:0;background:#fff;text-align:left}
+.quick span.ph{flex:1;color:var(--mute);font-size:15px}
+.btn-o{border:1px solid #d6d6d6;background:#fff;border-radius:10px;padding:7px 16px;font-weight:600;font-size:14px;cursor:pointer}
+.btn{border:0;background:var(--ink);color:#fff;border-radius:12px;padding:10px 20px;font-weight:600;font-size:14px;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.btn-d{border:1px solid #f0c4c8;background:#fff;color:#b3261e;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.av{flex:0 0 40px;width:40px;height:40px;border-radius:50%;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;background:#2f2f2f;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.s{flex-basis:36px;width:36px;height:36px;font-size:13px}.av.xs{flex-basis:24px;width:24px;height:24px;font-size:10px}
+.post{display:flex;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);cursor:pointer}
+.post:hover{background:#fcfcfc}.post:last-child{border-bottom:0}
+.pcol{flex:1;min-width:0}
+.ph{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.who{font-weight:600}.sep{color:#9a9a9a}.fold{font-weight:500;color:#555}
+.badge{font-size:12px;border-radius:6px;padding:1px 7px}
+.b-mail{color:#4f6d8f;background:#eef3f8}.b-note{color:#6b5a8f;background:#f2eff8}.b-lesson{color:#8a6420;background:#f8f2e6}.b-read{color:#4f7a4a;background:#eef5ec}
+.time{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.subj{font-size:13px;color:var(--mute);margin-top:2px}
+.ttl{font-weight:600;margin-top:6px}
+.md{line-height:1.5;margin-top:6px;overflow-wrap:anywhere}
+.md p{margin:0 0 6px}.md ul,.md ol{margin:2px 0 6px;padding-left:22px}.md h3,.md h4{font-size:15px;margin:8px 0 4px}
+.md code{background:#f3f3f3;border-radius:4px;padding:0 4px;font-size:13px}
+.md blockquote{margin:6px 0;padding-left:12px;border-left:3px solid var(--line2);color:#444}
+.clip{max-height:9.5em;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+.acts{display:flex;gap:4px;margin:10px 0 0 -8px;align-items:center}
+.act{display:flex;align-items:center;gap:6px;border:0;background:none;padding:6px 8px;border-radius:99px;cursor:pointer;font-size:13px;color:#555}
+.act:hover{background:#f2f2f2}.act.liked{color:var(--heart)}
+.lastc{display:flex;gap:10px;margin-top:8px;padding:10px 12px;background:#f6f6f6;border-radius:12px;font-size:14px;line-height:1.45}
+.meta{display:flex;gap:18px;margin-top:8px;font-size:14px;color:#444}
+.bar{height:6px;background:#eee;border-radius:99px;margin-top:8px;overflow:hidden}.bar>div{height:100%;background:#4f7a4a}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pill{font-size:12px;border:1px solid var(--line2);border-radius:99px;padding:3px 10px}
+.empty{padding:40px 20px;text-align:center;color:var(--mute)}
+.cm{display:flex;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.reply{display:flex;gap:12px;padding:16px 22px 20px;align-items:flex-start}
+.reply textarea,.field textarea,.field input,.field select{width:100%;border:1px solid var(--line2);border-radius:12px;padding:9px 12px;line-height:1.45;resize:vertical;background:#fff}
+.field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute2)}
+.field input:focus,.field textarea:focus,.reply textarea:focus,.search:focus{outline:none;border-color:var(--ink)}
+.search{width:100%;border:1px solid var(--line2);border-radius:14px;padding:12px 16px;font-size:15px;background:#fff}
+/* modal */
+.mask{position:fixed;inset:0;background:rgba(15,15,15,.55);display:flex;flex-direction:column;align-items:center;padding:56px 16px;overflow-y:auto;z-index:20}
+.mhead{width:100%;max-width:640px;display:flex;align-items:center;justify-content:space-between;color:#fff;padding:0 6px 12px}
+.mhead button{border:0;background:none;color:#fff;cursor:pointer;font-size:15px}
+.mbox{width:100%;max-width:640px;background:#fff;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.mbody{display:flex;gap:12px;padding:18px 20px 8px}
+.mcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row .field{flex:1 1 150px}
+.mfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px 18px;flex-wrap:wrap}
+.lock{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute2)}
+.err{color:#b3261e;font-size:13px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{border:1px solid #ececec;border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--mute2)}
+.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.ptab{border:0;border-bottom:2px solid transparent;background:none;padding:12px 0;font-size:14px;color:var(--mute);cursor:pointer}.ptab.on{border-bottom-color:var(--ink);color:var(--ink);font-weight:600}
+.bigav{width:96px;height:96px;border-radius:50%;background:#2f2f2f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;overflow:hidden}
+.bigav img{width:100%;height:100%;object-fit:cover}
+.setup{max-width:620px;margin:60px auto;padding:0 16px}
+.setup .panel{padding:26px}
+.setup ol{padding-left:20px;line-height:1.6}
+.setup code{background:#f3f3f3;border-radius:5px;padding:1px 6px;font-size:13px;word-break:break-all}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;z-index:30;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.menu{position:relative}
+.menu-pop{position:absolute;right:0;top:34px;background:#fff;border:1px solid var(--line2);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.1);padding:6px;z-index:5;min-width:150px}
+.menu-pop button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px}.menu-pop button:hover{background:#f3f3f3}
+.keep{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:700px){
+ .shell{flex-direction:column}.rail{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:6px;z-index:10}
+ .logo,.rail .grow{display:none}.toast{bottom:84px}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.keep{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+/* ============================================================
+   Andy Threads — trang web riêng đọc/ghi vault Obsidian trên Dropbox.
+   Không có máy chủ: trình duyệt gọi thẳng Dropbox API (OAuth PKCE).
+   Không chứa dữ liệu hay khóa nào trong mã: App key, thư mục vault,
+   mã đăng nhập đều lưu trong trình duyệt (localStorage) của bạn.
+   Định dạng file giống hệt hệ thống trong Obsidian (00 Andy/...).
+   ============================================================ */
+const LS = {
+  get: k => { try { return localStorage.getItem("at." + k); } catch { return null; } },
+  set: (k, v) => { try { v == null ? localStorage.removeItem("at." + k) : localStorage.setItem("at." + k, v); } catch {} },
+};
+const DIRS = { mail: "00 Andy/Email MIVN", note: "00 Andy/Kho ghi chú", lesson: "00 Andy/Bài học", read: "00 Andy/Đọc sách" };
+const CONTACTS = "00 Andy/Danh bạ email.md";
+const SYS = "99 Lưu trữ & Hệ thống/90 Hệ thống";
+const KIND_LABEL = { mail: "Email MIVN", note: "Ghi chú", lesson: "Bài học", read: "Đọc sách" };
+const HEART_LABEL = { mail: "Quan trọng", note: "Yêu thích", lesson: "Yêu thích", read: "Yêu thích" };
+const REDIRECT = location.origin + location.pathname;
+
+/* ---------- tiện ích ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const hm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const stamp = d => `${ymd(d)} ${hm(d)}`;
+const parseStamp = s => { const m = String(s || "").match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/); return m ? new Date(+m[1], m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)) : null; };
+const WD = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+function when(s, withTime = true) {
+  const d = parseStamp(s); if (!d) return String(s || "");
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const day = new Date(d); day.setHours(0, 0, 0, 0);
+  const diff = Math.round((today - day) / 864e5);
+  const date = diff === 0 ? "Hôm nay" : diff === 1 ? "Hôm qua" : d.getFullYear() === today.getFullYear() ? `${pad(d.getDate())}/${pad(d.getMonth() + 1)}` : `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+  return withTime ? `${date} · ${hm(d)}` : date;
+}
+const longDate = s => { const d = parseStamp(s); return d ? `${WD[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}` : s; };
+const clean = s => String(s ?? "").replace(/\r?\n/g, " ").trim();
+const safeName = s => String(s).replace(/[\\/:*?"<>|#^[\]]/g, " ").replace(/\s+/g, " ").trim().slice(0, 40) || "Andy";
+const isInbox = f => !f || /^inbox$/i.test(f) || /^hộp thư đến$/i.test(f);
+function initials(n) { const w = clean(n).split(/\s+/).filter(x => /[\p{L}\d]/u.test(x)); return ((w[0] || "?")[0] + (w.length > 1 ? w[w.length - 1][0] : "")).toUpperCase(); }
+function hue(n) { let h = 0; for (const c of clean(n)) h = (h * 31 + c.codePointAt(0)) % 360; return h; }
+let toastT; function toast(m, ms = 2600) { let t = $(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; document.body.appendChild(t); } t.textContent = m; t.style.display = "block"; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = "none", ms); }
+const I = {
+  home: '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>',
+  homeO: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>',
+  search: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>',
+  plus: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  heart: (fill, sz = 20) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="${fill ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`,
+  user: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>',
+  comment: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>',
+  back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>',
+  more: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
+  lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+};
+
+/* ---------- Dropbox: đăng nhập PKCE ---------- */
+const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+async function login() {
+  const key = LS.get("appKey"); if (!key) return;
+  const verifier = b64url(crypto.getRandomValues(new Uint8Array(48)));
+  const challenge = b64url(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)));
+  const st = b64url(crypto.getRandomValues(new Uint8Array(16)));
+  sessionStorage.setItem("at.pkce", JSON.stringify({ verifier, st }));
+  const u = new URL("https://www.dropbox.com/oauth2/authorize");
+  Object.entries({ client_id: key, response_type: "code", code_challenge: challenge, code_challenge_method: "S256", redirect_uri: REDIRECT, token_access_type: "offline", state: st }).forEach(([k, v]) => u.searchParams.set(k, v));
+  location.href = u.toString();
+}
+async function handleRedirect() {
+  const q = new URLSearchParams(location.search); const code = q.get("code"); if (!code) return;
+  history.replaceState(null, "", REDIRECT);
+  const p = JSON.parse(sessionStorage.getItem("at.pkce") || "{}"); sessionStorage.removeItem("at.pkce");
+  if (!p.verifier || p.st !== q.get("state")) throw new Error("Phiên đăng nhập không khớp, hãy thử lại.");
+  const r = await fetch("https://api.dropboxapi.com/oauth2/token", { method: "POST", body: new URLSearchParams({ code, grant_type: "authorization_code", client_id: LS.get("appKey"), code_verifier: p.verifier, redirect_uri: REDIRECT }) });
+  const j = await r.json(); if (!r.ok) throw new Error(j.error_description || "Không lấy được mã đăng nhập");
+  LS.set("refresh", j.refresh_token); tok = { at: j.access_token, exp: Date.now() + (j.expires_in - 60) * 1000 };
+}
+let tok = null;
+async function token() {
+  if (tok && Date.now() < tok.exp) return tok.at;
+  const rt = LS.get("refresh"); if (!rt) throw new Error("NEED_LOGIN");
+  const r = await fetch("https://api.dropboxapi.com/oauth2/token", { method: "POST", body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: rt, client_id: LS.get("appKey") }) });
+  const j = await r.json(); if (!r.ok) { if (r.status === 400) LS.set("refresh", null); throw new Error("NEED_LOGIN"); }
+  tok = { at: j.access_token, exp: Date.now() + (j.expires_in - 60) * 1000 }; return tok.at;
+}
+const hdrJson = o => JSON.stringify(o).replace(/[\u007f-￿]/g, c => "\\u" + ("000" + c.charCodeAt(0).toString(16)).slice(-4));
+async function rpc(ep, body) {
+  const r = await fetch("https://api.dropboxapi.com/2/" + ep, { method: "POST", headers: { Authorization: "Bearer " + await token(), "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const t = await r.text(); let j; try { j = JSON.parse(t); } catch { j = { error_summary: t }; }
+  if (!r.ok) { const e = new Error(j.error_summary || "Lỗi Dropbox " + r.status); e.status = r.status; e.summary = j.error_summary || ""; throw e; }
+  return j;
+}
+async function download(path) {
+  const r = await fetch("https://content.dropboxapi.com/2/files/download", { method: "POST", headers: { Authorization: "Bearer " + await token(), "Dropbox-API-Arg": hdrJson({ path }) } });
+  if (!r.ok) { const e = new Error("Không tải được " + path); e.status = r.status; e.summary = await r.text(); throw e; }
+  const meta = JSON.parse(r.headers.get("Dropbox-API-Result") || "{}");
+  return { text: await r.text(), rev: meta.rev, meta };
+}
+async function upload(path, content, rev) {
+  const mode = rev ? { ".tag": "update", update: rev } : "add";
+  const r = await fetch("https://content.dropboxapi.com/2/files/upload", { method: "POST", headers: { Authorization: "Bearer " + await token(), "Content-Type": "application/octet-stream", "Dropbox-API-Arg": hdrJson({ path, mode, autorename: !rev, mute: true }) }, body: content });
+  const t = await r.text(); let j; try { j = JSON.parse(t); } catch { j = { error_summary: t }; }
+  if (!r.ok) { const e = new Error(j.error_summary || "Không ghi được"); e.status = r.status; e.summary = j.error_summary || ""; throw e; }
+  return j;
+}
+async function listFolder(path) {
+  let out = [], j;
+  try { j = await rpc("files/list_folder", { path, recursive: false, limit: 2000 }); } catch (e) { if (/not_found/.test(e.summary)) return []; throw e; }
+  out = out.concat(j.entries);
+  while (j.has_more) { j = await rpc("files/list_folder/continue", { cursor: j.cursor }); out = out.concat(j.entries); }
+  return out;
+}
+
+/* ---------- Markdown + frontmatter (cùng định dạng với Obsidian) ---------- */
+function splitFm(text) {
+  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/); const fm = {};
+  if (m) for (const l of m[1].split(/\r?\n/)) {
+    const kv = l.match(/^([A-Za-z0-9_-]+):\s*(.*)$/); if (!kv) continue;
+    let v = kv[2].trim();
+    if (v.startsWith('"')) { try { v = JSON.parse(v); } catch { v = v.replace(/^"|"$/g, ""); } }
+    else if (v.startsWith("'")) v = v.replace(/^'|'$/g, "").replace(/''/g, "'");
+    else if (v === "true" || v === "false") v = v === "true";
+    else if (/^-?\d+(\.\d+)?$/.test(v)) v = +v;
+    fm[kv[1]] = v;
+  }
+  return { fm, body: m ? text.slice(m[0].length) : text, raw: m ? m[0] : "" };
+}
+const yv = v => typeof v === "boolean" || typeof v === "number" ? String(v) : v === "" || v == null ? "" : JSON.stringify(String(v));
+function setFm(text, key, val) {
+  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  const line = `${key}: ${yv(val)}`;
+  if (!m) return `---\n${line}\n---\n` + text;
+  const lines = m[1].split(/\r?\n/); const i = lines.findIndex(l => l.startsWith(key + ":"));
+  if (i >= 0) lines[i] = line; else lines.push(line);
+  return text.replace(m[0], `---\n${lines.join("\n")}\n---`);
+}
+function splitComments(body) {
+  const i = body.search(/^## Bình luận\s*$/m);
+  const main = (i < 0 ? body : body.slice(0, i)).trim(), cm = [];
+  if (i >= 0) for (const part of body.slice(i).replace(/^## Bình luận\s*\r?\n?/, "").split(/^### /m).slice(1)) {
+    const nl = part.indexOf("\n"); const head = (nl < 0 ? part : part.slice(0, nl)).trim(); const txt = nl < 0 ? "" : part.slice(nl + 1).trim();
+    if (head || txt) cm.push({ time: head, text: txt });
+  }
+  return { main, cm };
+}
+function sections(body) {
+  const out = {}; let cur = "_";
+  for (const l of body.split(/\r?\n/)) {
+    const h = l.match(/^##\s+(.*)$/); if (h) { cur = h[1].trim(); out[cur] = []; continue; }
+    (out[cur] ||= []).push(l);
+  }
+  for (const k in out) out[k] = out[k].join("\n").trim();
+  return out;
+}
+function inline(s) {
+  return esc(s)
+    .replace(/!\[\[([^\]]+)\]\]/g, '<span class="pill">🖼 $1</span>')
+    .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, "<u>$2</u>").replace(/\[\[([^\]]+)\]\]/g, "<u>$1</u>")
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener" style="text-decoration:underline">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<i>$2</i>").replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+function md(src) {
+  const out = []; let list = null, para = [];
+  const flushP = () => { if (para.length) { out.push("<p>" + para.map(inline).join("<br>") + "</p>"); para = []; } };
+  const flushL = () => { if (list) { out.push(`<${list.t}>` + list.items.map(x => "<li>" + inline(x) + "</li>").join("") + `</${list.t}>`); list = null; } };
+  for (const raw of String(src || "").split(/\r?\n/)) {
+    const l = raw.replace(/\s+$/, "");
+    if (/^```/.test(l)) continue;
+    let m;
+    if (!l.trim()) { flushP(); flushL(); continue; }
+    if ((m = l.match(/^#{1,6}\s+(.*)$/))) { flushP(); flushL(); out.push("<h4>" + inline(m[1]) + "</h4>"); continue; }
+    if ((m = l.match(/^>\s?(.*)$/))) { flushP(); flushL(); out.push("<blockquote>" + inline(m[1]) + "</blockquote>"); continue; }
+    if ((m = l.match(/^\s*[-*]\s+(\[.\]\s+)?(.*)$/))) { flushP(); if (!list || list.t !== "ul") { flushL(); list = { t: "ul", items: [] }; } if (m[2].trim()) list.items.push(m[2]); continue; }
+    if ((m = l.match(/^\s*\d+\.\s+(.*)$/))) { flushP(); if (!list || list.t !== "ol") { flushL(); list = { t: "ol", items: [] }; } if (m[1].trim()) list.items.push(m[1]); continue; }
+    flushL(); para.push(l);
+  }
+  flushP(); flushL(); return out.join("");
+}
+const firstText = s => String(s || "").split(/\r?\n/).map(l => l.replace(/^\s*([-*]|\d+\.)(\s+|$)/, "").trim()).filter(l => l && !/^!\[\[/.test(l) && !/^```/.test(l)).join(" · ");
+
+/* ---------- dữ liệu ---------- */
+const S = { view: "feed", filter: "all", items: [], byPath: {}, contacts: [], loading: false, synced: null, error: "", detail: null, ptab: "posts", q: "", avatar: null, menu: null };
+const root = () => (LS.get("root") || "").replace(/\/+$/, "");
+const abs = rel => root() + "/" + rel;
+const relOf = p => p.slice(root().length + 1);
+let cache = {}; try { cache = JSON.parse(LS.get("cache") || "{}"); } catch { cache = {}; }
+const saveCache = () => { try { LS.set("cache", JSON.stringify(cache)); } catch { cache = {}; LS.set("cache", null); } };
+
+function buildItem(kind, e, text) {
+  const { fm, body } = splitFm(text); const { main, cm } = splitComments(body);
+  const name = e.name.replace(/\.md$/i, ""), mod = new Date(e.server_modified || Date.now());
+  const it = { kind, path: e.path_display, name, fm, main, cm, rev: e.rev, liked: fm.tim === true };
+  if (kind === "mail" || kind === "note") {
+    it.t = String(fm["thoi-gian"] || name.slice(0, 15).replace(/^(\d{4}-\d{2}-\d{2}) (\d{2})(\d{2}).*/, "$1 $2:$3"));
+    it.showTime = true;
+  } else {
+    const d = String(fm.ngay || name.slice(0, 10)); const same = ymd(mod) === d;
+    it.t = same ? `${d} ${hm(mod)}` : `${d} 00:00`; it.showTime = same;
+  }
+  if (kind === "mail") { it.sender = clean(fm["nguoi-gui"]) || "?"; it.folder = isInbox(clean(fm["thu-muc"])) ? "" : clean(fm["thu-muc"]); it.subject = clean(fm["tieu-de"]); }
+  if (kind === "note") { it.sender = "Andy"; it.folder = clean(fm.nhom); }
+  if (kind === "lesson") {
+    it.sender = "Andy"; it.folder = "Bài học"; it.daily = /^\d{4}-\d{2}-\d{2}$/.test(name);
+    const sec = sections(main);
+    if (it.daily) { it.title = `Bài học · ${longDate(name)}`; it.sec = sec; it.grat = (sec["5 điều biết ơn"] || "").split(/\r?\n/).filter(l => /^\s*\d+\.\s*\S/.test(l)).length; }
+    else { it.title = (main.match(/^#\s+(.*)$/m) || [, name.replace(/^\d{4}-\d{2}-\d{2}\s*/, "")])[1]; it.topic = clean(fm["chu-de"]); it.sec = sec; }
+  }
+  if (kind === "read") { it.sender = "Andy"; it.folder = "Đọc sách"; it.book = clean(fm.sach); }
+  return it;
+}
+async function pool(tasks, n = 6) { const res = []; let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < tasks.length) { const k = i++; res[k] = await tasks[k](); } })); return res; }
+async function sync(quiet) {
+  if (S.loading) return; S.loading = true; S.error = ""; if (!quiet) render(); else renderTop();
+  try {
+    const items = [];
+    for (const kind of Object.keys(DIRS)) {
+      const ents = (await listFolder(abs(DIRS[kind]))).filter(e => e[".tag"] === "file" && /\.md$/i.test(e.name));
+      const res = await pool(ents.map(e => async () => {
+        const k = e.path_lower; let text;
+        if (cache[k] && cache[k].rev === e.rev) text = cache[k].text;
+        else { try { text = (await download(e.path_display)).text; cache[k] = { rev: e.rev, text }; } catch (er) { console.warn(er); return null; } }
+        return buildItem(kind, e, text);
+      }));
+      res.forEach(x => x && items.push(x));
+    }
+    const live = new Set(items.map(x => x.path.toLowerCase())); for (const k in cache) if (!live.has(k)) delete cache[k]; saveCache();
+    S.items = items.filter(x => !(x.kind === "read" && !(x.fm.trang || x.fm.phut || x.fm["ghi-nho"] || x.fm["cau-noi"]))).sort((a, b) => b.t.localeCompare(a.t));
+    S.byPath = Object.fromEntries(items.map(x => [x.path.toLowerCase(), x]));
+    try { const c = await download(abs(CONTACTS)); S.contacts = c.text.split(/\r?\n/).map(l => (l.match(/^\s*-\s+([^|]+)/) || [])[1]).filter(Boolean).map(s => s.trim()).filter(Boolean); } catch { S.contacts = []; }
+    S.synced = new Date();
+    if (S.detail) S.detail = S.byPath[S.detail.path.toLowerCase()] || null;
+  } catch (e) { if (e.message === "NEED_LOGIN") { S.loading = false; return renderSetup(); } S.error = e.message; console.error(e); }
+  S.loading = false;
+  if (quiet && typing()) renderTop(); else render();   // đang gõ bình luận/sửa bài thì không vẽ lại cả trang
+}
+async function modify(item, fn) {   // tải bản mới nhất → sửa → ghi lại đúng phiên bản (không ghi đè sửa đổi ở Obsidian)
+  for (let a = 0; a < 2; a++) {
+    const cur = await download(item.path);
+    const next = fn(cur.text);
+    try { const m = await upload(item.path, next, cur.rev); cache[item.path.toLowerCase()] = { rev: m.rev, text: next }; saveCache(); return next; }
+    catch (e) { if (!/conflict/.test(e.summary) || a) throw e; }
+  }
+}
+async function refreshOne(path) {
+  const e = await rpc("files/get_metadata", { path }); const d = await download(path);
+  cache[e.path_lower] = { rev: e.rev, text: d.text }; saveCache();
+  const kind = Object.keys(DIRS).find(k => e.path_lower.startsWith(abs(DIRS[k]).toLowerCase() + "/"));
+  const it = buildItem(kind, e, d.text);
+  S.items = S.items.filter(x => x.path.toLowerCase() !== e.path_lower); S.items.push(it); S.items.sort((a, b) => b.t.localeCompare(a.t));
+  S.byPath[e.path_lower] = it; if (S.detail && S.detail.path.toLowerCase() === e.path_lower) S.detail = it; return it;
+}
+async function addContact(name) {
+  name = clean(name); if (!name || S.contacts.some(c => c.toLowerCase() === name.toLowerCase())) return;
+  try { const c = await download(abs(CONTACTS)); await upload(abs(CONTACTS), c.text.replace(/\s*$/, "") + `\n- ${name}\n`, c.rev); }
+  catch (e) { if (e.status === 409) await upload(abs(CONTACTS), `# Danh bạ email\n\n- ${name}\n`); else throw e; }
+  S.contacts.push(name);
+}
+async function loadAvatar() {
+  let p = LS.get("avatar");
+  if (!p) {   // trình duyệt mới: tìm avatar.* đã tải lên trước đó
+    try { const e = (await listFolder(abs("00 Andy"))).find(x => /^avatar\.(jpe?g|png|webp|gif)$/i.test(x.name)); if (e) { p = "00 Andy/" + e.name; LS.set("avatar", p); } } catch {}
+    if (!p) return;
+  }
+  try { S.avatar = (await rpc("files/get_temporary_link", { path: abs(p) })).link; render(); } catch { S.avatar = null; }
+}
+
+/* ---------- giao diện ---------- */
+function avatar(name, cls = "") {
+  if (name === "Andy" && S.avatar) return `<div class="av ${cls}"><img src="${esc(S.avatar)}" alt=""></div>`;
+  return `<div class="av ${cls}" style="background:${name === "Andy" ? "#2f2f2f" : `hsl(${hue(name)} 30% 42%)`}">${esc(name === "Andy" ? "A" : initials(name))}</div>`;
+}
+function head(it) {
+  const badge = it.kind === "mail" ? "Email MIVN" : it.kind === "note" ? "Ghi chú" : it.kind === "lesson" ? (it.daily ? "Mỗi ngày" : (it.topic || "Bài học đang học")) : (it.book || "Đọc sách");
+  return `<div class="ph"><span class="who">${esc(it.sender)}</span>${it.folder ? `<span class="sep">›</span><span class="fold">${esc(it.folder)}</span>` : ""}<span class="badge b-${it.kind}">${esc(badge)}</span><span class="time" title="${esc(it.t)}">${esc(when(it.t, it.showTime))}</span></div>`;
+}
+function bodyHtml(it, full) {
+  if (it.kind === "read") {
+    const f = it.fm, tot = +f["tong-trang"] || 0, at = +f.trang || 0, pct = tot ? Math.min(100, Math.round(at / tot * 100)) : (+f["tien-do"] || 0);
+    let h = `<div class="meta">${f.phut ? `<span><b style="color:#0f0f0f">${esc(f.phut)}</b> phút</span>` : ""}${at ? `<span>đến trang <b style="color:#0f0f0f">${esc(at)}</b>${tot ? "/" + esc(tot) : ""}</span>` : ""}</div>`;
+    if (pct) h += `<div class="bar"><div style="width:${pct}%"></div></div>`;
+    if (f["ghi-nho"]) h += `<div class="md"><p>${inline(f["ghi-nho"])}</p></div>`;
+    if (f["cau-noi"]) h += `<div class="md"><blockquote>“${inline(f["cau-noi"])}”</blockquote></div>`;
+    if (full) for (const [k, l] of [["kien-thuc", "Kiến thức quan trọng"], ["suy-nghi", "Điều khiến tôi suy nghĩ"], ["cau-hoi", "Câu hỏi trong đầu tôi"]]) if (f[k]) h += `<div class="md"><h4>${l}</h4><p>${inline(f[k])}</p></div>`;
+    return h;
+  }
+  if (it.kind === "lesson") {
+    if (it.daily) {
+      const keys = [["Nội dung ngày hôm nay", "📝"], ["Điều tôi đã làm được", "✅"], ["Điều tôi chưa làm được", "⏳"], ["Điều tôi cần thay đổi", "🔁"], ["5 điều biết ơn", "🙏"]];
+      if (full) return `<div class="ttl">${esc(it.title)}</div>` + keys.map(([k, ic]) => it.sec[k] && firstText(it.sec[k]) ? `<div class="md"><h4>${ic} ${esc(k)}</h4>${md(it.sec[k])}</div>` : "").join("");
+      const t = firstText(it.sec["Nội dung ngày hôm nay"]) || firstText(it.sec["Điều tôi đã làm được"]);
+      return `<div class="ttl">${esc(it.title)}</div>${t ? `<div class="md clip"><p>${inline(t)}</p></div>` : ""}<div class="pills">${keys.slice(1, 4).map(([k]) => firstText(it.sec[k]) ? `<span class="pill">${esc(k.replace("Điều tôi ", ""))}</span>` : "").join("")}<span class="pill">biết ơn ${Math.min(it.grat, 5)}/5</span></div>`;
+    }
+    if (full) return `<div class="md">${md(it.main.replace(/^#\s+.*$/m, `### ${it.title}`))}</div>`;
+    const t = firstText(it.sec["Điều tôi rút ra"]) || firstText(it.sec["Nội dung"]);
+    return `<div class="ttl">${esc(it.title)}</div>${t ? `<div class="md clip"><p>${inline(t.slice(0, 320))}${t.length > 320 ? "…" : ""}</p></div>` : ""}<div class="pills">${["Điều tôi rút ra", "Áp dụng thế nào"].map(k => firstText(it.sec[k]) ? `<span class="pill">${k}</span>` : "").join("")}</div>`;
+  }
+  return `${it.subject ? `<div class="subj">${esc(it.subject)}</div>` : ""}<div class="md${full ? "" : " clip"}">${md(it.main)}</div>`;
+}
+function actions(it, full) {
+  const canCm = it.kind !== "read";
+  return `<div class="acts"><button class="act${it.liked ? " liked" : ""}" data-act="like" data-p="${esc(it.path)}" aria-label="Thả tim">${I.heart(it.liked)}${HEART_LABEL[it.kind]}</button>${canCm && !full ? `<button class="act" data-act="open" data-p="${esc(it.path)}">${I.comment}${it.cm.length || (it.kind === "note" ? "Viết tiếp" : "Bình luận")}</button>` : ""}</div>`;
+}
+function postHtml(it) {
+  const last = it.cm[it.cm.length - 1];
+  return `<article class="post" data-act="open" data-p="${esc(it.path)}">${avatar(it.sender)}<div class="pcol">${head(it)}${bodyHtml(it, false)}${actions(it, false)}${last ? `<div class="lastc">${avatar("Andy", "xs")}<span><b>Andy</b> <span style="color:#8a8a8a;font-size:12px">${esc(when(last.time))}</span><br>${inline(firstText(last.text).slice(0, 200))}</span></div>` : ""}</div></article>`;
+}
+function rail() {
+  const v = S.view;
+  return `<nav class="rail" aria-label="Điều hướng chính">
+    <button class="logo" data-act="go" data-v="feed" aria-label="Andy Threads">A</button>
+    <button class="navb${v === "feed" ? " on" : ""}" data-act="go" data-v="feed" aria-label="Luồng chung">${v === "feed" ? I.home : I.homeO}</button>
+    <button class="navb${v === "search" ? " on" : ""}" data-act="go" data-v="search" aria-label="Tìm kiếm">${I.search}</button>
+    <button class="navb plus" data-act="compose" aria-label="Đăng bài mới">${I.plus}</button>
+    <button class="navb${v === "liked" ? " on" : ""}" data-act="go" data-v="liked" aria-label="Đã thả tim">${I.heart(v === "liked", 26)}</button>
+    <button class="navb${v === "profile" ? " on" : ""}" data-act="go" data-v="profile" aria-label="Hồ sơ">${S.avatar ? `<div class="av xs" style="width:28px;height:28px;flex-basis:28px"><img src="${esc(S.avatar)}" alt=""></div>` : I.user}</button>
+    <div class="grow"></div></nav>`;
+}
+function topBar(title, backable) {
+  const st = S.loading ? "busy" : S.error ? "err" : "";
+  return `<div class="top">${backable ? `<button class="back" data-act="back" aria-label="Quay lại">${I.back}</button>` : '<span style="width:90px"></span>'}<h1>${esc(title)}</h1><button class="sync" data-act="sync" title="${S.synced ? "Đồng bộ lúc " + hm(S.synced) : ""}"><span class="dot ${st}"></span>${S.loading ? "Đang tải…" : S.error ? "Lỗi" : "Dropbox"}</button></div>`;
+}
+function renderTop() { const t = $(".top .sync"); if (t) t.innerHTML = `<span class="dot ${S.loading ? "busy" : S.error ? "err" : ""}"></span>${S.loading ? "Đang tải…" : S.error ? "Lỗi" : "Dropbox"}`; }
+const typing = () => { const a = document.activeElement; return (a && /^(TEXTAREA|INPUT)$/.test(a.tagName) && a.id !== "q") || !!($("#cmbox") && $("#cmbox").value.trim()) || S.editing; };
+const FILTERS = [["all", "Tất cả"], ["mail", "Email MIVN"], ["note", "Ghi chú"], ["lesson", "Bài học"], ["read", "Đọc sách"]];
+function feedList(list, emptyMsg) { return list.length ? list.slice(0, S.limit || 60).map(postHtml).join("") + (list.length > (S.limit || 60) ? `<div style="padding:14px;text-align:center"><button class="chip" data-act="more">Xem thêm (${list.length - (S.limit || 60)})</button></div>` : "") : `<div class="empty">${emptyMsg}</div>`; }
+function viewFeed() {
+  const list = S.filter === "all" ? S.items : S.items.filter(x => x.kind === S.filter);
+  return topBar("Luồng chung") + `<section class="panel"><div class="tabs" role="tablist">${FILTERS.map(([k, l]) => `<button class="chip${S.filter === k ? " on" : ""}" data-act="filter" data-f="${k}">${l}</button>`).join("")}</div>
+    <button class="quick" data-act="compose">${avatar("Andy")}<span class="ph">Có gì mới, Andy?</span><span class="btn-o">Đăng</span></button>
+    ${S.error ? `<div class="empty err">${esc(S.error)}</div>` : ""}${S.loading && !S.items.length ? '<div class="empty">Đang tải từ Dropbox…</div>' : feedList(list, "Chưa có bài nào.")}</section>`;
+}
+function viewSearch() {
+  const q = S.q.trim().toLowerCase();
+  const list = q ? S.items.filter(x => [x.sender, x.folder, x.subject, x.title, x.topic, x.book, x.main, JSON.stringify(x.fm), x.cm.map(c => c.text).join(" ")].join(" ").toLowerCase().includes(q)) : [];
+  return topBar("Tìm kiếm") + `<div style="width:100%;max-width:660px;margin-bottom:14px"><input class="search" id="q" type="search" placeholder="Tìm người gửi, nội dung, bình luận…" value="${esc(S.q)}" aria-label="Tìm kiếm"></div>
+    <section class="panel">${q ? feedList(list, "Không tìm thấy.") : '<div class="empty">Gõ để tìm trong email, ghi chú, bài học và nhật ký đọc.</div>'}</section>`;
+}
+function viewLiked() { return topBar("Đã thả tim") + `<section class="panel">${feedList(S.items.filter(x => x.liked), "Chưa thả tim bài nào.")}</section>`; }
+function viewDetail() {
+  const it = S.detail; if (!it) return topBar("Bài viết", true) + '<section class="panel"><div class="empty">Không tìm thấy bài.</div></section>';
+  const canCm = it.kind !== "read", canEdit = it.kind === "mail" || it.kind === "note";
+  return topBar(KIND_LABEL[it.kind], true) + `<section class="panel"><article style="padding:20px 22px 6px">
+    <div style="display:flex;align-items:center;gap:12px">${avatar(it.sender)}<div style="flex:1;min-width:0"><div><b>${esc(it.sender)}</b>${it.folder ? ` <span class="sep">›</span> <span class="fold">${esc(it.folder)}</span>` : ""}</div><div style="font-size:13px;color:#8a8a8a">${esc(longDate(it.t))}${it.showTime ? " · " + esc(it.t.slice(11)) : ""}</div></div>
+    <div class="menu"><button class="act" data-act="menu" aria-label="Thêm">${I.more}</button>${S.menu ? `<div class="menu-pop">${canEdit ? '<button data-act="edit">Sửa nội dung</button>' : ""}<button data-act="copy">Sao chép đường dẫn file</button>${canEdit ? '<button data-act="del" style="color:#b3261e">Xóa bài</button>' : ""}</div>` : ""}</div></div>
+    <div style="font-size:16px">${S.editing ? `<div class="field" style="margin-top:12px"><textarea id="editbox" rows="8">${esc(it.main)}</textarea></div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" data-act="saveedit">Lưu</button><button class="btn-o" data-act="canceledit">Hủy</button></div>` : bodyHtml(it, true)}</div>
+    ${actions(it, true)}</article>
+    ${canCm ? `<div style="display:flex;justify-content:space-between;padding:10px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;font-weight:600"><span>Bình luận · ${it.cm.length}</span><span style="color:#8a8a8a;font-weight:400">Cũ nhất trước</span></div>
+    ${it.cm.map(c => `<div class="cm">${avatar("Andy", "s")}<div class="pcol"><div style="display:flex;justify-content:space-between;font-size:14px"><b>Andy</b><span style="color:#8a8a8a;font-size:13px">${esc(when(c.time))}</span></div><div class="md" style="margin-top:4px">${md(c.text)}</div></div></div>`).join("")}
+    <div class="reply">${avatar("Andy", "s")}<label class="field" style="flex:1">${it.kind === "mail" ? "Trả lời, FWD hoặc việc cần làm" : it.kind === "note" ? "Viết tiếp ý tưởng" : "Ghi thêm"}<textarea id="cmbox" rows="2" placeholder="Viết bình luận…  (Enter gửi · Shift+Enter xuống dòng)"></textarea></label><button class="btn" data-act="comment" style="margin-top:20px">Gửi</button></div>` : ""}</section>`;
+}
+function readStreak() {
+  const days = new Set(S.items.filter(x => x.kind === "read").map(x => x.t.slice(0, 10)));
+  let n = 0; const d = new Date(); if (!days.has(ymd(d))) d.setDate(d.getDate() - 1);
+  while (days.has(ymd(d))) { n++; d.setDate(d.getDate() - 1); } return n;
+}
+function viewProfile() {
+  const name = LS.get("pname") || "Andy", full = LS.get("pfull") || "", bio = LS.get("pbio") ?? "Sống có chủ đích — làm ít việc hơn nhưng làm tốt hơn.";
+  const weekAgo = stamp(new Date(Date.now() - 7 * 864e5));
+  const lists = { posts: S.items.filter(x => x.kind !== "mail"), liked: S.items.filter(x => x.liked), lesson: S.items.filter(x => x.kind === "lesson"), read: S.items.filter(x => x.kind === "read") };
+  return topBar("Hồ sơ", true) + `<section class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:26px 26px 10px;flex-wrap:wrap">
+      <div style="flex:1;min-width:220px"><div style="font-size:26px;font-weight:700">${esc(name)}</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:14px;color:#555;flex-wrap:wrap">${full ? `<span>${esc(full)}</span>` : ""}<span style="display:flex;align-items:center;gap:4px;font-size:12px;background:#f1f1f1;border-radius:99px;padding:2px 9px">${I.lock}Chỉ mình tôi</span></div>
+        <p style="margin:14px 0 0;line-height:1.5">${esc(bio)}</p>
+        <button class="chip" data-act="editprofile" style="margin-top:12px">Sửa hồ sơ</button></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px"><div class="bigav">${S.avatar ? `<img src="${esc(S.avatar)}" alt="Ảnh đại diện">` : esc(name[0] || "A")}</div>
+        <label class="btn-o" style="cursor:pointer">Đổi ảnh đại diện<input id="avfile" type="file" accept="image/*" style="display:none"></label></div>
+    </div>
+    <div class="grid4" style="padding:14px 26px 20px">
+      <div class="stat"><b>${readStreak()}</b><span>ngày đọc liên tiếp</span></div>
+      <div class="stat"><b>${lists.lesson.length}</b><span>bài học</span></div>
+      <div class="stat"><b>${S.items.filter(x => x.kind === "mail" && x.t >= weekAgo).length}</b><span>email 7 ngày qua</span></div>
+      <div class="stat"><b>${lists.liked.length}</b><span>bài đã thả tim</span></div>
+    </div>
+    <div class="ptabs" role="tablist">${[["posts", "Bài đăng"], ["liked", "Đã thả tim"], ["lesson", "Bài học"], ["read", "Đọc sách"]].map(([k, l]) => `<button class="ptab${S.ptab === k ? " on" : ""}" data-act="ptab" data-t="${k}">${l}</button>`).join("")}</div>
+    ${feedList(lists[S.ptab], "Chưa có bài nào.")}</section>
+    <section class="panel" style="padding:18px 22px;display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font-size:15px">Kết nối &amp; riêng tư</h2>
+      <div style="display:flex;justify-content:space-between;gap:12px;font-size:14px;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:8px"><span class="dot"></span>Dropbox đã kết nối</span><span style="color:#6b6b6b;font-size:13px">${esc(root())}</span></div>
+      <div style="display:flex;justify-content:space-between;gap:12px;font-size:14px"><span>Đồng bộ lần cuối</span><span style="color:#6b6b6b;font-size:13px">${S.synced ? esc(when(stamp(S.synced))) : "—"} · ${S.items.length} bài</span></div>
+      <p style="margin:0;font-size:13px;color:#6b6b6b;line-height:1.5">Chỉ tài khoản Dropbox của bạn mở được dữ liệu. Mã đăng nhập lưu trong trình duyệt này — đừng dùng trên máy dùng chung.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn-o" data-act="sync">Đồng bộ ngay</button><button class="btn-o" data-act="changeroot">Đổi thư mục vault</button><button class="btn-d" data-act="logout">Đăng xuất</button></div>
+    </section>`;
+}
+function render() {
+  if (!LS.get("refresh") || !LS.get("appKey") || !root()) return renderSetup();
+  const v = S.view;
+  const html = v === "search" ? viewSearch() : v === "liked" ? viewLiked() : v === "profile" ? viewProfile() : v === "detail" ? viewDetail() : viewFeed();
+  const focusQ = document.activeElement && document.activeElement.id === "q", pos = focusQ ? document.activeElement.selectionStart : 0;
+  $("#app").innerHTML = `<div class="shell">${rail()}<main>${html}</main></div>`;
+  if (focusQ) { const q = $("#q"); q.focus(); q.setSelectionRange(pos, pos); }
+}
+
+/* ---------- đăng bài ---------- */
+const nowLocal = () => { const d = new Date(); return `${ymd(d)}T${hm(d)}`; };
+function renderCompose() {
+  const c = S.compose; let m = $(".mask"); if (!m) { m = document.createElement("div"); m.className = "mask"; document.body.appendChild(m); }
+  const kinds = [["mail", "Email MIVN"], ["note", "Ghi chú"], ["lesson", "Bài học"], ["read", "Đọc sách"]];
+  const dl = (id, arr) => `<datalist id="${id}">${[...new Set(arr)].filter(Boolean).map(v => `<option value="${esc(v)}">`).join("")}</datalist>`;
+  let f = "";
+  if (c.kind === "mail") f = `<div class="row"><label class="field">Người gửi<input id="c-sender" list="dl-s" value="${esc(c.sender || "")}" placeholder="Chọn từ danh bạ" style="font-weight:600"></label><span class="sep" style="padding-bottom:10px">›</span><label class="field">Thư mục (trống = Inbox)<input id="c-folder" list="dl-f" value="${esc(c.folder || "")}"></label><label class="field">Ngày giờ email<input id="c-time" type="datetime-local" value="${esc(c.time || nowLocal())}"></label></div>
+      ${dl("dl-s", S.contacts)}${dl("dl-f", ["Inbox", ...S.items.filter(x => x.kind === "mail").map(x => x.folder)])}
+      <label class="field">Tiêu đề email (tùy chọn)<input id="c-subj" value="${esc(c.subj || "")}"></label>
+      <label class="field">Tóm tắt nội dung<textarea id="c-body" rows="6" placeholder="Người này gửi gì, cần làm gì…">${esc(c.body || "")}</textarea></label>`;
+  else if (c.kind === "note") f = `<div class="row"><span class="who" style="padding-bottom:10px">Andy</span><span class="sep" style="padding-bottom:10px">›</span><label class="field">Nhóm (tùy chọn, vd: Phát triển)<input id="c-group" list="dl-g" value="${esc(c.group || "")}"></label></div>${dl("dl-g", S.items.filter(x => x.kind === "note").map(x => x.folder))}
+      <label class="field">Nội dung<textarea id="c-body" rows="7" placeholder="Có gì mới? · gõ [[ ]] để nhắc tới ghi chú khác">${esc(c.body || "")}</textarea></label>`;
+  else if (c.kind === "lesson") {
+    f = `<div class="tabs" style="padding:0;border:0">${[["course", "Bài học đang học"], ["daily", "Bài học hôm nay"]].map(([k, l]) => `<button class="chip${c.lk === k ? " on" : ""}" data-act="lk" data-k="${k}">${l}</button>`).join("")}</div>`;
+    if (c.lk === "daily") {
+      const d = c.daily || {};
+      f += [["noi-dung", "Nội dung ngày hôm nay", 4], ["lam-duoc", "Điều tôi đã làm được", 3], ["chua-lam", "Điều tôi chưa làm được", 3], ["thay-doi", "Điều tôi cần thay đổi", 3]].map(([k, l, r]) => `<label class="field">${l}<textarea id="c-${k}" rows="${r}">${esc(d[k] || "")}</textarea></label>`).join("")
+        + `<div class="field">5 điều biết ơn${[0, 1, 2, 3, 4].map(i => `<input id="c-g${i}" value="${esc((d.grat || [])[i] || "")}" placeholder="${i + 1}." style="margin-top:4px">`).join("")}</div>`;
+    } else f += `<div class="row"><label class="field" style="flex:2 1 260px">Tên bài học<input id="c-title" value="${esc(c.title || "")}"></label><label class="field">Khóa / chủ đề<input id="c-topic" list="dl-t" value="${esc(c.topic || "")}"></label></div>${dl("dl-t", S.items.filter(x => x.kind === "lesson").map(x => x.topic))}
+      <label class="field">Nội dung<textarea id="c-body" rows="6">${esc(c.body || "")}</textarea></label><label class="field">Điều tôi rút ra<textarea id="c-takeaway" rows="3">${esc(c.takeaway || "")}</textarea></label><label class="field">Áp dụng thế nào<textarea id="c-apply" rows="3">${esc(c.apply || "")}</textarea></label>`;
+  } else {
+    const r = c.read || {};
+    f = `<div class="row"><label class="field" style="flex:2 1 240px">Sách<input id="r-sach" list="dl-b" value="${esc(r.sach || "")}"></label><label class="field">Tổng số trang<input id="r-tong-trang" type="number" min="0" value="${esc(r["tong-trang"] ?? "")}"></label></div>${dl("dl-b", S.items.filter(x => x.kind === "read").map(x => x.book))}
+      <div class="row"><label class="field">Đọc đến trang<input id="r-trang" type="number" min="0" value="${esc(r.trang ?? "")}"></label><label class="field">Số phút<input id="r-phut" type="number" min="0" value="${esc(r.phut ?? "")}"></label></div>
+      <label class="field">Điều đáng nhớ hôm nay<input id="r-ghi-nho" value="${esc(r["ghi-nho"] || "")}"></label>
+      <div class="keep">${[["cau-noi", "Một câu nói / ý tưởng đáng nhớ"], ["kien-thuc", "Một kiến thức quan trọng"], ["suy-nghi", "Một điều khiến tôi suy nghĩ"], ["cau-hoi", "Một câu hỏi xuất hiện trong đầu tôi"]].map(([k, l]) => `<label class="field">${l}<textarea id="r-${k}" rows="3">${esc(r[k] || "")}</textarea></label>`).join("")}</div>`;
+  }
+  const who = c.kind === "mail" ? (c.sender || "?") : "Andy";
+  m.innerHTML = `<div class="mhead"><button data-act="closecompose">Hủy</button><b>${c.kind === "lesson" && c.lk === "daily" ? "Bài học hôm nay" : c.kind === "read" ? "Nhật ký đọc hôm nay" : "Bài mới"}</b><span style="width:30px"></span></div>
+    <div class="mbox"><div class="tabs" role="tablist">${kinds.map(([k, l]) => `<button class="chip${c.kind === k ? " on" : ""}" data-act="kind" data-k="${k}">${l}</button>`).join("")}</div>
+    <div class="mbody">${avatar(who)}<div class="mcol">${f}${c.err ? `<div class="err">${esc(c.err)}</div>` : ""}</div></div>
+    <div class="mfoot"><span class="lock">${I.lock}Chỉ mình tôi · lưu thành file .md trên Dropbox</span><button class="btn" data-act="post" ${c.busy ? "disabled" : ""}>${c.busy ? "Đang lưu…" : c.kind === "read" || (c.kind === "lesson" && c.lk === "daily") ? "Lưu" : "Đăng"}</button></div></div>`;
+}
+function grabCompose() {   // giữ lại chữ đang gõ khi đổi tab
+  const c = S.compose; if (!c) return; const v = id => { const e = document.getElementById(id); return e ? e.value : undefined; };
+  if (c.kind === "mail") Object.assign(c, { sender: v("c-sender"), folder: v("c-folder"), time: v("c-time"), subj: v("c-subj"), body: v("c-body") });
+  if (c.kind === "note") Object.assign(c, { group: v("c-group"), body: v("c-body") });
+  if (c.kind === "lesson" && c.lk === "course") Object.assign(c, { title: v("c-title"), topic: v("c-topic"), body: v("c-body"), takeaway: v("c-takeaway"), apply: v("c-apply") });
+  if (c.kind === "lesson" && c.lk === "daily") c.daily = { "noi-dung": v("c-noi-dung"), "lam-duoc": v("c-lam-duoc"), "chua-lam": v("c-chua-lam"), "thay-doi": v("c-thay-doi"), grat: [0, 1, 2, 3, 4].map(i => v("c-g" + i) || "") };
+  if (c.kind === "read") { c.read ||= {}; for (const k of ["sach", "tong-trang", "trang", "phut", "ghi-nho", "cau-noi", "kien-thuc", "suy-nghi", "cau-hoi"]) { const x = v("r-" + k); if (x !== undefined) c.read[k] = x; } }
+}
+async function prefillToday() {   // nạp bài học hôm nay / nhật ký đọc hôm nay nếu đã có
+  const c = S.compose, today = ymd(new Date());
+  if (c.kind === "lesson" && c.lk === "daily" && !c.daily) {
+    const it = S.byPath[abs(`${DIRS.lesson}/${today}.md`).toLowerCase()];
+    const s = it ? it.sec : {}, bl = t => String(t || "").split(/\r?\n/).map(l => l.replace(/^\s*([-*]|\d+\.)\s*/, "")).filter(l => l.trim()).join("\n");
+    c.daily = { "noi-dung": (s["Nội dung ngày hôm nay"] || "").trim(), "lam-duoc": bl(s["Điều tôi đã làm được"]), "chua-lam": bl(s["Điều tôi chưa làm được"]), "thay-doi": bl(s["Điều tôi cần thay đổi"]), grat: bl(s["5 điều biết ơn"]).split("\n").filter(Boolean) };
+  }
+  if (c.kind === "read" && !c.read) {
+    const it = S.byPath[abs(`${DIRS.read}/${today}.md`).toLowerCase()];
+    if (it) c.read = { ...it.fm };
+    else { const last = S.items.find(x => x.kind === "read"); c.read = last ? { sach: last.fm.sach || "", "tong-trang": last.fm["tong-trang"] ?? "" } : {}; }
+    if (!it) { try { const all = await listFolder(abs(DIRS.read)); const e = all.filter(x => x.name.endsWith(".md")).sort((a, b) => b.name.localeCompare(a.name))[0]; if (e && !c.read.sach) { const fm = splitFm((await download(e.path_display)).text).fm; c.read.sach = fm.sach || ""; c.read["tong-trang"] = fm["tong-trang"] ?? ""; } } catch {} }
+  }
+}
+async function submitCompose() {
+  grabCompose(); const c = S.compose; c.err = "";
+  const now = new Date(), today = ymd(now);
+  const list = t => String(t || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(s => "- " + s.replace(/^[-*]\s*/, "")).join("\n") || "- ";
+  try {
+    let path;
+    if (c.kind === "mail" || c.kind === "note") {
+      const body = String(c.body || "").trim(); if (!body) throw new Error("Chưa có nội dung.");
+      let fm, name;
+      if (c.kind === "mail") {
+        const s = clean(c.sender); if (!s) throw new Error("Chọn người gửi.");
+        const t = c.time ? new Date(c.time) : now; const ts = stamp(isNaN(t) ? now : t);
+        fm = { loai: "email", "thu-muc": isInbox(clean(c.folder)) ? "Inbox" : clean(c.folder), "nguoi-gui": s, "thoi-gian": ts, "tieu-de": clean(c.subj), tim: false }; name = s;
+      } else { fm = { loai: "ghi-chu", "nguoi-gui": "Andy", nhom: clean(c.group), "thoi-gian": stamp(now), tim: false }; name = clean(c.group) || "Andy"; }
+      const ts = fm["thoi-gian"].replace(/:/, "");
+      path = abs(`${DIRS[c.kind]}/${ts} ${safeName(name)}.md`);
+      c.busy = true; renderCompose();
+      await upload(path, `---\n${Object.entries(fm).map(([k, v]) => `${k}: ${yv(v)}`).join("\n")}\n---\n${body}\n\n## Bình luận\n`);
+      if (c.kind === "mail") await addContact(fm["nguoi-gui"]).catch(() => {});
+    } else if (c.kind === "lesson" && c.lk === "course") {
+      const title = clean(c.title); if (!title) throw new Error("Nhập tên bài học.");
+      path = abs(`${DIRS.lesson}/${today} ${safeName(title).slice(0, 90)}.md`);
+      c.busy = true; renderCompose();
+      await upload(path, `---\nloai: bai-hoc\nngay: ${today}\nchu-de: ${yv(clean(c.topic))}\nnguon: \n---\n# ${title}\n\n## Nội dung\n${String(c.body || "").trim()}\n\n## Điều tôi rút ra\n${list(c.takeaway)}\n\n## Áp dụng thế nào\n${list(c.apply)}\n`);
+    } else if (c.kind === "lesson") {
+      const d = c.daily || {}; path = abs(`${DIRS.lesson}/${today}.md`);
+      const g = [0, 1, 2, 3, 4].map(i => `${i + 1}. ${clean((d.grat || [])[i])}`).join("\n");
+      let content = `---\nloai: bai-hoc-ngay\nngay: ${today}\n---\n# Bài học · ${longDate(today)}\n\n## Nội dung ngày hôm nay\n${String(d["noi-dung"] || "").trim()}\n\n## Điều tôi đã làm được\n${list(d["lam-duoc"])}\n\n## Điều tôi chưa làm được\n${list(d["chua-lam"])}\n\n## Điều tôi cần thay đổi\n${list(d["thay-doi"])}\n\n## 5 điều biết ơn\n${g}\n`;
+      c.busy = true; renderCompose();
+      let rev, old = ""; try { const cur = await download(path); rev = cur.rev; old = cur.text; } catch (e) { if (e.status !== 409) throw e; }
+      const keepCm = splitComments(splitFm(old).body).cm;   // giữ bình luận cũ nếu có
+      if (splitFm(old).fm.tim === true) content = setFm(content, "tim", true);
+      await upload(path, content + (keepCm.length ? `\n## Bình luận\n${keepCm.map(x => `### ${x.time}\n${x.text}\n`).join("\n")}` : ""), rev);
+    } else {
+      const r = c.read || {}; if (!clean(r.sach)) throw new Error("Nhập tên sách.");
+      path = abs(`${DIRS.read}/${today}.md`); c.busy = true; renderCompose();
+      let text, rev;
+      try { const cur = await download(path); text = cur.text; rev = cur.rev; }
+      catch (e) { if (e.status !== 409) throw e; text = `---\ncssclasses:\n  - an-page\nloai: doc-sach\nngay: ${today}\n---\n\`\`\`dataviewjs\nawait dv.view("${SYS}/scripts/doc-sach", { mode: "day" })\n\`\`\`\n`; }
+      for (const k of ["sach", "tong-trang", "trang", "phut", "ghi-nho", "cau-noi", "kien-thuc", "suy-nghi", "cau-hoi"]) {
+        let v = r[k] ?? ""; if (["tong-trang", "trang", "phut"].includes(k)) v = v === "" ? "" : +v; else v = clean(v);
+        text = setFm(text, k, v);
+      }
+      await upload(path, text, rev);
+    }
+    S.compose = null; $(".mask")?.remove(); toast("✓ Đã lưu lên Dropbox");
+    await refreshOne(path).catch(() => sync(true)); S.view = S.view === "detail" ? "feed" : S.view; render();
+  } catch (e) { c.busy = false; c.err = e.message === "NEED_LOGIN" ? "Phiên đăng nhập hết hạn — tải lại trang." : (e.message || String(e)); renderCompose(); }
+}
+
+/* ---------- thiết lập lần đầu ---------- */
+function renderSetup(msg) {
+  const key = LS.get("appKey") || "", logged = !!LS.get("refresh");
+  $("#app").innerHTML = `<div class="setup"><div style="display:flex;align-items:center;gap:12px;margin-bottom:18px"><div class="logo" style="margin:0">A</div><h1 style="margin:0;font-size:22px">Andy Threads</h1></div>
+  <section class="panel">${msg ? `<p class="err">${esc(msg)}</p>` : ""}
+  ${!key || !logged ? `<h2 style="margin:0 0 8px;font-size:17px">1 · Kết nối Dropbox (làm một lần)</h2>
+    <ol><li>Mở <a href="https://www.dropbox.com/developers/apps/create" target="_blank" rel="noopener" style="text-decoration:underline">Dropbox App Console</a> → <b>Scoped access</b> → <b>Full Dropbox</b> → đặt tên bất kỳ (vd: <code>andy-threads-xyz</code>).</li>
+    <li>Tab <b>Permissions</b>: tích <code>files.metadata.read</code>, <code>files.content.read</code>, <code>files.content.write</code> → <b>Submit</b>.</li>
+    <li>Tab <b>Settings</b> → <b>OAuth 2 › Redirect URIs</b>, thêm đúng địa chỉ này:<br><code>${esc(REDIRECT)}</code></li>
+    <li>Cũng ở tab Settings, chép <b>App key</b> dán vào đây:</li></ol>
+    <div class="field"><input id="appkey" value="${esc(key)}" placeholder="App key" autocomplete="off"></div>
+    <div style="margin-top:14px"><button class="btn" data-act="login">Đăng nhập Dropbox</button></div>`
+  : `<h2 style="margin:0 0 8px;font-size:17px">2 · Chọn thư mục vault</h2>
+    <p style="line-height:1.5;color:#444">Thư mục trên Dropbox chứa <code>00 Andy</code> (Remotely Save thường đặt ở <code>/Apps/remotely-save/Andy_Vault</code>).</p>
+    <div class="field"><input id="rootin" value="${esc(root() || "/Apps/remotely-save/Andy_Vault")}"></div>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-act="saveroot">Dùng thư mục này</button><button class="btn-o" data-act="findroot">Tự tìm</button><button class="btn-d" data-act="logout">Đăng xuất</button></div>`}
+  </section><p style="font-size:12px;color:#8a8a8a;line-height:1.5;margin-top:14px">Trang này không có máy chủ và không lưu dữ liệu ở đâu khác ngoài Dropbox của bạn. App key và mã đăng nhập chỉ nằm trong trình duyệt này.</p></div>`;
+}
+async function checkRoot(r) { try { const m = await rpc("files/get_metadata", { path: r.replace(/\/+$/, "") + "/00 Andy" }); return m[".tag"] === "folder"; } catch { return false; } }
+async function findRoot() {
+  toast("Đang tìm thư mục có “Danh bạ email.md”…");
+  const j = await rpc("files/search_v2", { query: "Danh bạ email", options: { filename_only: true, max_results: 20, file_extensions: ["md"] } });
+  const hit = (j.matches || []).map(m => m.metadata.metadata.path_display).find(p => /\/00 Andy\/Danh bạ email\.md$/i.test(p));
+  if (!hit) throw new Error("Không tìm thấy — hãy nhập đường dẫn bằng tay.");
+  return hit.replace(/\/00 Andy\/Danh bạ email\.md$/i, "");
+}
+
+/* ---------- sự kiện ---------- */
+document.addEventListener("click", async ev => {
+  const el = ev.target.closest("[data-act]"); if (!el) { if (S.menu) { S.menu = null; render(); } return; }
+  const act = el.dataset.act, p = el.dataset.p;
+  if (act !== "open") ev.stopPropagation();
+  try {
+    switch (act) {
+      case "go": S.view = el.dataset.v; S.detail = null; S.limit = 60; S.editing = false; render(); window.scrollTo(0, 0); break;
+      case "filter": S.filter = el.dataset.f; S.limit = 60; render(); break;
+      case "more": S.limit = (S.limit || 60) + 60; render(); break;
+      case "ptab": S.ptab = el.dataset.t; render(); break;
+      case "open": if (ev.target.closest("a")) return; S.prev = S.view === "detail" ? S.prev : S.view; S.detail = S.byPath[p.toLowerCase()]; S.view = "detail"; S.editing = false; S.menu = null; render(); window.scrollTo(0, 0); break;
+      case "back": S.view = S.view === "detail" ? (S.prev || "feed") : "feed"; S.detail = null; S.editing = false; render(); break;
+      case "sync": await sync(); break;
+      case "like": {
+        const it = S.byPath[p.toLowerCase()]; const v = !it.liked; it.liked = v; render();
+        try { await modify(it, t => setFm(t, "tim", v)); it.fm.tim = v; } catch (e) { it.liked = !v; render(); throw e; }
+        break;
+      }
+      case "comment": {
+        const box = $("#cmbox"), txt = box.value.trim(); if (!txt) return; const it = S.detail; box.disabled = true;
+        await modify(it, t => /^## Bình luận\s*$/m.test(t) ? t.replace(/\s*$/, "") + `\n\n### ${stamp(new Date())}\n${txt}\n` : t.replace(/\s*$/, "") + `\n\n## Bình luận\n### ${stamp(new Date())}\n${txt}\n`);
+        await refreshOne(it.path); render(); break;
+      }
+      case "menu": S.menu = !S.menu; render(); break;
+      case "copy": await navigator.clipboard.writeText(relOf(S.detail.path)).catch(() => {}); S.menu = null; toast("Đã chép đường dẫn"); render(); break;
+      case "edit": S.editing = true; S.menu = null; render(); break;
+      case "canceledit": S.editing = false; render(); break;
+      case "saveedit": {
+        const nv = $("#editbox").value.trim(), it = S.detail;
+        await modify(it, t => { const { raw, body } = splitFm(t); const i = body.search(/^## Bình luận\s*$/m); return raw + nv + "\n\n" + (i < 0 ? "## Bình luận\n" : body.slice(i)); });
+        S.editing = false; await refreshOne(it.path); render(); toast("✓ Đã lưu"); break;
+      }
+      case "del": {
+        const it = S.detail; S.menu = null;
+        if (!confirm("Xóa bài này? File sẽ vào thùng rác Dropbox (khôi phục được trong 30 ngày).")) return render();
+        await rpc("files/delete_v2", { path: it.path }); S.items = S.items.filter(x => x !== it); delete S.byPath[it.path.toLowerCase()];
+        S.view = S.prev || "feed"; S.detail = null; render(); toast("Đã xóa"); break;
+      }
+      case "compose": S.compose = { kind: S.filter !== "all" && DIRS[S.filter] ? S.filter : "mail", lk: "course" }; await prefillToday(); renderCompose(); setTimeout(() => $(".mask textarea, .mask input")?.focus(), 30); break;
+      case "kind": grabCompose(); S.compose.kind = el.dataset.k; S.compose.err = ""; await prefillToday(); renderCompose(); break;
+      case "lk": grabCompose(); S.compose.lk = el.dataset.k; await prefillToday(); renderCompose(); break;
+      case "closecompose": S.compose = null; $(".mask")?.remove(); break;
+      case "post": await submitCompose(); break;
+      case "editprofile": {
+        const n = prompt("Tên hiển thị", LS.get("pname") || "Andy"); if (n == null) return; LS.set("pname", n.trim() || "Andy");
+        const f = prompt("Tên đầy đủ (tùy chọn)", LS.get("pfull") || ""); if (f != null) LS.set("pfull", f.trim());
+        const b = prompt("Mô tả", LS.get("pbio") ?? "Sống có chủ đích — làm ít việc hơn nhưng làm tốt hơn."); if (b != null) LS.set("pbio", b.trim());
+        render(); break;
+      }
+      case "login": { const k = $("#appkey").value.trim(); if (!k) return toast("Dán App key trước đã"); LS.set("appKey", k); await login(); break; }
+      case "saveroot": { const r = $("#rootin").value.trim().replace(/\/+$/, ""); if (!(await checkRoot(r))) return renderSetup(`Không thấy thư mục “00 Andy” trong ${r}.`); LS.set("root", r); cache = {}; saveCache(); render(); await sync(); loadAvatar(); break; }
+      case "findroot": { const r = await findRoot(); $("#rootin").value = r; toast("Đã tìm thấy: " + r); break; }
+      case "changeroot": LS.set("root", null); renderSetup(); break;
+      case "logout": if (!confirm("Đăng xuất Dropbox trên trình duyệt này?")) return; try { await rpc("auth/token/revoke", null); } catch {} LS.set("refresh", null); LS.set("root", null); LS.set("cache", null); tok = null; cache = {}; S.items = []; renderSetup(); break;
+    }
+  } catch (e) { console.error(e); if (e.message === "NEED_LOGIN") return renderSetup("Phiên đăng nhập hết hạn, hãy đăng nhập lại."); toast(/conflict/.test(e.summary || "") ? "File vừa bị sửa ở nơi khác — đã tải lại, hãy thử lại." : "⚠️ " + (e.message || e), 4500); if (/conflict/.test(e.summary || "")) sync(true); }
+});
+document.addEventListener("input", ev => {
+  if (ev.target.id === "c-sender") { const av = $(".mbody .av"), n = ev.target.value.trim() || "?"; if (av) { av.textContent = initials(n); av.style.background = `hsl(${hue(n)} 30% 42%)`; } }
+  if (ev.target.id === "q") { S.q = ev.target.value; clearTimeout(S.qt); S.qt = setTimeout(render, 200); } });
+document.addEventListener("keydown", ev => {
+  if (ev.target.id === "cmbox" && ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); $('[data-act="comment"]').click(); }
+  if (ev.target.closest && ev.target.closest(".mask") && ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); $('[data-act="post"]').click(); }
+  if (ev.key === "Escape" && S.compose) { S.compose = null; $(".mask")?.remove(); }
+});
+document.addEventListener("change", async ev => {
+  if (ev.target.id !== "avfile" || !ev.target.files[0]) return;
+  const f = ev.target.files[0]; if (f.size > 5e6) return toast("Ảnh quá lớn (tối đa 5 MB)");
+  const ext = (f.name.match(/\.(jpe?g|png|webp|gif)$/i) || [, "jpg"])[1].toLowerCase(), rel = `00 Andy/avatar.${ext}`;
+  try {
+    toast("Đang tải ảnh lên…");
+    let rev; try { rev = (await rpc("files/get_metadata", { path: abs(rel) })).rev; } catch {}
+    await upload(abs(rel), f, rev); LS.set("avatar", rel); await loadAvatar(); toast("✓ Đã đổi ảnh đại diện");
+  } catch (e) { toast("⚠️ " + e.message, 4500); }
+});
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S.synced && Date.now() - S.synced > 60e3) sync(true); });
+setInterval(() => { if (!document.hidden && LS.get("refresh") && root() && !S.compose && !S.editing) sync(true); }, 120e3);
+
+/* ---------- khởi động ---------- */
+(async () => {
+  try { await handleRedirect(); } catch (e) { return renderSetup(e.message); }
+  if (!LS.get("refresh") || !root()) return renderSetup();
+  render(); await sync(); loadAvatar();
+})();
+</script>
+</body>
+</html>
