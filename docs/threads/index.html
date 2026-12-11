@@ -282,7 +282,8 @@ Object.assign(I, {
   search: (sz = 22) => ph("magnifying-glass", 0, sz), plus: ph("plus", 0, 20), burger: ph("list", 0, 24), filter: ph("funnel-simple", 0, 20),
   back: ph("arrow-left", 0, 18), lock: ph("lock-simple", 0, 15), sparkle: (sz = 18) => ph("sparkle", 1, sz), close: ph("x", 0, 18),
 });
-I.nav = { home: f => ph("house", f, 24), search: f => ph("magnifying-glass", f, 24), mail: f => ph("paper-plane-tilt", f, 24), note: f => ph("bookmark-simple", f, 24),
+const HOME_D = "M10.63 3.67Q12 2.5 13.37 3.67L20.63 9.83Q22 11 22 12.8L22 19.5Q22 21.5 20 21.5L4 21.5Q2 21.5 2 19.5L2 12.8Q2 11 3.37 9.83Z";
+I.nav = { home: f => `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="${HOME_D}" fill="${f ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>`, search: f => ph("magnifying-glass", f, 24), mail: f => ph("paper-plane-tilt", f, 24), note: f => ph("bookmark-simple", f, 24),
   lesson: f => ph("graduation-cap", f, 24), read: f => ph("book-open", f, 24), profile: f => ph("user", f, 24), following: f => ph("chat-circle-dots", f, 24),
   liked: f => ph("heart", f, 24), tasks: f => ph("clipboard-text", f, 24), ai: f => ph("robot", f, 24) };
 
