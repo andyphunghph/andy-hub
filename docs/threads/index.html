@@ -13,23 +13,32 @@ body{margin:0;background:var(--bg);font-family:var(--font);color:var(--ink);font
 a{color:var(--ink);text-decoration:none}
 button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
 svg{display:block}
-.shell{display:flex;align-items:flex-start;min-height:100vh}
-.rail{flex:0 0 76px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 0;position:sticky;top:0;height:100vh}
-.logo{width:40px;height:40px;border-radius:12px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;margin-bottom:28px;border:0;cursor:pointer}
-.navb{width:56px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:0;background:none;cursor:pointer;color:#9a9a9a}
-.navb:hover{background:#f0f0f0}.navb.on{color:var(--ink)}.navb.plus{background:#f2f2f2}
-.rail .grow{flex:1}
-.body{flex:1;min-width:0;display:flex;justify-content:center;gap:36px;padding:10px 20px 80px}
-main{flex:0 1 800px;min-width:0;display:flex;flex-direction:column;align-items:center}
-.top{width:100%;display:flex;align-items:center;justify-content:space-between;padding:8px 28px 18px}
+/* 3 cột: menu trái (sát mép) · cột bài (giữa) · cột phải (sát mép phải) */
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr) 340px;min-height:100vh;background:#fff}
+.side-l{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:16px 16px 20px 16px}
+.brand{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 22px 8px}
+.brand b{font-size:26px;font-weight:800;font-style:italic;letter-spacing:-.5px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.brand .mk{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-style:normal;display:inline-flex;align-items:center;justify-content:center}
+.navi{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff;color:var(--ink);font-size:15px;padding:8px 12px;border-radius:10px;cursor:pointer;text-align:left;font-weight:400}
+.navi svg{width:22px;height:22px;flex:0 0 22px}
+.navi:hover{background:#f6f6f6}
+.navi.on{background:#efefef;font-weight:600}
+.navsec{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute);padding:18px 12px 6px;border-top:1px solid var(--line);margin-top:10px}
+.side-l .grow{flex:1}
+.newbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border:0;border-radius:23px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.hmenu{position:relative}
+.body{min-width:0;display:flex;justify-content:center;padding:6px 16px 80px}
+main{width:100%;max-width:640px;min-width:0;display:flex;flex-direction:column;align-items:center}
+.top{width:100%;display:flex;align-items:center;justify-content:space-between;padding:10px 24px 14px}
 .top .tl,.top .tr{display:flex;align-items:center;gap:12px}
-.top h1{margin:0;font-size:20px;font-weight:600}
+.top h1{margin:0;font-size:17px;font-weight:600}
 .sync{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute2);border:0;background:none;cursor:pointer}
 .ibtn{border:0;background:none;cursor:pointer;color:var(--ink);padding:4px;border-radius:8px}.ibtn:hover{background:#f0f0f0}
 .dot{width:8px;height:8px;border-radius:50%;background:#2e9e5b}.dot.busy{background:#e0a100}.dot.err{background:#d33}
 .back{width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.panel{width:100%;background:#fff;border:1px solid var(--line2);border-radius:24px;overflow:visible}
+.panel{width:100%;background:#fff;border:1px solid var(--line2);border-radius:24px;overflow:visible;box-shadow:0 0 12px rgba(0,0,0,.03)}
 .panel>:first-child{border-top-left-radius:24px;border-top-right-radius:24px}
+.panel>:last-child{border-bottom-left-radius:24px;border-bottom-right-radius:24px}
 .panel+.panel{margin-top:16px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 24px;border-bottom:1px solid var(--line)}
 .chip{border:1px solid #dedede;background:#fff;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:500;cursor:pointer}
@@ -96,14 +105,15 @@ main{flex:0 1 800px;min-width:0;display:flex;flex-direction:column;align-items:c
 .search{width:100%;border:1px solid var(--line2);border-radius:14px;padding:12px 16px;font-size:15px;background:#fff}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{font-size:12px;color:var(--mute);font-weight:500;text-align:left;padding:8px 20px;border-bottom:1px solid var(--line)}.tbl td{padding:10px 20px;border-bottom:1px solid var(--line)}.tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
 /* cột phải */
-aside.side{flex:0 0 340px;position:sticky;top:0;align-self:flex-start;padding-top:8px;max-height:100vh;overflow-y:auto}
-.sbar{display:flex;align-items:center;gap:10px;background:#f0f0f0;border-radius:16px;padding:12px 16px;color:var(--mute)}
-.sbar input{flex:1;border:0;background:none;font-size:15px;outline:none;color:var(--ink)}
-.sbox{padding:22px 14px 6px}
-.sbox h2{margin:0;font-size:19px;font-weight:700}
+aside.side{position:sticky;top:0;align-self:start;padding:14px 28px 20px 4px;max-height:100vh;overflow-y:auto}
+.sbar{display:flex;align-items:center;gap:8px;background:#f3f3f3;border-radius:20px;padding:0 14px;height:40px;color:var(--mute)}
+.sbar input{flex:1;border:0;background:none;font-size:15px;outline:none;color:var(--ink);min-width:0}
+.sbar .flt{border:0;background:none;color:#aaa;cursor:pointer;padding:2px}
+.sbox{padding:20px 10px 4px}
+.sbox h2{margin:0;font-size:17px;font-weight:700}
 .sbox .sub{font-size:13px;color:var(--mute);margin-top:2px}
 .sitem{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 0;cursor:pointer}
-.sitem .st{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.sitem .st{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
 .sitem .sd{font-size:13px;color:var(--mute);margin-top:3px;line-height:1.4}
 .spill{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:var(--mute2);background:#efefef;border-radius:8px;padding:3px 8px}
 .more{border:0;background:none;color:var(--mute);font-size:15px;padding:6px 0;cursor:pointer}
@@ -143,10 +153,11 @@ aside.side{flex:0 0 340px;position:sticky;top:0;align-self:flex-start;padding-to
 .menu-pop{position:absolute;right:0;top:34px;background:#fff;border:1px solid var(--line2);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.1);padding:6px;z-index:5;min-width:170px}
 .menu-pop button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px}.menu-pop button:hover{background:#f3f3f3}
 .keep{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media (max-width:1240px){aside.side{display:none}}
+@media (max-width:1180px){.shell{grid-template-columns:240px minmax(0,1fr)}aside.side{display:none}}
+@media (max-width:900px){.shell{grid-template-columns:72px minmax(0,1fr)}.navi span,.navsec,.brand b span:not(.mk),.brand .hmenu,.newbtn span{display:none}.navi{justify-content:center;padding:10px 0}.newbtn{width:46px}.side-l{padding:16px 12px}}
 @media (max-width:700px){
- .shell{flex-direction:column}.rail{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:6px;z-index:10}
- .logo,.rail .grow{display:none}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.keep{grid-template-columns:1fr}.toast{bottom:84px}
+ .shell{display:block}.side-l{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:6px;z-index:10}
+ .brand,.navsec,.side-l .grow,.newbtn,.navi.optional{display:none}.navi{width:auto}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.keep{grid-template-columns:1fr}.toast{bottom:84px}
  .chain{padding:0 14px}.post{padding:12px 14px 8px}.top{padding:8px 10px 14px}
 }
 </style>
@@ -226,6 +237,20 @@ const I = {
   check: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',
   back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>',
   newpost: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
+  nav: {
+    home: f => `<svg viewBox="0 0 24 24" fill="${f ? "currentColor" : "none"}" stroke="currentColor" stroke-width="${f ? 2 : 1.8}" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V20.5h-5.5v-6h-6v6H3.5z"/></svg>`,
+    search: f => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${f ? 2.8 : 1.8}" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>`,
+    mail: f => `<svg viewBox="0 0 24 24" fill="${f ? "currentColor" : "none"}" stroke="currentColor" stroke-width="${f ? 2 : 1.8}" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="m21 3-11 10" ${f ? 'stroke="#fff"' : ""}/></svg>`,
+    note: f => `<svg viewBox="0 0 24 24" fill="${f ? "currentColor" : "none"}" stroke="currentColor" stroke-width="${f ? 2 : 1.8}" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg>`,
+    lesson: f => `<svg viewBox="0 0 24 24" fill="${f ? "currentColor" : "none"}" stroke="currentColor" stroke-width="${f ? 2 : 1.8}" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11" fill="none"/></svg>`,
+    read: f => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${f ? 2.6 : 1.8}" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5C7 18 10 18.5 12 20c2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z" ${f ? 'fill="currentColor"' : ""}/><path d="M12 6.5V20" ${f ? 'stroke="#fff"' : ""}/></svg>`,
+    profile: f => `<svg viewBox="0 0 24 24" fill="${f ? "currentColor" : "none"}" stroke="currentColor" stroke-width="${f ? 2 : 1.8}" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6z"/></svg>`,
+    following: f => `<svg viewBox="0 0 24 24" fill="${f ? "currentColor" : "none"}" stroke="currentColor" stroke-width="${f ? 2 : 1.8}" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>`,
+    liked: f => `<svg viewBox="0 0 24 24" fill="${f ? "currentColor" : "none"}" stroke="currentColor" stroke-width="${f ? 2 : 1.8}" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`,
+    tasks: f => `<svg viewBox="0 0 24 24" fill="${f ? "currentColor" : "none"}" stroke="currentColor" stroke-width="${f ? 2 : 1.8}" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4" stroke="${f ? "#fff" : "currentColor"}" stroke-linecap="round"/></svg>`,
+  },
+  burger: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h10"/></svg>',
+  filter: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>',
   more: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
   lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
 };
@@ -580,23 +605,31 @@ function postHtml(it) {
   const last = it.cm[it.cm.length - 1];
   return `<article class="post" data-act="open" data-p="${esc(it.path)}"><div class="cav">${avatar(it.sender)}${it.parts.length > 1 ? '<div class="vline"></div>' : ""}</div><div class="pcol">${head(it)}${partHtml(it, 0, false)}${actions(it, false)}${last ? `<div class="lastc">${avatar("Andy", "xs")}<span><b>Andy</b> <span style="color:#8a8a8a;font-size:12px">${esc(whenShort(last.time))}</span><br>${inline(firstText(last.text).slice(0, 200))}</span></div>` : ""}</div></article>`;
 }
-function rail() {
-  const v = S.view;
-  return `<nav class="rail" aria-label="Điều hướng chính">
-    <button class="logo" data-act="go" data-v="feed" aria-label="Andy Threads">A</button>
-    <button class="navb${v === "feed" ? " on" : ""}" data-act="go" data-v="feed" aria-label="Luồng chung">${v === "feed" ? I.home : I.homeO}</button>
-    <button class="navb${v === "search" ? " on" : ""}" data-act="go" data-v="search" aria-label="Tìm kiếm">${I.search()}</button>
-    <button class="navb plus" data-act="compose" aria-label="Đăng bài mới">${I.plus}</button>
-    <button class="navb${v === "tasks" ? " on" : ""}" data-act="go" data-v="tasks" aria-label="Việc cần làm">${I.todo}</button>
-    <button class="navb${v === "liked" ? " on" : ""}" data-act="go" data-v="liked" aria-label="Đã thả tim">${I.heart(v === "liked", 26)}</button>
-    <button class="navb${v === "profile" ? " on" : ""}" data-act="go" data-v="profile" aria-label="Hồ sơ">${S.avatar ? `<div class="av xs" style="width:28px;height:28px;flex-basis:28px"><img src="${esc(S.avatar)}" alt=""></div>` : I.user}</button>
-    <div class="grow"></div></nav>`;
+const NAV = [   // [khóa, nhãn, view, bộ lọc]
+  ["all", "Dành cho bạn", "feed", "all", "home"], ["search", "Tìm kiếm", "search", null, "search"], ["mail", "Email", "feed", "mail", "mail"],
+  ["note", "Ghi chú", "feed", "note", "note"], ["lesson", "Bài học", "feed", "lesson", "lesson"], ["read", "Sách đang đọc", "feed", "read", "read"], ["profile", "Trang cá nhân", "profile", null, "profile"],
+];
+const NAV2 = [["following", "Đang theo dõi", "following", null, "following"], ["liked", "Việc quan trọng", "liked", null, "liked"], ["tasks", "Việc cần làm", "tasks", null, "tasks"]];
+const navKey = () => S.view === "feed" ? S.filter : S.view === "detail" ? (S.prevNav || "all") : S.view;
+const TITLE = { all: "Dành cho bạn", mail: "Email", note: "Ghi chú", lesson: "Bài học", read: "Sách đang đọc", task: "Việc cần làm" };
+function sideL() {
+  const k = navKey();
+  const item = ([key, label, , , ic]) => `<button class="navi${k === key ? " on" : ""}${["note", "lesson", "read"].includes(key) ? " optional" : ""}" data-act="nav" data-k="${key}" aria-current="${k === key ? "page" : "false"}" aria-label="${label}">${I.nav[ic](k === key)}<span>${label}</span></button>`;
+  return `<nav class="side-l" aria-label="Điều hướng chính">
+    <div class="brand"><b data-act="nav" data-k="all"><span class="mk">A</span><span>andy hub</span></b>
+      <div class="hmenu"><button class="ibtn" data-act="menu" data-p="__app" aria-label="Menu" aria-expanded="${S.menu === "__app"}">${I.burger}</button>${S.menu === "__app" ? `<div class="menu-pop" style="left:0;right:auto"><button data-act="sync">Đồng bộ ngay${S.synced ? ` <span style="color:#999">· ${hm(S.synced)}</span>` : ""}</button><button data-act="changeroot">Đổi thư mục vault</button><button data-act="logout" style="color:#b3261e">Đăng xuất</button></div>` : ""}</div></div>
+    ${NAV.map(item).join("")}
+    <div class="navsec"><span>Bảng feed khác</span></div>
+    ${NAV2.map(item).join("")}
+    <div class="grow"></div>
+    <button class="newbtn" data-act="compose" data-k="note" aria-label="Ghi chú mới">${I.plus}<span>Ghi chú mới</span></button>
+  </nav>`;
 }
 function topBar(title, backable) {
   const st = S.loading ? "busy" : S.error ? "err" : "";
-  return `<div class="top"><div class="tl">${backable ? `<button class="back" data-act="back" aria-label="Quay lại">${I.back}</button>` : ""}<h1>${esc(title)}</h1></div><div class="tr"><button class="sync" data-act="sync" title="${S.synced ? "Đồng bộ lúc " + hm(S.synced) : "Đồng bộ"}"><span class="dot ${st}"></span>${S.loading ? "Đang tải…" : S.error ? "Lỗi" : "Dropbox"}</button><button class="ibtn" data-act="compose" aria-label="Đăng bài mới" title="Đăng bài mới">${I.newpost}</button></div></div>`;
+  return `<div class="top"><div class="tl">${backable ? `<button class="back" data-act="back" aria-label="Quay lại">${I.back}</button>` : ""}<h1>${esc(title)}</h1></div><div class="tr"><button class="sync" data-act="sync" title="${S.synced ? "Đồng bộ lúc " + hm(S.synced) + " · bấm để đồng bộ lại" : "Đồng bộ"}"><span class="dot ${st}"></span>${S.loading ? "Đang tải…" : S.error ? "Lỗi" : ""}</button></div></div>`;
 }
-function renderTop() { const t = $(".top .sync"); if (t) t.innerHTML = `<span class="dot ${S.loading ? "busy" : S.error ? "err" : ""}"></span>${S.loading ? "Đang tải…" : S.error ? "Lỗi" : "Dropbox"}`; }
+function renderTop() { const t = $(".top .sync"); if (t) t.innerHTML = `<span class="dot ${S.loading ? "busy" : S.error ? "err" : ""}"></span>${S.loading ? "Đang tải…" : S.error ? "Lỗi" : ""}`; }
 const typing = () => { const a = document.activeElement; return (a && /^(TEXTAREA|INPUT)$/.test(a.tagName) && a.id !== "q" && a.id !== "q2") || !!($("#cmbox") && $("#cmbox").value.trim()) || !!S.compose; };
 const FILTERS = [["all", "Tất cả"], ["mail", "Email MIVN"], ["note", "Ghi chú"], ["lesson", "Bài học"], ["read", "Đọc sách"], ["task", "Việc cần làm"]];
 function feedList(list, emptyMsg) { const L = S.limit || 60; return list.length ? list.slice(0, L).map(postHtml).join("") + (list.length > L ? `<div style="padding:14px;text-align:center"><button class="chip" data-act="more">Xem thêm (${list.length - L})</button></div>` : "") : `<div class="empty">${emptyMsg}</div>`; }
@@ -610,8 +643,8 @@ function viewFeed() {
   const tt = todayTask();
   let list = S.filter === "all" ? S.items : S.items.filter(x => x.kind === S.filter);
   if (tt) list = list.filter(x => x !== tt);
-  return topBar("Luồng chung") + `<section class="panel"><div class="tabs" role="tablist">${FILTERS.map(([k, l]) => `<button class="chip${S.filter === k ? " on" : ""}" data-act="filter" data-f="${k}">${l}</button>`).join("")}</div>
-    <button class="quick" data-act="compose">${avatar("Andy")}<span class="ph">Có gì mới, Andy?</span><span class="btn-o">Đăng</span></button>
+  return topBar(TITLE[S.filter] || "Dành cho bạn") + `<section class="panel">
+    <button class="quick" data-act="compose">${avatar("Andy")}<span class="ph">Có gì mới?</span><span class="btn-o">Đăng</span></button>
     ${S.filter === "all" || S.filter === "task" ? todayCard() : ""}
     ${S.error ? `<div class="empty err">${esc(S.error)}</div>` : ""}${S.loading && !S.items.length ? '<div class="empty">Đang tải từ Dropbox…</div>' : feedList(list, "Chưa có bài nào.")}</section>`;
 }
@@ -624,10 +657,15 @@ function viewSearch() {
   return topBar("Tìm kiếm") + `<div style="width:100%;margin-bottom:14px"><input class="search" id="q" type="search" placeholder="Tìm người gửi, nội dung, bình luận, việc cần làm…" value="${esc(S.q)}" aria-label="Tìm kiếm"></div>
     <section class="panel">${q ? feedList(searchHits(q), "Không tìm thấy.") : '<div class="empty">Gõ để tìm trong email, ghi chú, bài học, nhật ký đọc và việc cần làm.</div>'}</section>`;
 }
-function viewLiked() { return topBar("Đã thả tim") + `<section class="panel">${feedList(S.items.filter(x => x.liked), "Chưa thả tim bài nào.")}</section>`; }
+function viewFollowing() {
+  const lastCm = x => x.cm.reduce((m, c) => c.time > m ? c.time : m, "");
+  const list = S.items.filter(x => x.cm.length).sort((a, b) => lastCm(b).localeCompare(lastCm(a)));
+  return topBar("Đang theo dõi") + `<section class="panel"><div class="todaycard" style="background:#fff"><span class="hint" style="font-size:13px">Những bài đang có bình luận (trả lời, FWD, việc cần theo) — bài có bình luận mới nhất ở trên.</span></div>${feedList(list, "Chưa có bài nào đang theo dõi. Viết bình luận vào một bài để theo dõi nó.")}</section>`;
+}
+function viewLiked() { return topBar("Việc quan trọng") + `<section class="panel">${feedList(S.items.filter(x => x.liked), "Chưa thả tim bài nào.")}</section>`; }
 function viewTasks() {
   const st = taskStats();
-  return topBar("Việc cần làm", true) + `<section class="panel">${todayCard()}</section>
+  return topBar("Việc cần làm") + `<section class="panel">${todayCard()}</section>
     <section class="panel"><div class="tabs" style="border-bottom:1px solid var(--line)"><b style="font-size:15px">Tất cả việc · xếp theo chuỗi</b></div>
     ${st.length ? `<table class="tbl"><thead><tr><th>Việc</th><th style="text-align:right">Chuỗi</th><th style="text-align:right">Hoàn thành</th><th style="text-align:right">Lần cuối</th></tr></thead><tbody>${st.map(s => `<tr><td>${s.today === "done" ? "✅ " : s.today === "open" ? "⭕ " : ""}${esc(s.name)}</td><td class="n">${s.streak ? "🔥 " + s.streak : "—"}</td><td class="n">${s.total}</td><td class="n">${s.last ? esc(when(s.last, false)) : "—"}</td></tr>`).join("")}</tbody></table>` : '<div class="empty">Chưa có việc nào. Đặt 3 việc đầu tiên ở ô phía trên.</div>'}</section>
     <section class="panel"><div class="tabs" style="border-bottom:1px solid var(--line)"><b style="font-size:15px">Lịch sử theo ngày</b></div>${feedList(taskItems().filter(x => x !== todayTask()), "Chưa có ngày nào.")}</section>`;
@@ -650,7 +688,7 @@ function viewProfile() {
   const name = LS.get("pname") || "Andy", full = LS.get("pfull") || "", bio = LS.get("pbio") ?? "Sống có chủ đích — làm ít việc hơn nhưng làm tốt hơn.";
   const lists = { posts: S.items.filter(x => x.kind !== "mail"), liked: S.items.filter(x => x.liked), lesson: S.items.filter(x => x.kind === "lesson"), read: S.items.filter(x => x.kind === "read") };
   const best = taskStats()[0];
-  return topBar("Hồ sơ", true) + `<section class="panel">
+  return topBar("Trang cá nhân") + `<section class="panel">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:26px 26px 10px;flex-wrap:wrap">
       <div style="flex:1;min-width:220px"><div style="font-size:26px;font-weight:700">${esc(name)}</div>
         <div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:14px;color:#555;flex-wrap:wrap">${full ? `<span>${esc(full)}</span>` : ""}<span style="display:flex;align-items:center;gap:4px;font-size:12px;background:#f1f1f1;border-radius:99px;padding:2px 9px">${I.lock}Chỉ mình tôi</span></div>
@@ -687,7 +725,7 @@ function sideHtml() {
       <div class="bcol"><div class="bt" title="${esc(b.name)}">${esc(b.name)}</div><div class="bs">${b.fresh ? "Chưa ghi buổi đọc nào" : b.at ? `Trang ${b.at}${b.tot ? "/" + b.tot + " · " + pct + "%" : ""}` : "Đang đọc"}${b.last ? " · " + esc(when(b.last, false)) : ""}</div>${b.note ? `<div class="bd">${esc(b.note)}</div>` : ""}</div>
       <button class="readon" data-act="readon" data-b="${esc(b.name)}">Đọc tiếp</button></div>`;
   };
-  return `<div class="sbar">${I.search(18)}<input id="q2" type="search" placeholder="Tìm kiếm" value="${esc(S.view === "search" ? "" : S.q2 || "")}" aria-label="Tìm kiếm"></div>
+  return `<div class="sbar">${I.search(18)}<input id="q2" type="search" placeholder="Tìm kiếm" value="${esc(S.view === "search" ? "" : S.q2 || "")}" aria-label="Tìm kiếm"><button class="flt" data-act="nav" data-k="search" aria-label="Tìm nâng cao">${I.filter}</button></div>
     <div class="sbox"><h2>Việc cần làm</h2><div class="sub">3 việc có chuỗi cao nhất · tích khi xong</div>
       ${st.length ? st.map(taskRow).join("") : '<p class="sd" style="color:#8a8a8a;font-size:13px;margin:12px 0">Chưa có việc nào.</p>'}
       <button class="more" data-act="go" data-v="tasks">Hiển thị thêm</button></div>
@@ -699,9 +737,9 @@ function renderSide() { const a = $("aside.side"); if (a) a.innerHTML = sideHtml
 function render() {
   if (!LS.get("refresh") || !LS.get("appKey") || !root()) return renderSetup();
   const v = S.view;
-  const html = v === "search" ? viewSearch() : v === "liked" ? viewLiked() : v === "profile" ? viewProfile() : v === "detail" ? viewDetail() : v === "tasks" ? viewTasks() : viewFeed();
+  const html = v === "search" ? viewSearch() : v === "liked" ? viewLiked() : v === "following" ? viewFollowing() : v === "profile" ? viewProfile() : v === "detail" ? viewDetail() : v === "tasks" ? viewTasks() : viewFeed();
   const ae = document.activeElement, fid = ae && (ae.id === "q" || ae.id === "q2") ? ae.id : null, pos = fid ? ae.selectionStart : 0;
-  $("#app").innerHTML = `<div class="shell">${rail()}<div class="body"><main>${html}</main><aside class="side" aria-label="Việc cần làm và sách đang đọc">${sideHtml()}</aside></div></div>`;
+  $("#app").innerHTML = `<div class="shell">${sideL()}<div class="body"><main>${html}</main></div><aside class="side" aria-label="Việc cần làm và sách đang đọc">${sideHtml()}</aside></div>`;
   if (fid) { const q = document.getElementById(fid); if (q) { q.focus(); try { q.setSelectionRange(pos, pos); } catch {} } }
 }
 
@@ -912,12 +950,16 @@ document.addEventListener("click", async ev => {
   if (act !== "open") ev.stopPropagation();
   try {
     switch (act) {
+      case "nav": {
+        const k = el.dataset.k, n = [...NAV, ...NAV2].find(x => x[0] === k); if (!n) break;
+        S.view = n[2]; if (n[3]) S.filter = n[3]; S.detail = null; S.limit = 60; S.menu = null; render(); window.scrollTo(0, 0); break;
+      }
       case "go": S.view = el.dataset.v; S.detail = null; S.limit = 60; S.menu = null; render(); window.scrollTo(0, 0); break;
       case "filter": S.filter = el.dataset.f; S.limit = 60; render(); break;
-      case "filterread": S.view = "feed"; S.filter = "read"; render(); window.scrollTo(0, 0); break;
+      case "filterread": S.view = "feed"; S.filter = "read"; S.menu = null; render(); window.scrollTo(0, 0); break;
       case "more": S.limit = (S.limit || 60) + 60; render(); break;
       case "ptab": S.ptab = el.dataset.t; render(); break;
-      case "open": if (ev.target.closest("a")) return; S.prev = S.view === "detail" ? S.prev : S.view; S.detail = S.byPath[p.toLowerCase()]; S.view = "detail"; S.menu = null; render(); window.scrollTo(0, 0); break;
+      case "open": if (ev.target.closest("a")) return; if (S.view !== "detail") S.prevNav = navKey(); S.prev = S.view === "detail" ? S.prev : S.view; S.detail = S.byPath[p.toLowerCase()]; S.view = "detail"; S.menu = null; render(); window.scrollTo(0, 0); break;
       case "back": S.view = S.view === "detail" ? (S.prev || "feed") : "feed"; S.detail = null; render(); break;
       case "sync": await sync(); break;
       case "like": {
