@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Andy Threads</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--ink:#0f0f0f;--mute:#8a8a8a;--mute2:#6b6b6b;--line:#ededed;--line2:#e3e3e3;--bg:#fafafa;--heart:#ff3040}
+:root{--ink:#0f0f0f;--mute:#8a8a8a;--mute2:#6b6b6b;--line:#ededed;--line2:#e3e3e3;--bg:#fafafa;--heart:#ff3040;
+  --font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Inter,system-ui,sans-serif;color:var(--ink);font-size:15px}
+body{margin:0;background:var(--bg);font-family:var(--font);color:var(--ink);font-size:15px;-webkit-font-smoothing:antialiased}
 a{color:var(--ink);text-decoration:none}
 button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
 svg{display:block}
@@ -20,13 +19,14 @@ svg{display:block}
 .navb{width:56px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:0;background:none;cursor:pointer;color:#9a9a9a}
 .navb:hover{background:#f0f0f0}.navb.on{color:var(--ink)}.navb.plus{background:#f2f2f2}
 .rail .grow{flex:1}
-main{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:14px 16px 80px}
-.top{width:100%;max-width:660px;display:flex;align-items:center;justify-content:space-between;padding:6px 4px 14px}
+.body{flex:1;min-width:0;display:flex;justify-content:center;gap:28px;padding:14px 16px 80px}
+main{flex:0 1 660px;min-width:0;display:flex;flex-direction:column;align-items:center}
+.top{width:100%;display:flex;align-items:center;justify-content:space-between;padding:6px 4px 14px}
 .top h1{margin:0;font-size:15px;font-weight:700}
 .sync{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute2);border:0;background:none;cursor:pointer;min-width:90px;justify-content:flex-end}
 .dot{width:8px;height:8px;border-radius:50%;background:#2e9e5b}.dot.busy{background:#e0a100}.dot.err{background:#d33}
 .back{width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.panel{width:100%;max-width:660px;background:#fff;border:1px solid var(--line2);border-radius:24px;overflow:hidden}
+.panel{width:100%;background:#fff;border:1px solid var(--line2);border-radius:24px;overflow:hidden}
 .panel+.panel{margin-top:16px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px;border-bottom:1px solid var(--line)}
 .chip{border:1px solid #dedede;background:#fff;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:500;cursor:pointer}
@@ -44,17 +44,18 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;pa
 .post:hover{background:#fcfcfc}.post:last-child{border-bottom:0}
 .pcol{flex:1;min-width:0}
 .ph{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.who{font-weight:600}.sep{color:#9a9a9a}.fold{font-weight:500;color:#555}
+.who{font-weight:600}.sep{color:#9a9a9a}.fold{font-weight:400;color:#555}
 .badge{font-size:12px;border-radius:6px;padding:1px 7px}
-.b-mail{color:#4f6d8f;background:#eef3f8}.b-note{color:#6b5a8f;background:#f2eff8}.b-lesson{color:#8a6420;background:#f8f2e6}.b-read{color:#4f7a4a;background:#eef5ec}
+.b-mail{color:#4f6d8f;background:#eef3f8}.b-note{color:#6b5a8f;background:#f2eff8}.b-lesson{color:#8a6420;background:#f8f2e6}.b-read{color:#4f7a4a;background:#eef5ec}.b-task{color:#9a3d2e;background:#fbeeeb}
 .time{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
 .subj{font-size:13px;color:var(--mute);margin-top:2px}
 .ttl{font-weight:600;margin-top:6px}
 .md{line-height:1.5;margin-top:6px;overflow-wrap:anywhere}
-.md p{margin:0 0 6px}.md ul,.md ol{margin:2px 0 6px;padding-left:22px}.md h3,.md h4{font-size:15px;margin:8px 0 4px}
+.md p{margin:0 0 6px}.md ul,.md ol{margin:2px 0 6px;padding-left:22px}.md h4{font-size:15px;margin:8px 0 4px}
+.md>:last-child{margin-bottom:0}
 .md code{background:#f3f3f3;border-radius:4px;padding:0 4px;font-size:13px}
 .md blockquote{margin:6px 0;padding-left:12px;border-left:3px solid var(--line2);color:#444}
-.clip{max-height:9.5em;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+.cnt{display:inline-block;font-size:12px;color:var(--mute);background:#f2f2f2;border-radius:99px;padding:1px 8px;margin-left:4px;vertical-align:1px}
 .acts{display:flex;gap:4px;margin:10px 0 0 -8px;align-items:center}
 .act{display:flex;align-items:center;gap:6px;border:0;background:none;padding:6px 8px;border-radius:99px;cursor:pointer;font-size:13px;color:#555}
 .act:hover{background:#f2f2f2}.act.liked{color:var(--heart)}
@@ -63,12 +64,49 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;pa
 .bar{height:6px;background:#eee;border-radius:99px;margin-top:8px;overflow:hidden}.bar>div{height:100%;background:#4f7a4a}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pill{font-size:12px;border:1px solid var(--line2);border-radius:99px;padding:3px 10px}
 .empty{padding:40px 20px;text-align:center;color:var(--mute)}
+/* chuỗi bài */
+.chain{display:flex;gap:12px;padding:0 22px}
+.chain .cav{display:flex;flex-direction:column;align-items:center;padding-top:16px}
+.chain .vline{flex:1;width:2px;background:#e3e3e3;border-radius:2px;margin:6px 0 -14px}
+.chain .pcol{padding:16px 0 12px}
+/* việc cần làm */
+.tasks{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.task{display:flex;align-items:center;gap:10px;border:0;background:none;padding:6px 4px;border-radius:10px;cursor:pointer;text-align:left;width:100%;font-size:15px}
+.task:hover{background:#f4f4f4}
+.ck{flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:2px solid #c9c9c9;display:flex;align-items:center;justify-content:center}
+.task.done .ck{background:var(--ink);border-color:var(--ink)}
+.task.done .tt{color:var(--mute);text-decoration:line-through}
+.streak{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap}
+.todaycard{padding:16px 20px;border-bottom:1px solid var(--line);background:#fffdf8}
+.todaycard h3{margin:0;font-size:14px}
 .cm{display:flex;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line)}
 .reply{display:flex;gap:12px;padding:16px 22px 20px;align-items:flex-start}
 .reply textarea,.field textarea,.field input,.field select{width:100%;border:1px solid var(--line2);border-radius:12px;padding:9px 12px;line-height:1.45;resize:vertical;background:#fff}
 .field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute2)}
+.field input,.field textarea,.field select{font-size:15px;color:var(--ink)}
 .field input:focus,.field textarea:focus,.reply textarea:focus,.search:focus{outline:none;border-color:var(--ink)}
 .search{width:100%;border:1px solid var(--line2);border-radius:14px;padding:12px 16px;font-size:15px;background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{font-size:12px;color:var(--mute);font-weight:500;text-align:left;padding:8px 20px;border-bottom:1px solid var(--line)}.tbl td{padding:10px 20px;border-bottom:1px solid var(--line)}.tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+/* cột phải */
+aside.side{flex:0 0 330px;position:sticky;top:0;align-self:flex-start;padding-top:8px;max-height:100vh;overflow-y:auto}
+.sbar{display:flex;align-items:center;gap:10px;background:#f0f0f0;border-radius:16px;padding:12px 16px;color:var(--mute)}
+.sbar input{flex:1;border:0;background:none;font-size:15px;outline:none;color:var(--ink)}
+.sbox{padding:22px 14px 6px}
+.sbox h2{margin:0;font-size:19px;font-weight:700}
+.sbox .sub{font-size:13px;color:var(--mute);margin-top:2px}
+.sitem{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 0;cursor:pointer}
+.sitem .st{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.sitem .sd{font-size:13px;color:var(--mute);margin-top:3px;line-height:1.4}
+.spill{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:var(--mute2);background:#efefef;border-radius:8px;padding:3px 8px}
+.more{border:0;background:none;color:var(--mute);font-size:15px;padding:6px 0;cursor:pointer}
+.book{display:flex;gap:12px;align-items:flex-start;padding:12px 0}
+.cover{flex:0 0 44px;width:44px;height:62px;border-radius:6px;background:#e9e6df;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;color:#8a7f6a;font-weight:700;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cover img{width:100%;height:100%;object-fit:cover}
+.book .bt{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.book .bs{font-size:13px;color:var(--mute)}
+.book .bd{font-size:13px;margin-top:4px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bcol{flex:1;min-width:0}
+.readon{border:1px solid #d6d6d6;background:#fff;border-radius:10px;padding:6px 12px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
 /* modal */
 .mask{position:fixed;inset:0;background:rgba(15,15,15,.55);display:flex;flex-direction:column;align-items:center;padding:56px 16px;overflow-y:auto;z-index:20}
 .mhead{width:100%;max-width:640px;display:flex;align-items:center;justify-content:space-between;color:#fff;padding:0 6px 12px}
@@ -81,6 +119,7 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;pa
 .mfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px 18px;flex-wrap:wrap}
 .lock{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute2)}
 .err{color:#b3261e;font-size:13px}
+.hint{font-size:12px;color:var(--mute)}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .stat{border:1px solid #ececec;border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--mute2)}
 .ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
@@ -93,12 +132,14 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;pa
 .setup code{background:#f3f3f3;border-radius:5px;padding:1px 6px;font-size:13px;word-break:break-all}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;z-index:30;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 .menu{position:relative}
-.menu-pop{position:absolute;right:0;top:34px;background:#fff;border:1px solid var(--line2);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.1);padding:6px;z-index:5;min-width:150px}
+.menu-pop{position:absolute;right:0;top:34px;background:#fff;border:1px solid var(--line2);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.1);padding:6px;z-index:5;min-width:170px}
 .menu-pop button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px}.menu-pop button:hover{background:#f3f3f3}
 .keep{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:1120px){aside.side{display:none}}
 @media (max-width:700px){
  .shell{flex-direction:column}.rail{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:6px;z-index:10}
- .logo,.rail .grow{display:none}.toast{bottom:84px}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.keep{grid-template-columns:1fr}
+ .logo,.rail .grow{display:none}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.keep{grid-template-columns:1fr}.toast{bottom:84px}
+ .chain{padding:0 14px}
 }
 </style>
 </head>
@@ -111,18 +152,22 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;pa
    Không có máy chủ: trình duyệt gọi thẳng Dropbox API (OAuth PKCE).
    Không chứa dữ liệu hay khóa nào trong mã: App key, thư mục vault,
    mã đăng nhập đều lưu trong trình duyệt (localStorage) của bạn.
-   Định dạng file giống hệt hệ thống trong Obsidian (00 Andy/...).
+   Định dạng file giống hệ thống trong Obsidian (00 Andy/...).
    ============================================================ */
 const LS = {
   get: k => { try { return localStorage.getItem("at." + k); } catch { return null; } },
   set: (k, v) => { try { v == null ? localStorage.removeItem("at." + k) : localStorage.setItem("at." + k, v); } catch {} },
 };
-const DIRS = { mail: "00 Andy/Email MIVN", note: "00 Andy/Kho ghi chú", lesson: "00 Andy/Bài học", read: "00 Andy/Đọc sách" };
+const DIRS = { mail: "00 Andy/Email MIVN", note: "00 Andy/Kho ghi chú", lesson: "00 Andy/Bài học", read: "00 Andy/Đọc sách", task: "00 Andy/Việc cần làm" };
 const CONTACTS = "00 Andy/Danh bạ email.md";
+const COVER_DIR = "00 Andy/Đọc sách/bìa";
+const ARC_BOOKS = "99 Lưu trữ & Hệ thống/99 Lưu trữ cũ/Books";
 const SYS = "99 Lưu trữ & Hệ thống/90 Hệ thống";
-const KIND_LABEL = { mail: "Email MIVN", note: "Ghi chú", lesson: "Bài học", read: "Đọc sách" };
-const HEART_LABEL = { mail: "Quan trọng", note: "Yêu thích", lesson: "Yêu thích", read: "Yêu thích" };
+const KIND_LABEL = { mail: "Email MIVN", note: "Ghi chú", lesson: "Bài học", read: "Đọc sách", task: "Việc cần làm" };
+const HEART_LABEL = { mail: "Quan trọng", note: "Yêu thích", lesson: "Yêu thích", read: "Yêu thích", task: "Yêu thích" };
 const REDIRECT = location.origin + location.pathname;
+const PART = 480;          // độ dài mỗi phần khi tách bài dài thành chuỗi
+const MAX_TASKS = 3;
 
 /* ---------- tiện ích ---------- */
 const $ = s => document.querySelector(s);
@@ -133,17 +178,20 @@ const hm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 const stamp = d => `${ymd(d)} ${hm(d)}`;
 const parseStamp = s => { const m = String(s || "").match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/); return m ? new Date(+m[1], m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)) : null; };
 const WD = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+const today = () => ymd(new Date());
+const addDays = (s, n) => { const d = parseStamp(s); d.setDate(d.getDate() + n); return ymd(d); };
 function when(s, withTime = true) {
   const d = parseStamp(s); if (!d) return String(s || "");
-  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const t0 = new Date(); t0.setHours(0, 0, 0, 0);
   const day = new Date(d); day.setHours(0, 0, 0, 0);
-  const diff = Math.round((today - day) / 864e5);
-  const date = diff === 0 ? "Hôm nay" : diff === 1 ? "Hôm qua" : d.getFullYear() === today.getFullYear() ? `${pad(d.getDate())}/${pad(d.getMonth() + 1)}` : `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+  const diff = Math.round((t0 - day) / 864e5);
+  const date = diff === 0 ? "Hôm nay" : diff === 1 ? "Hôm qua" : d.getFullYear() === t0.getFullYear() ? `${pad(d.getDate())}/${pad(d.getMonth() + 1)}` : `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
   return withTime ? `${date} · ${hm(d)}` : date;
 }
 const longDate = s => { const d = parseStamp(s); return d ? `${WD[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}` : s; };
 const clean = s => String(s ?? "").replace(/\r?\n/g, " ").trim();
-const safeName = s => String(s).replace(/[\\/:*?"<>|#^[\]]/g, " ").replace(/\s+/g, " ").trim().slice(0, 40) || "Andy";
+const norm = s => clean(s).toLowerCase();
+const safeName = s => String(s).replace(/[\\/:*?"<>|#^[\]]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60) || "Andy";
 const isInbox = f => !f || /^inbox$/i.test(f) || /^hộp thư đến$/i.test(f);
 function initials(n) { const w = clean(n).split(/\s+/).filter(x => /[\p{L}\d]/u.test(x)); return ((w[0] || "?")[0] + (w.length > 1 ? w[w.length - 1][0] : "")).toUpperCase(); }
 function hue(n) { let h = 0; for (const c of clean(n)) h = (h * 31 + c.codePointAt(0)) % 360; return h; }
@@ -151,11 +199,14 @@ let toastT; function toast(m, ms = 2600) { let t = $(".toast"); if (!t) { t = do
 const I = {
   home: '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>',
   homeO: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>',
-  search: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>',
+  search: (sz = 26) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>`,
   plus: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
   heart: (fill, sz = 20) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="${fill ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`,
   user: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>',
   comment: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>',
+  edit: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12V9.5A3.5 3.5 0 0 1 7.5 6H19"/><path d="m16 3 3 3-3 3"/><path d="M20 12v2.5a3.5 3.5 0 0 1-3.5 3.5H5"/><path d="m8 21-3-3 3-3"/></svg>',
+  todo: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9"/></svg>',
+  check: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',
   back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>',
   more: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
   lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
@@ -217,6 +268,7 @@ async function listFolder(path) {
   while (j.has_more) { j = await rpc("files/list_folder/continue", { cursor: j.cursor }); out = out.concat(j.entries); }
   return out;
 }
+async function tempLink(path) { try { return (await rpc("files/get_temporary_link", { path })).link; } catch { return null; } }
 
 /* ---------- Markdown + frontmatter (cùng định dạng với Obsidian) ---------- */
 function splitFm(text) {
@@ -250,6 +302,11 @@ function splitComments(body) {
   }
   return { main, cm };
 }
+function replaceMain(text, newMain, keepEmptyCm = true) {   // thay phần nội dung, giữ frontmatter + bình luận
+  const { raw, body } = splitFm(text); const i = body.search(/^## Bình luận\s*$/m);
+  const tail = i < 0 ? (keepEmptyCm ? "## Bình luận\n" : "") : body.slice(i);
+  return raw + newMain.trim() + "\n" + (tail ? "\n" + tail : "");
+}
 function sections(body) {
   const out = {}; let cur = "_";
   for (const l of body.split(/\r?\n/)) {
@@ -266,13 +323,13 @@ function inline(s) {
     .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener" style="text-decoration:underline">$1</a>')
     .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<i>$2</i>").replace(/`([^`]+)`/g, "<code>$1</code>");
 }
-function md(src) {
+function md(src, tail = "") {
   const out = []; let list = null, para = [];
   const flushP = () => { if (para.length) { out.push("<p>" + para.map(inline).join("<br>") + "</p>"); para = []; } };
   const flushL = () => { if (list) { out.push(`<${list.t}>` + list.items.map(x => "<li>" + inline(x) + "</li>").join("") + `</${list.t}>`); list = null; } };
   for (const raw of String(src || "").split(/\r?\n/)) {
     const l = raw.replace(/\s+$/, "");
-    if (/^```/.test(l)) continue;
+    if (/^```/.test(l) || /^---$/.test(l)) continue;
     let m;
     if (!l.trim()) { flushP(); flushL(); continue; }
     if ((m = l.match(/^#{1,6}\s+(.*)$/))) { flushP(); flushL(); out.push("<h4>" + inline(m[1]) + "</h4>"); continue; }
@@ -281,12 +338,27 @@ function md(src) {
     if ((m = l.match(/^\s*\d+\.\s+(.*)$/))) { flushP(); if (!list || list.t !== "ol") { flushL(); list = { t: "ol", items: [] }; } if (m[1].trim()) list.items.push(m[1]); continue; }
     flushL(); para.push(l);
   }
-  flushP(); flushL(); return out.join("");
+  flushP(); flushL();
+  if (tail) { const last = out.length - 1; if (last >= 0 && /<\/p>$/.test(out[last])) out[last] = out[last].replace(/<\/p>$/, tail + "</p>"); else out.push(`<p>${tail}</p>`); }
+  return out.join("");
 }
 const firstText = s => String(s || "").split(/\r?\n/).map(l => l.replace(/^\s*([-*]|\d+\.)(\s+|$)/, "").trim()).filter(l => l && !/^!\[\[/.test(l) && !/^```/.test(l)).join(" · ");
+const hasText = s => !!firstText(s);
+/* Tách bài dài thành nhiều phần (giống chuỗi bài của Threads). Dòng "---" riêng một dòng = tự ngắt phần. */
+function chunk(src) {
+  const parts = [];
+  for (const piece of String(src || "").split(/^\s*---\s*$/m)) {
+    const blocks = piece.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean); let cur = "";
+    for (const b of blocks) { if (cur && (cur.length + b.length) > PART) { parts.push(cur); cur = b; } else cur = cur ? cur + "\n\n" + b : b; }
+    if (cur) parts.push(cur);
+  }
+  return parts.length ? parts : [""];
+}
+const TASK_RE = /^(\s*[-*]\s+\[)( |x|X)(\]\s+)(.*)$/;
+const parseTasks = body => body.split(/\r?\n/).map(l => l.match(TASK_RE)).filter(Boolean).map(m => ({ text: m[4].trim(), done: m[2] !== " " }));
 
 /* ---------- dữ liệu ---------- */
-const S = { view: "feed", filter: "all", items: [], byPath: {}, contacts: [], loading: false, synced: null, error: "", detail: null, ptab: "posts", q: "", avatar: null, menu: null };
+const S = { view: "feed", filter: "all", items: [], byPath: {}, contacts: [], loading: false, synced: null, error: "", detail: null, ptab: "posts", q: "", avatar: null, menu: null, covers: {}, coverFiles: null, arcBooks: [] };
 const root = () => (LS.get("root") || "").replace(/\/+$/, "");
 const abs = rel => root() + "/" + rel;
 const relOf = p => p.slice(root().length + 1);
@@ -302,20 +374,33 @@ function buildItem(kind, e, text) {
     it.showTime = true;
   } else {
     const d = String(fm.ngay || name.slice(0, 10)); const same = ymd(mod) === d;
-    it.t = same ? `${d} ${hm(mod)}` : `${d} 00:00`; it.showTime = same;
+    it.t = same ? `${d} ${hm(mod)}` : `${d} 00:00`; it.showTime = same; it.day = d;
   }
-  if (kind === "mail") { it.sender = clean(fm["nguoi-gui"]) || "?"; it.folder = isInbox(clean(fm["thu-muc"])) ? "" : clean(fm["thu-muc"]); it.subject = clean(fm["tieu-de"]); }
-  if (kind === "note") { it.sender = "Andy"; it.folder = clean(fm.nhom); }
+  if (kind === "mail") { it.sender = clean(fm["nguoi-gui"]) || "?"; it.folder = isInbox(clean(fm["thu-muc"])) ? "" : clean(fm["thu-muc"]); it.subject = clean(fm["tieu-de"]); it.parts = chunk(main); }
+  if (kind === "note") { it.sender = "Andy"; it.folder = clean(fm.nhom); it.parts = chunk(main); }
   if (kind === "lesson") {
     it.sender = "Andy"; it.folder = "Bài học"; it.daily = /^\d{4}-\d{2}-\d{2}$/.test(name);
-    const sec = sections(main);
-    if (it.daily) { it.title = `Bài học · ${longDate(name)}`; it.sec = sec; it.grat = (sec["5 điều biết ơn"] || "").split(/\r?\n/).filter(l => /^\s*\d+\.\s*\S/.test(l)).length; }
-    else { it.title = (main.match(/^#\s+(.*)$/m) || [, name.replace(/^\d{4}-\d{2}-\d{2}\s*/, "")])[1]; it.topic = clean(fm["chu-de"]); it.sec = sec; }
+    const sec = sections(main); it.sec = sec;
+    if (it.daily) {
+      it.title = `Bài học · ${longDate(name)}`;
+      it.grat = (sec["5 điều biết ơn"] || "").split(/\r?\n/).filter(l => /^\s*\d+\.\s*\S/.test(l)).length;
+      const IC = { "Nội dung ngày hôm nay": "📝", "Điều tôi đã làm được": "✅", "Điều tôi chưa làm được": "⏳", "Điều tôi cần thay đổi": "🔁", "5 điều biết ơn": "🙏" };
+      it.parts = Object.keys(IC).filter(k => hasText(sec[k])).map(k => `#### ${IC[k]} ${k}\n${sec[k]}`);
+      if (!it.parts.length) it.parts = [""];
+    } else {
+      it.title = (main.match(/^#\s+(.*)$/m) || [, name.replace(/^\d{4}-\d{2}-\d{2}\s*/, "")])[1]; it.topic = clean(fm["chu-de"]);
+      it.parts = chunk(main.replace(/^#\s+.*$/m, "").trim());
+    }
   }
-  if (kind === "read") { it.sender = "Andy"; it.folder = "Đọc sách"; it.book = clean(fm.sach); }
+  if (kind === "read") { it.sender = "Andy"; it.folder = "Đọc sách"; it.book = clean(fm.sach); it.parts = [""]; }
+  if (kind === "task") { it.sender = "Andy"; it.folder = "Việc cần làm"; it.tasks = parseTasks(main); it.parts = [""]; }
   return it;
 }
 async function pool(tasks, n = 6) { const res = []; let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < tasks.length) { const k = i++; res[k] = await tasks[k](); } })); return res; }
+function index(items) {
+  S.items = items.filter(x => !(x.kind === "read" && !(x.fm.trang || x.fm.phut || x.fm["ghi-nho"] || x.fm["cau-noi"]))).sort((a, b) => b.t.localeCompare(a.t));
+  S.byPath = Object.fromEntries(items.map(x => [x.path.toLowerCase(), x]));
+}
 async function sync(quiet) {
   if (S.loading) return; S.loading = true; S.error = ""; if (!quiet) render(); else renderTop();
   try {
@@ -331,14 +416,16 @@ async function sync(quiet) {
       res.forEach(x => x && items.push(x));
     }
     const live = new Set(items.map(x => x.path.toLowerCase())); for (const k in cache) if (!live.has(k)) delete cache[k]; saveCache();
-    S.items = items.filter(x => !(x.kind === "read" && !(x.fm.trang || x.fm.phut || x.fm["ghi-nho"] || x.fm["cau-noi"]))).sort((a, b) => b.t.localeCompare(a.t));
-    S.byPath = Object.fromEntries(items.map(x => [x.path.toLowerCase(), x]));
+    index(items);
     try { const c = await download(abs(CONTACTS)); S.contacts = c.text.split(/\r?\n/).map(l => (l.match(/^\s*-\s+([^|]+)/) || [])[1]).filter(Boolean).map(s => s.trim()).filter(Boolean); } catch { S.contacts = []; }
+    try { S.arcBooks = (await listFolder(abs(ARC_BOOKS))).filter(e => e[".tag"] === "folder").map(e => e.name); } catch { S.arcBooks = []; }
+    S.coverFiles = null;
     S.synced = new Date();
     if (S.detail) S.detail = S.byPath[S.detail.path.toLowerCase()] || null;
   } catch (e) { if (e.message === "NEED_LOGIN") { S.loading = false; return renderSetup(); } S.error = e.message; console.error(e); }
   S.loading = false;
-  if (quiet && typing()) renderTop(); else render();   // đang gõ bình luận/sửa bài thì không vẽ lại cả trang
+  if (quiet && typing()) renderTop(); else render();
+  loadCovers();
 }
 async function modify(item, fn) {   // tải bản mới nhất → sửa → ghi lại đúng phiên bản (không ghi đè sửa đổi ở Obsidian)
   for (let a = 0; a < 2; a++) {
@@ -353,8 +440,8 @@ async function refreshOne(path) {
   cache[e.path_lower] = { rev: e.rev, text: d.text }; saveCache();
   const kind = Object.keys(DIRS).find(k => e.path_lower.startsWith(abs(DIRS[k]).toLowerCase() + "/"));
   const it = buildItem(kind, e, d.text);
-  S.items = S.items.filter(x => x.path.toLowerCase() !== e.path_lower); S.items.push(it); S.items.sort((a, b) => b.t.localeCompare(a.t));
-  S.byPath[e.path_lower] = it; if (S.detail && S.detail.path.toLowerCase() === e.path_lower) S.detail = it; return it;
+  index([...S.items.filter(x => x.path.toLowerCase() !== e.path_lower), it]);
+  if (S.detail && S.detail.path.toLowerCase() === e.path_lower) S.detail = S.byPath[e.path_lower]; return it;
 }
 async function addContact(name) {
   name = clean(name); if (!name || S.contacts.some(c => c.toLowerCase() === name.toLowerCase())) return;
@@ -364,11 +451,63 @@ async function addContact(name) {
 }
 async function loadAvatar() {
   let p = LS.get("avatar");
-  if (!p) {   // trình duyệt mới: tìm avatar.* đã tải lên trước đó
+  if (!p) {
     try { const e = (await listFolder(abs("00 Andy"))).find(x => /^avatar\.(jpe?g|png|webp|gif)$/i.test(x.name)); if (e) { p = "00 Andy/" + e.name; LS.set("avatar", p); } } catch {}
     if (!p) return;
   }
-  try { S.avatar = (await rpc("files/get_temporary_link", { path: abs(p) })).link; render(); } catch { S.avatar = null; }
+  S.avatar = await tempLink(abs(p)); render();
+}
+
+/* ---------- Việc cần làm: chuỗi + số lần hoàn thành ---------- */
+const taskItems = () => S.items.filter(x => x.kind === "task");
+const todayTask = () => S.byPath[abs(`${DIRS.task}/${today()}.md`).toLowerCase()];
+function taskStats() {
+  const map = new Map();
+  for (const it of taskItems()) for (const t of it.tasks) {
+    const k = norm(t.text); if (!k) continue;
+    const s = map.get(k) || { name: t.text, done: new Set(), total: 0, last: "", planned: 0 };
+    s.planned++; if (t.done) { s.done.add(it.day); s.total = s.done.size; if (it.day > s.last) s.last = it.day; }
+    map.set(k, s);
+  }
+  const td = today(), tt = todayTask();
+  for (const s of map.values()) {
+    let n = 0, d = s.done.has(td) ? td : addDays(td, -1);
+    while (s.done.has(d)) { n++; d = addDays(d, -1); }
+    s.streak = n;
+    const inToday = tt && tt.tasks.find(t => norm(t.text) === norm(s.name));
+    s.today = inToday ? (inToday.done ? "done" : "open") : "";
+  }
+  return [...map.values()].sort((a, b) => b.streak - a.streak || b.total - a.total || b.last.localeCompare(a.last));
+}
+function carryOver() {   // việc chưa xong của ngày gần nhất trước hôm nay
+  const prev = taskItems().filter(x => x.day < today()).sort((a, b) => b.day.localeCompare(a.day))[0];
+  return prev ? prev.tasks.filter(t => !t.done).map(t => t.text).slice(0, MAX_TASKS) : [];
+}
+
+/* ---------- Sách đang đọc ---------- */
+function readingBooks() {
+  const by = new Map();
+  for (const it of S.items.filter(x => x.kind === "read" && x.book)) {
+    const k = norm(it.book), b = by.get(k) || { name: it.book, last: "", at: 0, tot: 0, note: "" };
+    if (it.day > b.last) { b.last = it.day; b.note = it.fm["ghi-nho"] || it.fm["cau-noi"] || b.note; if (+it.fm["tong-trang"]) b.tot = +it.fm["tong-trang"]; }
+    b.at = Math.max(b.at, +it.fm.trang || 0); if (!b.tot && +it.fm["tong-trang"]) b.tot = +it.fm["tong-trang"];
+    by.set(k, b);
+  }
+  const list = [...by.values()].filter(b => !(b.tot && b.at >= b.tot)).sort((a, b) => b.last.localeCompare(a.last));
+  for (const n of S.arcBooks) if (!by.has(norm(n))) list.push({ name: n, last: "", at: 0, tot: 0, note: "", fresh: true });
+  return list;
+}
+async function loadCovers() {
+  const books = readingBooks().slice(0, 3); if (!books.length || !LS.get("refresh")) return;
+  if (!S.coverFiles) { try { S.coverFiles = (await listFolder(abs(COVER_DIR))).filter(e => e[".tag"] === "file"); } catch { S.coverFiles = []; } }
+  let changed = false;
+  for (const b of books) {
+    const k = norm(b.name); if (k in S.covers) continue;
+    const f = S.coverFiles.find(e => norm(e.name.replace(/\.[^.]+$/, "")) === norm(safeName(b.name)));
+    S.covers[k] = f ? await tempLink(f.path_display) : await tempLink(abs(`${ARC_BOOKS}/${b.name}/hình/bia.jpg`));
+    changed = true;
+  }
+  if (changed && !typing()) renderSide();
 }
 
 /* ---------- giao diện ---------- */
@@ -376,48 +515,57 @@ function avatar(name, cls = "") {
   if (name === "Andy" && S.avatar) return `<div class="av ${cls}"><img src="${esc(S.avatar)}" alt=""></div>`;
   return `<div class="av ${cls}" style="background:${name === "Andy" ? "#2f2f2f" : `hsl(${hue(name)} 30% 42%)`}">${esc(name === "Andy" ? "A" : initials(name))}</div>`;
 }
-function head(it) {
-  const badge = it.kind === "mail" ? "Email MIVN" : it.kind === "note" ? "Ghi chú" : it.kind === "lesson" ? (it.daily ? "Mỗi ngày" : (it.topic || "Bài học đang học")) : (it.book || "Đọc sách");
-  return `<div class="ph"><span class="who">${esc(it.sender)}</span>${it.folder ? `<span class="sep">›</span><span class="fold">${esc(it.folder)}</span>` : ""}<span class="badge b-${it.kind}">${esc(badge)}</span><span class="time" title="${esc(it.t)}">${esc(when(it.t, it.showTime))}</span></div>`;
+function badgeOf(it) {
+  if (it.kind === "mail") return "Email MIVN"; if (it.kind === "note") return "Ghi chú";
+  if (it.kind === "lesson") return it.daily ? "Mỗi ngày" : (it.topic || "Bài học đang học");
+  if (it.kind === "task") return `${it.tasks.filter(t => t.done).length}/${it.tasks.length} hoàn thành`;
+  return it.book || "Đọc sách";
 }
-function bodyHtml(it, full) {
-  if (it.kind === "read") {
-    const f = it.fm, tot = +f["tong-trang"] || 0, at = +f.trang || 0, pct = tot ? Math.min(100, Math.round(at / tot * 100)) : (+f["tien-do"] || 0);
-    let h = `<div class="meta">${f.phut ? `<span><b style="color:#0f0f0f">${esc(f.phut)}</b> phút</span>` : ""}${at ? `<span>đến trang <b style="color:#0f0f0f">${esc(at)}</b>${tot ? "/" + esc(tot) : ""}</span>` : ""}</div>`;
-    if (pct) h += `<div class="bar"><div style="width:${pct}%"></div></div>`;
-    if (f["ghi-nho"]) h += `<div class="md"><p>${inline(f["ghi-nho"])}</p></div>`;
-    if (f["cau-noi"]) h += `<div class="md"><blockquote>“${inline(f["cau-noi"])}”</blockquote></div>`;
-    if (full) for (const [k, l] of [["kien-thuc", "Kiến thức quan trọng"], ["suy-nghi", "Điều khiến tôi suy nghĩ"], ["cau-hoi", "Câu hỏi trong đầu tôi"]]) if (f[k]) h += `<div class="md"><h4>${l}</h4><p>${inline(f[k])}</p></div>`;
-    return h;
-  }
-  if (it.kind === "lesson") {
-    if (it.daily) {
-      const keys = [["Nội dung ngày hôm nay", "📝"], ["Điều tôi đã làm được", "✅"], ["Điều tôi chưa làm được", "⏳"], ["Điều tôi cần thay đổi", "🔁"], ["5 điều biết ơn", "🙏"]];
-      if (full) return `<div class="ttl">${esc(it.title)}</div>` + keys.map(([k, ic]) => it.sec[k] && firstText(it.sec[k]) ? `<div class="md"><h4>${ic} ${esc(k)}</h4>${md(it.sec[k])}</div>` : "").join("");
-      const t = firstText(it.sec["Nội dung ngày hôm nay"]) || firstText(it.sec["Điều tôi đã làm được"]);
-      return `<div class="ttl">${esc(it.title)}</div>${t ? `<div class="md clip"><p>${inline(t)}</p></div>` : ""}<div class="pills">${keys.slice(1, 4).map(([k]) => firstText(it.sec[k]) ? `<span class="pill">${esc(k.replace("Điều tôi ", ""))}</span>` : "").join("")}<span class="pill">biết ơn ${Math.min(it.grat, 5)}/5</span></div>`;
-    }
-    if (full) return `<div class="md">${md(it.main.replace(/^#\s+.*$/m, `### ${it.title}`))}</div>`;
-    const t = firstText(it.sec["Điều tôi rút ra"]) || firstText(it.sec["Nội dung"]);
-    return `<div class="ttl">${esc(it.title)}</div>${t ? `<div class="md clip"><p>${inline(t.slice(0, 320))}${t.length > 320 ? "…" : ""}</p></div>` : ""}<div class="pills">${["Điều tôi rút ra", "Áp dụng thế nào"].map(k => firstText(it.sec[k]) ? `<span class="pill">${k}</span>` : "").join("")}</div>`;
-  }
-  return `${it.subject ? `<div class="subj">${esc(it.subject)}</div>` : ""}<div class="md${full ? "" : " clip"}">${md(it.main)}</div>`;
+function head(it, i = 0) {
+  return `<div class="ph"><span class="who">${esc(it.sender)}</span>${it.folder ? `<span class="sep">›</span><span class="fold">${esc(it.folder)}</span>` : ""}${i === 0 ? `<span class="badge b-${it.kind}">${esc(badgeOf(it))}</span>` : ""}<span class="time" title="${esc(it.t)}">${esc(when(it.t, it.showTime))}</span></div>`;
+}
+function readHtml(it, full) {
+  const f = it.fm, tot = +f["tong-trang"] || 0, at = +f.trang || 0, pct = tot ? Math.min(100, Math.round(at / tot * 100)) : (+f["tien-do"] || 0);
+  let h = `<div class="meta">${f.phut ? `<span><b style="color:#0f0f0f">${esc(f.phut)}</b> phút</span>` : ""}${at ? `<span>đến trang <b style="color:#0f0f0f">${esc(at)}</b>${tot ? "/" + esc(tot) : ""}</span>` : ""}</div>`;
+  if (pct) h += `<div class="bar"><div style="width:${pct}%"></div></div>`;
+  if (f["ghi-nho"]) h += `<div class="md"><p>${inline(f["ghi-nho"])}</p></div>`;
+  if (f["cau-noi"]) h += `<div class="md"><blockquote>“${inline(f["cau-noi"])}”</blockquote></div>`;
+  if (full) for (const [k, l] of [["kien-thuc", "Kiến thức quan trọng"], ["suy-nghi", "Điều khiến tôi suy nghĩ"], ["cau-hoi", "Câu hỏi trong đầu tôi"]]) if (f[k]) h += `<div class="md"><h4>${l}</h4><p>${inline(f[k])}</p></div>`;
+  return h;
+}
+function tasksHtml(it) {
+  if (!it.tasks.length) return '<div class="md"><p style="color:#8a8a8a">(chưa có việc nào)</p></div>';
+  const st = new Map(taskStats().map(s => [norm(s.name), s]));
+  return `<div class="tasks">${it.tasks.map((t, i) => { const s = st.get(norm(t.text)); return `<button class="task${t.done ? " done" : ""}" data-act="tick" data-p="${esc(it.path)}" data-i="${i}" aria-pressed="${t.done}"><span class="ck">${t.done ? I.check : ""}</span><span class="tt">${esc(t.text)}</span>${s && s.streak ? `<span class="streak">🔥 ${s.streak} ngày</span>` : ""}</button>`; }).join("")}</div>`;
+}
+function partHtml(it, i, full) {     // nội dung một phần của bài
+  const n = it.parts.length, cnt = n > 1 ? `<span class="cnt">${i + 1}/${n}</span>` : "";
+  if (it.kind === "read") return readHtml(it, full);
+  if (it.kind === "task") return tasksHtml(it);
+  let h = "";
+  if (i === 0 && it.kind === "mail" && it.subject) h += `<div class="subj">${esc(it.subject)}</div>`;
+  if (i === 0 && it.kind === "lesson") h += `<div class="ttl">${esc(it.title)}</div>`;
+  if (it.parts[i]) h += `<div class="md">${md(it.parts[i], cnt)}</div>`;
+  else if (cnt) h += `<div class="md"><p>${cnt}</p></div>`;
+  if (i === 0 && !full && it.kind === "lesson" && it.daily) h += `<div class="pills"><span class="pill">biết ơn ${Math.min(it.grat, 5)}/5</span></div>`;
+  return h;
 }
 function actions(it, full) {
-  const canCm = it.kind !== "read";
-  return `<div class="acts"><button class="act${it.liked ? " liked" : ""}" data-act="like" data-p="${esc(it.path)}" aria-label="Thả tim">${I.heart(it.liked)}${HEART_LABEL[it.kind]}</button>${canCm && !full ? `<button class="act" data-act="open" data-p="${esc(it.path)}">${I.comment}${it.cm.length || (it.kind === "note" ? "Viết tiếp" : "Bình luận")}</button>` : ""}</div>`;
+  const canCm = it.kind !== "read" && it.kind !== "task";
+  return `<div class="acts"><button class="act${it.liked ? " liked" : ""}" data-act="like" data-p="${esc(it.path)}" aria-label="Thả tim">${I.heart(it.liked)}${HEART_LABEL[it.kind]}</button>${canCm && !full ? `<button class="act" data-act="open" data-p="${esc(it.path)}">${I.comment}${it.cm.length || (it.kind === "note" ? "Viết tiếp" : "Bình luận")}</button>` : ""}<button class="act" data-act="edit" data-p="${esc(it.path)}" aria-label="Sửa bài">${I.edit}Sửa</button></div>`;
 }
 function postHtml(it) {
   const last = it.cm[it.cm.length - 1];
-  return `<article class="post" data-act="open" data-p="${esc(it.path)}">${avatar(it.sender)}<div class="pcol">${head(it)}${bodyHtml(it, false)}${actions(it, false)}${last ? `<div class="lastc">${avatar("Andy", "xs")}<span><b>Andy</b> <span style="color:#8a8a8a;font-size:12px">${esc(when(last.time))}</span><br>${inline(firstText(last.text).slice(0, 200))}</span></div>` : ""}</div></article>`;
+  return `<article class="post" data-act="open" data-p="${esc(it.path)}">${avatar(it.sender)}<div class="pcol">${head(it)}${partHtml(it, 0, false)}${actions(it, false)}${last ? `<div class="lastc">${avatar("Andy", "xs")}<span><b>Andy</b> <span style="color:#8a8a8a;font-size:12px">${esc(when(last.time))}</span><br>${inline(firstText(last.text).slice(0, 200))}</span></div>` : ""}</div></article>`;
 }
 function rail() {
   const v = S.view;
   return `<nav class="rail" aria-label="Điều hướng chính">
     <button class="logo" data-act="go" data-v="feed" aria-label="Andy Threads">A</button>
     <button class="navb${v === "feed" ? " on" : ""}" data-act="go" data-v="feed" aria-label="Luồng chung">${v === "feed" ? I.home : I.homeO}</button>
-    <button class="navb${v === "search" ? " on" : ""}" data-act="go" data-v="search" aria-label="Tìm kiếm">${I.search}</button>
+    <button class="navb${v === "search" ? " on" : ""}" data-act="go" data-v="search" aria-label="Tìm kiếm">${I.search()}</button>
     <button class="navb plus" data-act="compose" aria-label="Đăng bài mới">${I.plus}</button>
+    <button class="navb${v === "tasks" ? " on" : ""}" data-act="go" data-v="tasks" aria-label="Việc cần làm">${I.todo}</button>
     <button class="navb${v === "liked" ? " on" : ""}" data-act="go" data-v="liked" aria-label="Đã thả tim">${I.heart(v === "liked", 26)}</button>
     <button class="navb${v === "profile" ? " on" : ""}" data-act="go" data-v="profile" aria-label="Hồ sơ">${S.avatar ? `<div class="av xs" style="width:28px;height:28px;flex-basis:28px"><img src="${esc(S.avatar)}" alt=""></div>` : I.user}</button>
     <div class="grow"></div></nav>`;
@@ -427,43 +575,59 @@ function topBar(title, backable) {
   return `<div class="top">${backable ? `<button class="back" data-act="back" aria-label="Quay lại">${I.back}</button>` : '<span style="width:90px"></span>'}<h1>${esc(title)}</h1><button class="sync" data-act="sync" title="${S.synced ? "Đồng bộ lúc " + hm(S.synced) : ""}"><span class="dot ${st}"></span>${S.loading ? "Đang tải…" : S.error ? "Lỗi" : "Dropbox"}</button></div>`;
 }
 function renderTop() { const t = $(".top .sync"); if (t) t.innerHTML = `<span class="dot ${S.loading ? "busy" : S.error ? "err" : ""}"></span>${S.loading ? "Đang tải…" : S.error ? "Lỗi" : "Dropbox"}`; }
-const typing = () => { const a = document.activeElement; return (a && /^(TEXTAREA|INPUT)$/.test(a.tagName) && a.id !== "q") || !!($("#cmbox") && $("#cmbox").value.trim()) || S.editing; };
-const FILTERS = [["all", "Tất cả"], ["mail", "Email MIVN"], ["note", "Ghi chú"], ["lesson", "Bài học"], ["read", "Đọc sách"]];
-function feedList(list, emptyMsg) { return list.length ? list.slice(0, S.limit || 60).map(postHtml).join("") + (list.length > (S.limit || 60) ? `<div style="padding:14px;text-align:center"><button class="chip" data-act="more">Xem thêm (${list.length - (S.limit || 60)})</button></div>` : "") : `<div class="empty">${emptyMsg}</div>`; }
+const typing = () => { const a = document.activeElement; return (a && /^(TEXTAREA|INPUT)$/.test(a.tagName) && a.id !== "q" && a.id !== "q2") || !!($("#cmbox") && $("#cmbox").value.trim()) || !!S.compose; };
+const FILTERS = [["all", "Tất cả"], ["mail", "Email MIVN"], ["note", "Ghi chú"], ["lesson", "Bài học"], ["read", "Đọc sách"], ["task", "Việc cần làm"]];
+function feedList(list, emptyMsg) { const L = S.limit || 60; return list.length ? list.slice(0, L).map(postHtml).join("") + (list.length > L ? `<div style="padding:14px;text-align:center"><button class="chip" data-act="more">Xem thêm (${list.length - L})</button></div>` : "") : `<div class="empty">${emptyMsg}</div>`; }
+function todayCard() {
+  const it = todayTask();
+  if (it) return `<div class="todaycard"><div class="ph"><h3>3 việc phải làm hôm nay</h3><span class="time">${it.tasks.filter(t => t.done).length}/${it.tasks.length} xong</span></div>${tasksHtml(it)}<div class="acts"><button class="act" data-act="edit" data-p="${esc(it.path)}">${I.edit}Sửa danh sách</button></div></div>`;
+  const co = carryOver();
+  return `<div class="todaycard"><div class="ph"><h3>3 việc phải làm hôm nay</h3></div><p style="margin:6px 0 10px;color:#6b6b6b;font-size:14px">${co.length ? `Chuyển từ hôm trước (chưa xong): ${co.map(esc).join(" · ")}` : "Hôm nay chưa đặt việc nào."}</p><button class="btn-o" data-act="compose" data-k="task">Đặt 3 việc hôm nay</button></div>`;
+}
 function viewFeed() {
-  const list = S.filter === "all" ? S.items : S.items.filter(x => x.kind === S.filter);
+  const tt = todayTask();
+  let list = S.filter === "all" ? S.items : S.items.filter(x => x.kind === S.filter);
+  if (tt) list = list.filter(x => x !== tt);
   return topBar("Luồng chung") + `<section class="panel"><div class="tabs" role="tablist">${FILTERS.map(([k, l]) => `<button class="chip${S.filter === k ? " on" : ""}" data-act="filter" data-f="${k}">${l}</button>`).join("")}</div>
     <button class="quick" data-act="compose">${avatar("Andy")}<span class="ph">Có gì mới, Andy?</span><span class="btn-o">Đăng</span></button>
+    ${S.filter === "all" || S.filter === "task" ? todayCard() : ""}
     ${S.error ? `<div class="empty err">${esc(S.error)}</div>` : ""}${S.loading && !S.items.length ? '<div class="empty">Đang tải từ Dropbox…</div>' : feedList(list, "Chưa có bài nào.")}</section>`;
 }
+function searchHits(q) {
+  q = q.trim().toLowerCase(); if (!q) return [];
+  return S.items.filter(x => [x.sender, x.folder, x.subject, x.title, x.topic, x.book, x.main, JSON.stringify(x.fm), x.cm.map(c => c.text).join(" ")].join(" ").toLowerCase().includes(q));
+}
 function viewSearch() {
-  const q = S.q.trim().toLowerCase();
-  const list = q ? S.items.filter(x => [x.sender, x.folder, x.subject, x.title, x.topic, x.book, x.main, JSON.stringify(x.fm), x.cm.map(c => c.text).join(" ")].join(" ").toLowerCase().includes(q)) : [];
-  return topBar("Tìm kiếm") + `<div style="width:100%;max-width:660px;margin-bottom:14px"><input class="search" id="q" type="search" placeholder="Tìm người gửi, nội dung, bình luận…" value="${esc(S.q)}" aria-label="Tìm kiếm"></div>
-    <section class="panel">${q ? feedList(list, "Không tìm thấy.") : '<div class="empty">Gõ để tìm trong email, ghi chú, bài học và nhật ký đọc.</div>'}</section>`;
+  const q = S.q.trim();
+  return topBar("Tìm kiếm") + `<div style="width:100%;margin-bottom:14px"><input class="search" id="q" type="search" placeholder="Tìm người gửi, nội dung, bình luận, việc cần làm…" value="${esc(S.q)}" aria-label="Tìm kiếm"></div>
+    <section class="panel">${q ? feedList(searchHits(q), "Không tìm thấy.") : '<div class="empty">Gõ để tìm trong email, ghi chú, bài học, nhật ký đọc và việc cần làm.</div>'}</section>`;
 }
 function viewLiked() { return topBar("Đã thả tim") + `<section class="panel">${feedList(S.items.filter(x => x.liked), "Chưa thả tim bài nào.")}</section>`; }
+function viewTasks() {
+  const st = taskStats();
+  return topBar("Việc cần làm", true) + `<section class="panel">${todayCard()}</section>
+    <section class="panel"><div class="tabs" style="border-bottom:1px solid var(--line)"><b style="font-size:15px">Tất cả việc · xếp theo chuỗi</b></div>
+    ${st.length ? `<table class="tbl"><thead><tr><th>Việc</th><th style="text-align:right">Chuỗi</th><th style="text-align:right">Hoàn thành</th><th style="text-align:right">Lần cuối</th></tr></thead><tbody>${st.map(s => `<tr><td>${s.today === "done" ? "✅ " : s.today === "open" ? "⭕ " : ""}${esc(s.name)}</td><td class="n">${s.streak ? "🔥 " + s.streak : "—"}</td><td class="n">${s.total}</td><td class="n">${s.last ? esc(when(s.last, false)) : "—"}</td></tr>`).join("")}</tbody></table>` : '<div class="empty">Chưa có việc nào. Đặt 3 việc đầu tiên ở ô phía trên.</div>'}</section>
+    <section class="panel"><div class="tabs" style="border-bottom:1px solid var(--line)"><b style="font-size:15px">Lịch sử theo ngày</b></div>${feedList(taskItems().filter(x => x !== todayTask()), "Chưa có ngày nào.")}</section>`;
+}
 function viewDetail() {
   const it = S.detail; if (!it) return topBar("Bài viết", true) + '<section class="panel"><div class="empty">Không tìm thấy bài.</div></section>';
-  const canCm = it.kind !== "read", canEdit = it.kind === "mail" || it.kind === "note";
-  return topBar(KIND_LABEL[it.kind], true) + `<section class="panel"><article style="padding:20px 22px 6px">
-    <div style="display:flex;align-items:center;gap:12px">${avatar(it.sender)}<div style="flex:1;min-width:0"><div><b>${esc(it.sender)}</b>${it.folder ? ` <span class="sep">›</span> <span class="fold">${esc(it.folder)}</span>` : ""}</div><div style="font-size:13px;color:#8a8a8a">${esc(longDate(it.t))}${it.showTime ? " · " + esc(it.t.slice(11)) : ""}</div></div>
-    <div class="menu"><button class="act" data-act="menu" aria-label="Thêm">${I.more}</button>${S.menu ? `<div class="menu-pop">${canEdit ? '<button data-act="edit">Sửa nội dung</button>' : ""}<button data-act="copy">Sao chép đường dẫn file</button>${canEdit ? '<button data-act="del" style="color:#b3261e">Xóa bài</button>' : ""}</div>` : ""}</div></div>
-    <div style="font-size:16px">${S.editing ? `<div class="field" style="margin-top:12px"><textarea id="editbox" rows="8">${esc(it.main)}</textarea></div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" data-act="saveedit">Lưu</button><button class="btn-o" data-act="canceledit">Hủy</button></div>` : bodyHtml(it, true)}</div>
-    ${actions(it, true)}</article>
+  const canCm = it.kind !== "read" && it.kind !== "task", n = it.parts.length;
+  const chain = it.parts.map((_, i) => `<div class="chain"><div class="cav">${avatar(it.sender)}${i < n - 1 ? '<div class="vline"></div>' : ""}</div><div class="pcol">${head(it, i)}<div style="font-size:16px">${partHtml(it, i, true)}</div>${i === n - 1 ? actions(it, true) : ""}</div>${i === 0 ? `<div class="menu" style="padding-top:12px"><button class="act" data-act="menu" aria-label="Thêm">${I.more}</button>${S.menu ? `<div class="menu-pop"><button data-act="edit" data-p="${esc(it.path)}">Sửa bài</button><button data-act="copy">Chép đường dẫn file</button>${it.kind === "mail" || it.kind === "note" || it.kind === "task" ? '<button data-act="del" style="color:#b3261e">Xóa bài</button>' : ""}</div>` : ""}</div>` : ""}</div>`).join("");
+  return topBar(KIND_LABEL[it.kind], true) + `<section class="panel"><div style="padding-bottom:8px">${chain}</div>
     ${canCm ? `<div style="display:flex;justify-content:space-between;padding:10px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;font-weight:600"><span>Bình luận · ${it.cm.length}</span><span style="color:#8a8a8a;font-weight:400">Cũ nhất trước</span></div>
     ${it.cm.map(c => `<div class="cm">${avatar("Andy", "s")}<div class="pcol"><div style="display:flex;justify-content:space-between;font-size:14px"><b>Andy</b><span style="color:#8a8a8a;font-size:13px">${esc(when(c.time))}</span></div><div class="md" style="margin-top:4px">${md(c.text)}</div></div></div>`).join("")}
     <div class="reply">${avatar("Andy", "s")}<label class="field" style="flex:1">${it.kind === "mail" ? "Trả lời, FWD hoặc việc cần làm" : it.kind === "note" ? "Viết tiếp ý tưởng" : "Ghi thêm"}<textarea id="cmbox" rows="2" placeholder="Viết bình luận…  (Enter gửi · Shift+Enter xuống dòng)"></textarea></label><button class="btn" data-act="comment" style="margin-top:20px">Gửi</button></div>` : ""}</section>`;
 }
 function readStreak() {
-  const days = new Set(S.items.filter(x => x.kind === "read").map(x => x.t.slice(0, 10)));
-  let n = 0; const d = new Date(); if (!days.has(ymd(d))) d.setDate(d.getDate() - 1);
-  while (days.has(ymd(d))) { n++; d.setDate(d.getDate() - 1); } return n;
+  const days = new Set(S.items.filter(x => x.kind === "read").map(x => x.day));
+  let n = 0, d = days.has(today()) ? today() : addDays(today(), -1);
+  while (days.has(d)) { n++; d = addDays(d, -1); } return n;
 }
 function viewProfile() {
   const name = LS.get("pname") || "Andy", full = LS.get("pfull") || "", bio = LS.get("pbio") ?? "Sống có chủ đích — làm ít việc hơn nhưng làm tốt hơn.";
-  const weekAgo = stamp(new Date(Date.now() - 7 * 864e5));
   const lists = { posts: S.items.filter(x => x.kind !== "mail"), liked: S.items.filter(x => x.liked), lesson: S.items.filter(x => x.kind === "lesson"), read: S.items.filter(x => x.kind === "read") };
+  const best = taskStats()[0];
   return topBar("Hồ sơ", true) + `<section class="panel">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:26px 26px 10px;flex-wrap:wrap">
       <div style="flex:1;min-width:220px"><div style="font-size:26px;font-weight:700">${esc(name)}</div>
@@ -475,8 +639,8 @@ function viewProfile() {
     </div>
     <div class="grid4" style="padding:14px 26px 20px">
       <div class="stat"><b>${readStreak()}</b><span>ngày đọc liên tiếp</span></div>
+      <div class="stat"><b>${best ? best.streak : 0}</b><span>chuỗi việc dài nhất</span></div>
       <div class="stat"><b>${lists.lesson.length}</b><span>bài học</span></div>
-      <div class="stat"><b>${S.items.filter(x => x.kind === "mail" && x.t >= weekAgo).length}</b><span>email 7 ngày qua</span></div>
       <div class="stat"><b>${lists.liked.length}</b><span>bài đã thả tim</span></div>
     </div>
     <div class="ptabs" role="tablist">${[["posts", "Bài đăng"], ["liked", "Đã thả tim"], ["lesson", "Bài học"], ["read", "Đọc sách"]].map(([k, l]) => `<button class="ptab${S.ptab === k ? " on" : ""}" data-act="ptab" data-t="${k}">${l}</button>`).join("")}</div>
@@ -489,48 +653,88 @@ function viewProfile() {
       <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn-o" data-act="sync">Đồng bộ ngay</button><button class="btn-o" data-act="changeroot">Đổi thư mục vault</button><button class="btn-d" data-act="logout">Đăng xuất</button></div>
     </section>`;
 }
+function sideHtml() {
+  const st = taskStats().slice(0, 3), books = readingBooks().slice(0, 3);
+  const taskRow = s => `<button class="sitem" data-act="${s.today === "open" || s.today === "done" ? "tickname" : "go"}" data-v="tasks" data-n="${esc(s.name)}">
+      <div class="st">${s.today ? `<span class="ck" style="width:18px;height:18px;flex-basis:18px;${s.today === "done" ? "background:#0f0f0f;border-color:#0f0f0f" : ""}">${s.today === "done" ? I.check : ""}</span>` : ""}${esc(s.name)}</div>
+      <div class="sd">${s.streak ? `Chuỗi ${s.streak} ngày liên tiếp` : "Chưa có chuỗi"} · ${s.today === "done" ? "hôm nay đã xong" : s.today === "open" ? "hôm nay chưa xong — bấm để tích" : "không có trong hôm nay"}</div>
+      <span class="spill">${s.total} hoàn thành</span></button>`;
+  const bookRow = b => {
+    const c = S.covers[norm(b.name)], pct = b.tot ? Math.min(100, Math.round(b.at / b.tot * 100)) : 0;
+    return `<div class="book"><label class="cover" title="Bấm để tải ảnh bìa lên">${c ? `<img src="${esc(c)}" alt="">` : esc(initials(b.name))}<input type="file" accept="image/*" data-cover="${esc(b.name)}" style="display:none"></label>
+      <div class="bcol"><div class="bt" title="${esc(b.name)}">${esc(b.name)}</div><div class="bs">${b.fresh ? "Chưa ghi buổi đọc nào" : b.at ? `Trang ${b.at}${b.tot ? "/" + b.tot + " · " + pct + "%" : ""}` : "Đang đọc"}${b.last ? " · " + esc(when(b.last, false)) : ""}</div>${b.note ? `<div class="bd">${esc(b.note)}</div>` : ""}</div>
+      <button class="readon" data-act="readon" data-b="${esc(b.name)}">Đọc tiếp</button></div>`;
+  };
+  return `<div class="sbar">${I.search(18)}<input id="q2" type="search" placeholder="Tìm kiếm" value="${esc(S.view === "search" ? "" : S.q2 || "")}" aria-label="Tìm kiếm"></div>
+    <div class="sbox"><h2>Việc cần làm</h2><div class="sub">3 việc có chuỗi cao nhất · tích khi xong</div>
+      ${st.length ? st.map(taskRow).join("") : '<p class="sd" style="color:#8a8a8a;font-size:13px;margin:12px 0">Chưa có việc nào.</p>'}
+      <button class="more" data-act="go" data-v="tasks">Hiển thị thêm</button></div>
+    <div class="sbox" style="padding-top:10px"><h2 style="font-size:17px">Sách đang đọc</h2>
+      ${books.length ? books.map(bookRow).join("") : '<p class="sd" style="color:#8a8a8a;font-size:13px;margin:12px 0">Chưa có sách nào — ghi buổi đọc đầu tiên bằng nút Đăng › Đọc sách.</p>'}
+      <button class="more" data-act="filterread">Xem nhật ký đọc</button></div>`;
+}
+function renderSide() { const a = $("aside.side"); if (a) a.innerHTML = sideHtml(); }
 function render() {
   if (!LS.get("refresh") || !LS.get("appKey") || !root()) return renderSetup();
   const v = S.view;
-  const html = v === "search" ? viewSearch() : v === "liked" ? viewLiked() : v === "profile" ? viewProfile() : v === "detail" ? viewDetail() : viewFeed();
-  const focusQ = document.activeElement && document.activeElement.id === "q", pos = focusQ ? document.activeElement.selectionStart : 0;
-  $("#app").innerHTML = `<div class="shell">${rail()}<main>${html}</main></div>`;
-  if (focusQ) { const q = $("#q"); q.focus(); q.setSelectionRange(pos, pos); }
+  const html = v === "search" ? viewSearch() : v === "liked" ? viewLiked() : v === "profile" ? viewProfile() : v === "detail" ? viewDetail() : v === "tasks" ? viewTasks() : viewFeed();
+  const ae = document.activeElement, fid = ae && (ae.id === "q" || ae.id === "q2") ? ae.id : null, pos = fid ? ae.selectionStart : 0;
+  $("#app").innerHTML = `<div class="shell">${rail()}<div class="body"><main>${html}</main><aside class="side" aria-label="Việc cần làm và sách đang đọc">${sideHtml()}</aside></div></div>`;
+  if (fid) { const q = document.getElementById(fid); if (q) { q.focus(); try { q.setSelectionRange(pos, pos); } catch {} } }
 }
 
-/* ---------- đăng bài ---------- */
+/* ---------- đăng bài / sửa bài ---------- */
 const nowLocal = () => { const d = new Date(); return `${ymd(d)}T${hm(d)}`; };
+const bl = t => String(t || "").split(/\r?\n/).map(l => l.replace(/^\s*([-*]|\d+\.)\s*/, "")).filter(l => l.trim()).join("\n");
+function composeFromItem(it) {   // mở hộp đăng bài ở chế độ sửa
+  const c = { edit: it.path, kind: it.kind, lk: it.kind === "lesson" ? (it.daily ? "daily" : "course") : "course" };
+  if (it.kind === "mail") Object.assign(c, { sender: it.sender, folder: it.folder, time: it.t.replace(" ", "T"), subj: it.subject, body: it.main });
+  if (it.kind === "note") Object.assign(c, { group: it.folder, body: it.main });
+  if (it.kind === "lesson" && !it.daily) Object.assign(c, { title: it.title, topic: it.topic, body: it.main.replace(/^#\s+.*$/m, "").trim() });
+  if (it.kind === "lesson" && it.daily) { const s = it.sec; c.daily = { "noi-dung": (s["Nội dung ngày hôm nay"] || "").trim(), "lam-duoc": bl(s["Điều tôi đã làm được"]), "chua-lam": bl(s["Điều tôi chưa làm được"]), "thay-doi": bl(s["Điều tôi cần thay đổi"]), grat: bl(s["5 điều biết ơn"]).split("\n").filter(Boolean) }; c.dailyDate = it.name; }
+  if (it.kind === "read") c.read = { ...it.fm };
+  if (it.kind === "task") c.tasks = it.tasks.map(t => t.text);
+  return c;
+}
 function renderCompose() {
   const c = S.compose; let m = $(".mask"); if (!m) { m = document.createElement("div"); m.className = "mask"; document.body.appendChild(m); }
-  const kinds = [["mail", "Email MIVN"], ["note", "Ghi chú"], ["lesson", "Bài học"], ["read", "Đọc sách"]];
+  const kinds = [["mail", "Email MIVN"], ["note", "Ghi chú"], ["lesson", "Bài học"], ["read", "Đọc sách"], ["task", "Việc cần làm"]];
   const dl = (id, arr) => `<datalist id="${id}">${[...new Set(arr)].filter(Boolean).map(v => `<option value="${esc(v)}">`).join("")}</datalist>`;
   let f = "";
   if (c.kind === "mail") f = `<div class="row"><label class="field">Người gửi<input id="c-sender" list="dl-s" value="${esc(c.sender || "")}" placeholder="Chọn từ danh bạ" style="font-weight:600"></label><span class="sep" style="padding-bottom:10px">›</span><label class="field">Thư mục (trống = Inbox)<input id="c-folder" list="dl-f" value="${esc(c.folder || "")}"></label><label class="field">Ngày giờ email<input id="c-time" type="datetime-local" value="${esc(c.time || nowLocal())}"></label></div>
       ${dl("dl-s", S.contacts)}${dl("dl-f", ["Inbox", ...S.items.filter(x => x.kind === "mail").map(x => x.folder)])}
       <label class="field">Tiêu đề email (tùy chọn)<input id="c-subj" value="${esc(c.subj || "")}"></label>
-      <label class="field">Tóm tắt nội dung<textarea id="c-body" rows="6" placeholder="Người này gửi gì, cần làm gì…">${esc(c.body || "")}</textarea></label>`;
+      <label class="field">Tóm tắt nội dung<textarea id="c-body" rows="7" placeholder="Người này gửi gì, cần làm gì…">${esc(c.body || "")}</textarea></label>
+      <div class="hint">Bài dài tự tách thành chuỗi (1/2, 2/2…). Muốn tự ngắt: viết một dòng chỉ có ---</div>`;
   else if (c.kind === "note") f = `<div class="row"><span class="who" style="padding-bottom:10px">Andy</span><span class="sep" style="padding-bottom:10px">›</span><label class="field">Nhóm (tùy chọn, vd: Phát triển)<input id="c-group" list="dl-g" value="${esc(c.group || "")}"></label></div>${dl("dl-g", S.items.filter(x => x.kind === "note").map(x => x.folder))}
-      <label class="field">Nội dung<textarea id="c-body" rows="7" placeholder="Có gì mới? · gõ [[ ]] để nhắc tới ghi chú khác">${esc(c.body || "")}</textarea></label>`;
+      <label class="field">Nội dung<textarea id="c-body" rows="8" placeholder="Có gì mới? · gõ [[ ]] để nhắc tới ghi chú khác">${esc(c.body || "")}</textarea></label>
+      <div class="hint">Bài dài tự tách thành chuỗi. Muốn tự ngắt: viết một dòng chỉ có ---</div>`;
   else if (c.kind === "lesson") {
-    f = `<div class="tabs" style="padding:0;border:0">${[["course", "Bài học đang học"], ["daily", "Bài học hôm nay"]].map(([k, l]) => `<button class="chip${c.lk === k ? " on" : ""}" data-act="lk" data-k="${k}">${l}</button>`).join("")}</div>`;
+    if (!c.edit) f = `<div class="tabs" style="padding:0;border:0">${[["course", "Bài học đang học"], ["daily", "Bài học hôm nay"]].map(([k, l]) => `<button class="chip${c.lk === k ? " on" : ""}" data-act="lk" data-k="${k}">${l}</button>`).join("")}</div>`;
     if (c.lk === "daily") {
       const d = c.daily || {};
       f += [["noi-dung", "Nội dung ngày hôm nay", 4], ["lam-duoc", "Điều tôi đã làm được", 3], ["chua-lam", "Điều tôi chưa làm được", 3], ["thay-doi", "Điều tôi cần thay đổi", 3]].map(([k, l, r]) => `<label class="field">${l}<textarea id="c-${k}" rows="${r}">${esc(d[k] || "")}</textarea></label>`).join("")
         + `<div class="field">5 điều biết ơn${[0, 1, 2, 3, 4].map(i => `<input id="c-g${i}" value="${esc((d.grat || [])[i] || "")}" placeholder="${i + 1}." style="margin-top:4px">`).join("")}</div>`;
     } else f += `<div class="row"><label class="field" style="flex:2 1 260px">Tên bài học<input id="c-title" value="${esc(c.title || "")}"></label><label class="field">Khóa / chủ đề<input id="c-topic" list="dl-t" value="${esc(c.topic || "")}"></label></div>${dl("dl-t", S.items.filter(x => x.kind === "lesson").map(x => x.topic))}
-      <label class="field">Nội dung<textarea id="c-body" rows="6">${esc(c.body || "")}</textarea></label><label class="field">Điều tôi rút ra<textarea id="c-takeaway" rows="3">${esc(c.takeaway || "")}</textarea></label><label class="field">Áp dụng thế nào<textarea id="c-apply" rows="3">${esc(c.apply || "")}</textarea></label>`;
-  } else {
+      ${c.edit ? `<label class="field">Nội dung (Markdown: ## tiêu đề mục, - gạch đầu dòng)<textarea id="c-body" rows="14">${esc(c.body || "")}</textarea></label>`
+      : `<label class="field">Nội dung<textarea id="c-body" rows="6">${esc(c.body || "")}</textarea></label><label class="field">Điều tôi rút ra<textarea id="c-takeaway" rows="3">${esc(c.takeaway || "")}</textarea></label><label class="field">Áp dụng thế nào<textarea id="c-apply" rows="3">${esc(c.apply || "")}</textarea></label>`}`;
+  } else if (c.kind === "read") {
     const r = c.read || {};
-    f = `<div class="row"><label class="field" style="flex:2 1 240px">Sách<input id="r-sach" list="dl-b" value="${esc(r.sach || "")}"></label><label class="field">Tổng số trang<input id="r-tong-trang" type="number" min="0" value="${esc(r["tong-trang"] ?? "")}"></label></div>${dl("dl-b", S.items.filter(x => x.kind === "read").map(x => x.book))}
+    f = `<div class="row"><label class="field" style="flex:2 1 240px">Sách<input id="r-sach" list="dl-b" value="${esc(r.sach || "")}"></label><label class="field">Tổng số trang<input id="r-tong-trang" type="number" min="0" value="${esc(r["tong-trang"] ?? "")}"></label></div>${dl("dl-b", readingBooks().map(b => b.name))}
       <div class="row"><label class="field">Đọc đến trang<input id="r-trang" type="number" min="0" value="${esc(r.trang ?? "")}"></label><label class="field">Số phút<input id="r-phut" type="number" min="0" value="${esc(r.phut ?? "")}"></label></div>
-      <label class="field">Điều đáng nhớ hôm nay<input id="r-ghi-nho" value="${esc(r["ghi-nho"] || "")}"></label>
+      <label class="field">Điều đáng nhớ<input id="r-ghi-nho" value="${esc(r["ghi-nho"] || "")}"></label>
       <div class="keep">${[["cau-noi", "Một câu nói / ý tưởng đáng nhớ"], ["kien-thuc", "Một kiến thức quan trọng"], ["suy-nghi", "Một điều khiến tôi suy nghĩ"], ["cau-hoi", "Một câu hỏi xuất hiện trong đầu tôi"]].map(([k, l]) => `<label class="field">${l}<textarea id="r-${k}" rows="3">${esc(r[k] || "")}</textarea></label>`).join("")}</div>`;
+  } else {
+    const t = c.tasks || [];
+    f = `<div class="field">3 việc phải làm ${c.edit ? "" : "hôm nay"}${[0, 1, 2].map(i => `<input id="t-${i}" list="dl-task" value="${esc(t[i] || "")}" placeholder="Việc ${i + 1}" style="margin-top:6px;font-size:15px">`).join("")}</div>${dl("dl-task", taskStats().map(s => s.name))}
+      <div class="hint">Gõ lại đúng tên việc cũ để nối chuỗi. Việc chưa tích sẽ tự chuyển sang ngày hôm sau.</div>`;
   }
   const who = c.kind === "mail" ? (c.sender || "?") : "Andy";
-  m.innerHTML = `<div class="mhead"><button data-act="closecompose">Hủy</button><b>${c.kind === "lesson" && c.lk === "daily" ? "Bài học hôm nay" : c.kind === "read" ? "Nhật ký đọc hôm nay" : "Bài mới"}</b><span style="width:30px"></span></div>
-    <div class="mbox"><div class="tabs" role="tablist">${kinds.map(([k, l]) => `<button class="chip${c.kind === k ? " on" : ""}" data-act="kind" data-k="${k}">${l}</button>`).join("")}</div>
+  const title = c.edit ? "Sửa bài" : c.kind === "lesson" && c.lk === "daily" ? "Bài học hôm nay" : c.kind === "read" ? "Nhật ký đọc hôm nay" : c.kind === "task" ? "Việc cần làm hôm nay" : "Bài mới";
+  m.innerHTML = `<div class="mhead"><button data-act="closecompose">Hủy</button><b>${title}</b><span style="width:30px"></span></div>
+    <div class="mbox">${c.edit ? "" : `<div class="tabs" role="tablist">${kinds.map(([k, l]) => `<button class="chip${c.kind === k ? " on" : ""}" data-act="kind" data-k="${k}">${l}</button>`).join("")}</div>`}
     <div class="mbody">${avatar(who)}<div class="mcol">${f}${c.err ? `<div class="err">${esc(c.err)}</div>` : ""}</div></div>
-    <div class="mfoot"><span class="lock">${I.lock}Chỉ mình tôi · lưu thành file .md trên Dropbox</span><button class="btn" data-act="post" ${c.busy ? "disabled" : ""}>${c.busy ? "Đang lưu…" : c.kind === "read" || (c.kind === "lesson" && c.lk === "daily") ? "Lưu" : "Đăng"}</button></div></div>`;
+    <div class="mfoot"><span class="lock">${I.lock}Chỉ mình tôi · lưu thành file .md trên Dropbox</span><button class="btn" data-act="post" ${c.busy ? "disabled" : ""}>${c.busy ? "Đang lưu…" : c.edit || c.kind === "read" || c.kind === "task" || (c.kind === "lesson" && c.lk === "daily") ? "Lưu" : "Đăng"}</button></div></div>`;
 }
 function grabCompose() {   // giữ lại chữ đang gõ khi đổi tab
   const c = S.compose; if (!c) return; const v = id => { const e = document.getElementById(id); return e ? e.value : undefined; };
@@ -539,28 +743,59 @@ function grabCompose() {   // giữ lại chữ đang gõ khi đổi tab
   if (c.kind === "lesson" && c.lk === "course") Object.assign(c, { title: v("c-title"), topic: v("c-topic"), body: v("c-body"), takeaway: v("c-takeaway"), apply: v("c-apply") });
   if (c.kind === "lesson" && c.lk === "daily") c.daily = { "noi-dung": v("c-noi-dung"), "lam-duoc": v("c-lam-duoc"), "chua-lam": v("c-chua-lam"), "thay-doi": v("c-thay-doi"), grat: [0, 1, 2, 3, 4].map(i => v("c-g" + i) || "") };
   if (c.kind === "read") { c.read ||= {}; for (const k of ["sach", "tong-trang", "trang", "phut", "ghi-nho", "cau-noi", "kien-thuc", "suy-nghi", "cau-hoi"]) { const x = v("r-" + k); if (x !== undefined) c.read[k] = x; } }
+  if (c.kind === "task") c.tasks = [0, 1, 2].map(i => v("t-" + i) ?? "");
 }
-async function prefillToday() {   // nạp bài học hôm nay / nhật ký đọc hôm nay nếu đã có
-  const c = S.compose, today = ymd(new Date());
+async function prefillToday() {   // nạp bài học / nhật ký đọc / việc cần làm của hôm nay nếu đã có
+  const c = S.compose, td = today(); if (c.edit) return;
   if (c.kind === "lesson" && c.lk === "daily" && !c.daily) {
-    const it = S.byPath[abs(`${DIRS.lesson}/${today}.md`).toLowerCase()];
-    const s = it ? it.sec : {}, bl = t => String(t || "").split(/\r?\n/).map(l => l.replace(/^\s*([-*]|\d+\.)\s*/, "")).filter(l => l.trim()).join("\n");
-    c.daily = { "noi-dung": (s["Nội dung ngày hôm nay"] || "").trim(), "lam-duoc": bl(s["Điều tôi đã làm được"]), "chua-lam": bl(s["Điều tôi chưa làm được"]), "thay-doi": bl(s["Điều tôi cần thay đổi"]), grat: bl(s["5 điều biết ơn"]).split("\n").filter(Boolean) };
+    const it = S.byPath[abs(`${DIRS.lesson}/${td}.md`).toLowerCase()];
+    if (it) { const x = composeFromItem(it); c.daily = x.daily; } else c.daily = {};
   }
   if (c.kind === "read" && !c.read) {
-    const it = S.byPath[abs(`${DIRS.read}/${today}.md`).toLowerCase()];
+    const it = S.byPath[abs(`${DIRS.read}/${td}.md`).toLowerCase()];
     if (it) c.read = { ...it.fm };
-    else { const last = S.items.find(x => x.kind === "read"); c.read = last ? { sach: last.fm.sach || "", "tong-trang": last.fm["tong-trang"] ?? "" } : {}; }
-    if (!it) { try { const all = await listFolder(abs(DIRS.read)); const e = all.filter(x => x.name.endsWith(".md")).sort((a, b) => b.name.localeCompare(a.name))[0]; if (e && !c.read.sach) { const fm = splitFm((await download(e.path_display)).text).fm; c.read.sach = fm.sach || ""; c.read["tong-trang"] = fm["tong-trang"] ?? ""; } } catch {} }
+    else { const b = readingBooks()[0]; c.read = b ? { sach: b.name, "tong-trang": b.tot || "" } : {}; }
   }
+  if (c.kind === "task" && !c.tasks) { const it = todayTask(); c.tasks = it ? it.tasks.map(t => t.text) : carryOver(); }
+}
+const listMd = t => String(t || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(s => "- " + s.replace(/^[-*]\s*/, "")).join("\n") || "- ";
+function dailyLessonMd(d, date) {
+  const g = [0, 1, 2, 3, 4].map(i => `${i + 1}. ${clean((d.grat || [])[i])}`).join("\n");
+  return `# Bài học · ${longDate(date)}\n\n## Nội dung ngày hôm nay\n${String(d["noi-dung"] || "").trim()}\n\n## Điều tôi đã làm được\n${listMd(d["lam-duoc"])}\n\n## Điều tôi chưa làm được\n${listMd(d["chua-lam"])}\n\n## Điều tôi cần thay đổi\n${listMd(d["thay-doi"])}\n\n## 5 điều biết ơn\n${g}`;
+}
+function taskMd(names, oldText) {
+  const old = parseTasks(oldText ? splitFm(oldText).body : "");
+  return names.map(n => clean(n)).filter(Boolean).slice(0, MAX_TASKS).map(n => `- [${old.find(t => norm(t.text) === norm(n) && t.done) ? "x" : " "}] ${n}`).join("\n");
 }
 async function submitCompose() {
   grabCompose(); const c = S.compose; c.err = "";
-  const now = new Date(), today = ymd(now);
-  const list = t => String(t || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(s => "- " + s.replace(/^[-*]\s*/, "")).join("\n") || "- ";
+  const now = new Date(), td = today();
   try {
     let path;
-    if (c.kind === "mail" || c.kind === "note") {
+    if (c.edit) {   // ======= SỬA BÀI =======
+      const it = S.byPath[c.edit.toLowerCase()]; if (!it) throw new Error("Không tìm thấy bài để sửa.");
+      c.busy = true; renderCompose(); path = it.path;
+      if (c.kind === "mail") {
+        const s = clean(c.sender); if (!s) throw new Error("Chọn người gửi."); if (!String(c.body || "").trim()) throw new Error("Chưa có nội dung.");
+        const t = c.time ? new Date(c.time) : parseStamp(it.t);
+        await modify(it, x => { x = setFm(x, "nguoi-gui", s); x = setFm(x, "thu-muc", isInbox(clean(c.folder)) ? "Inbox" : clean(c.folder)); x = setFm(x, "thoi-gian", stamp(isNaN(t) ? now : t)); x = setFm(x, "tieu-de", clean(c.subj)); return replaceMain(x, c.body); });
+        await addContact(s).catch(() => {});
+      } else if (c.kind === "note") {
+        if (!String(c.body || "").trim()) throw new Error("Chưa có nội dung.");
+        await modify(it, x => replaceMain(setFm(x, "nhom", clean(c.group)), c.body));
+      } else if (c.kind === "lesson" && c.lk === "course") {
+        const title = clean(c.title); if (!title) throw new Error("Nhập tên bài học.");
+        await modify(it, x => replaceMain(setFm(x, "chu-de", clean(c.topic)), `# ${title}\n\n${String(c.body || "").trim()}`, false));
+      } else if (c.kind === "lesson") {
+        await modify(it, x => replaceMain(x, dailyLessonMd(c.daily || {}, c.dailyDate || it.name), false));
+      } else if (c.kind === "read") {
+        const r = c.read || {}; if (!clean(r.sach)) throw new Error("Nhập tên sách.");
+        await modify(it, x => { for (const k of ["sach", "tong-trang", "trang", "phut", "ghi-nho", "cau-noi", "kien-thuc", "suy-nghi", "cau-hoi"]) { let v = r[k] ?? ""; if (["tong-trang", "trang", "phut"].includes(k)) v = v === "" ? "" : +v; else v = clean(v); x = setFm(x, k, v); } return x; });
+      } else {
+        const body = taskMd(c.tasks || [], null); if (!body) throw new Error("Nhập ít nhất một việc.");
+        await modify(it, x => replaceMain(x, taskMd(c.tasks || [], x), false));
+      }
+    } else if (c.kind === "mail" || c.kind === "note") {   // ======= BÀI MỚI =======
       const body = String(c.body || "").trim(); if (!body) throw new Error("Chưa có nội dung.");
       let fm, name;
       if (c.kind === "mail") {
@@ -568,40 +803,49 @@ async function submitCompose() {
         const t = c.time ? new Date(c.time) : now; const ts = stamp(isNaN(t) ? now : t);
         fm = { loai: "email", "thu-muc": isInbox(clean(c.folder)) ? "Inbox" : clean(c.folder), "nguoi-gui": s, "thoi-gian": ts, "tieu-de": clean(c.subj), tim: false }; name = s;
       } else { fm = { loai: "ghi-chu", "nguoi-gui": "Andy", nhom: clean(c.group), "thoi-gian": stamp(now), tim: false }; name = clean(c.group) || "Andy"; }
-      const ts = fm["thoi-gian"].replace(/:/, "");
-      path = abs(`${DIRS[c.kind]}/${ts} ${safeName(name)}.md`);
+      path = abs(`${DIRS[c.kind]}/${fm["thoi-gian"].replace(/:/, "")} ${safeName(name).slice(0, 40)}.md`);
       c.busy = true; renderCompose();
       await upload(path, `---\n${Object.entries(fm).map(([k, v]) => `${k}: ${yv(v)}`).join("\n")}\n---\n${body}\n\n## Bình luận\n`);
       if (c.kind === "mail") await addContact(fm["nguoi-gui"]).catch(() => {});
     } else if (c.kind === "lesson" && c.lk === "course") {
       const title = clean(c.title); if (!title) throw new Error("Nhập tên bài học.");
-      path = abs(`${DIRS.lesson}/${today} ${safeName(title).slice(0, 90)}.md`);
+      path = abs(`${DIRS.lesson}/${td} ${safeName(title)}.md`);
       c.busy = true; renderCompose();
-      await upload(path, `---\nloai: bai-hoc\nngay: ${today}\nchu-de: ${yv(clean(c.topic))}\nnguon: \n---\n# ${title}\n\n## Nội dung\n${String(c.body || "").trim()}\n\n## Điều tôi rút ra\n${list(c.takeaway)}\n\n## Áp dụng thế nào\n${list(c.apply)}\n`);
+      await upload(path, `---\nloai: bai-hoc\nngay: ${td}\nchu-de: ${yv(clean(c.topic))}\nnguon: \n---\n# ${title}\n\n## Nội dung\n${String(c.body || "").trim()}\n\n## Điều tôi rút ra\n${listMd(c.takeaway)}\n\n## Áp dụng thế nào\n${listMd(c.apply)}\n`);
     } else if (c.kind === "lesson") {
-      const d = c.daily || {}; path = abs(`${DIRS.lesson}/${today}.md`);
-      const g = [0, 1, 2, 3, 4].map(i => `${i + 1}. ${clean((d.grat || [])[i])}`).join("\n");
-      let content = `---\nloai: bai-hoc-ngay\nngay: ${today}\n---\n# Bài học · ${longDate(today)}\n\n## Nội dung ngày hôm nay\n${String(d["noi-dung"] || "").trim()}\n\n## Điều tôi đã làm được\n${list(d["lam-duoc"])}\n\n## Điều tôi chưa làm được\n${list(d["chua-lam"])}\n\n## Điều tôi cần thay đổi\n${list(d["thay-doi"])}\n\n## 5 điều biết ơn\n${g}\n`;
-      c.busy = true; renderCompose();
+      path = abs(`${DIRS.lesson}/${td}.md`); c.busy = true; renderCompose();
       let rev, old = ""; try { const cur = await download(path); rev = cur.rev; old = cur.text; } catch (e) { if (e.status !== 409) throw e; }
-      const keepCm = splitComments(splitFm(old).body).cm;   // giữ bình luận cũ nếu có
-      if (splitFm(old).fm.tim === true) content = setFm(content, "tim", true);
-      await upload(path, content + (keepCm.length ? `\n## Bình luận\n${keepCm.map(x => `### ${x.time}\n${x.text}\n`).join("\n")}` : ""), rev);
-    } else {
+      const base = old || `---\nloai: bai-hoc-ngay\nngay: ${td}\n---\n`;
+      await upload(path, replaceMain(base, dailyLessonMd(c.daily || {}, td), false), rev);
+    } else if (c.kind === "read") {
       const r = c.read || {}; if (!clean(r.sach)) throw new Error("Nhập tên sách.");
-      path = abs(`${DIRS.read}/${today}.md`); c.busy = true; renderCompose();
+      path = abs(`${DIRS.read}/${td}.md`); c.busy = true; renderCompose();
       let text, rev;
       try { const cur = await download(path); text = cur.text; rev = cur.rev; }
-      catch (e) { if (e.status !== 409) throw e; text = `---\ncssclasses:\n  - an-page\nloai: doc-sach\nngay: ${today}\n---\n\`\`\`dataviewjs\nawait dv.view("${SYS}/scripts/doc-sach", { mode: "day" })\n\`\`\`\n`; }
+      catch (e) { if (e.status !== 409) throw e; text = `---\ncssclasses:\n  - an-page\nloai: doc-sach\nngay: ${td}\n---\n\`\`\`dataviewjs\nawait dv.view("${SYS}/scripts/doc-sach", { mode: "day" })\n\`\`\`\n`; }
       for (const k of ["sach", "tong-trang", "trang", "phut", "ghi-nho", "cau-noi", "kien-thuc", "suy-nghi", "cau-hoi"]) {
         let v = r[k] ?? ""; if (["tong-trang", "trang", "phut"].includes(k)) v = v === "" ? "" : +v; else v = clean(v);
         text = setFm(text, k, v);
       }
       await upload(path, text, rev);
+    } else {   // việc cần làm hôm nay
+      if (!taskMd(c.tasks || [], null)) throw new Error("Nhập ít nhất một việc.");
+      path = abs(`${DIRS.task}/${td}.md`); c.busy = true; renderCompose();
+      let rev, old = ""; try { const cur = await download(path); rev = cur.rev; old = cur.text; } catch (e) { if (e.status !== 409) throw e; }
+      const base = old || `---\nloai: viec-can-lam\nngay: ${td}\n---\n`;
+      await upload(path, replaceMain(base, taskMd(c.tasks || [], old), false), rev);
     }
     S.compose = null; $(".mask")?.remove(); toast("✓ Đã lưu lên Dropbox");
-    await refreshOne(path).catch(() => sync(true)); S.view = S.view === "detail" ? "feed" : S.view; render();
+    await refreshOne(path).catch(() => sync(true)); render();
   } catch (e) { c.busy = false; c.err = e.message === "NEED_LOGIN" ? "Phiên đăng nhập hết hạn — tải lại trang." : (e.message || String(e)); renderCompose(); }
+}
+async function ensureTodayTasks() {   // tạo trang việc hôm nay từ việc chưa xong hôm trước (quy tắc chuyển ngày)
+  if (todayTask()) return;
+  const co = carryOver(); if (!co.length) return;
+  const path = abs(`${DIRS.task}/${today()}.md`);
+  try { await rpc("files/get_metadata", { path }); await refreshOne(path); render(); return; } catch {}   // đã có (tạo ở máy khác) thì thôi
+  try { await upload(path, `---\nloai: viec-can-lam\nngay: ${today()}\n---\n${co.map(t => `- [ ] ${t}`).join("\n")}\n`); await refreshOne(path); render(); }
+  catch (e) { if (!/conflict/.test(e.summary || "")) console.warn(e); }
 }
 
 /* ---------- thiết lập lần đầu ---------- */
@@ -610,9 +854,9 @@ function renderSetup(msg) {
   $("#app").innerHTML = `<div class="setup"><div style="display:flex;align-items:center;gap:12px;margin-bottom:18px"><div class="logo" style="margin:0">A</div><h1 style="margin:0;font-size:22px">Andy Threads</h1></div>
   <section class="panel">${msg ? `<p class="err">${esc(msg)}</p>` : ""}
   ${!key || !logged ? `<h2 style="margin:0 0 8px;font-size:17px">1 · Kết nối Dropbox (làm một lần)</h2>
-    <ol><li>Mở <a href="https://www.dropbox.com/developers/apps/create" target="_blank" rel="noopener" style="text-decoration:underline">Dropbox App Console</a> → <b>Scoped access</b> → <b>Full Dropbox</b> → đặt tên bất kỳ (vd: <code>andy-threads-xyz</code>).</li>
+    <ol><li>Mở <a href="https://www.dropbox.com/developers/apps/create" target="_blank" rel="noopener" style="text-decoration:underline">Dropbox App Console</a> → <b>Scoped access</b> → <b>Full Dropbox</b> → đặt tên bất kỳ.</li>
     <li>Tab <b>Permissions</b>: tích <code>files.metadata.read</code>, <code>files.content.read</code>, <code>files.content.write</code> → <b>Submit</b>.</li>
-    <li>Tab <b>Settings</b> → <b>OAuth 2 › Redirect URIs</b>, thêm đúng địa chỉ này:<br><code>${esc(REDIRECT)}</code></li>
+    <li>Tab <b>Settings</b> → <b>OAuth 2 › Redirect URIs</b>, thêm đúng địa chỉ này rồi bấm <b>Add</b>:<br><code>${esc(REDIRECT)}</code></li>
     <li>Cũng ở tab Settings, chép <b>App key</b> dán vào đây:</li></ol>
     <div class="field"><input id="appkey" value="${esc(key)}" placeholder="App key" autocomplete="off"></div>
     <div style="margin-top:14px"><button class="btn" data-act="login">Đăng nhập Dropbox</button></div>`
@@ -630,6 +874,14 @@ async function findRoot() {
   if (!hit) throw new Error("Không tìm thấy — hãy nhập đường dẫn bằng tay.");
   return hit.replace(/\/00 Andy\/Danh bạ email\.md$/i, "");
 }
+async function tick(it, i) {
+  const t = it.tasks[i]; if (!t) return; t.done = !t.done; render();
+  try {
+    let n = -1;
+    await modify(it, x => { const { raw, body } = splitFm(x); return raw + body.split(/\r?\n/).map(l => { const m = l.match(TASK_RE); if (!m) return l; n++; return n === i ? m[1] + (t.done ? "x" : " ") + m[3] + m[4] : l; }).join("\n"); });
+    await refreshOne(it.path); render();
+  } catch (e) { t.done = !t.done; render(); throw e; }
+}
 
 /* ---------- sự kiện ---------- */
 document.addEventListener("click", async ev => {
@@ -638,18 +890,21 @@ document.addEventListener("click", async ev => {
   if (act !== "open") ev.stopPropagation();
   try {
     switch (act) {
-      case "go": S.view = el.dataset.v; S.detail = null; S.limit = 60; S.editing = false; render(); window.scrollTo(0, 0); break;
+      case "go": S.view = el.dataset.v; S.detail = null; S.limit = 60; S.menu = null; render(); window.scrollTo(0, 0); break;
       case "filter": S.filter = el.dataset.f; S.limit = 60; render(); break;
+      case "filterread": S.view = "feed"; S.filter = "read"; render(); window.scrollTo(0, 0); break;
       case "more": S.limit = (S.limit || 60) + 60; render(); break;
       case "ptab": S.ptab = el.dataset.t; render(); break;
-      case "open": if (ev.target.closest("a")) return; S.prev = S.view === "detail" ? S.prev : S.view; S.detail = S.byPath[p.toLowerCase()]; S.view = "detail"; S.editing = false; S.menu = null; render(); window.scrollTo(0, 0); break;
-      case "back": S.view = S.view === "detail" ? (S.prev || "feed") : "feed"; S.detail = null; S.editing = false; render(); break;
+      case "open": if (ev.target.closest("a")) return; S.prev = S.view === "detail" ? S.prev : S.view; S.detail = S.byPath[p.toLowerCase()]; S.view = "detail"; S.menu = null; render(); window.scrollTo(0, 0); break;
+      case "back": S.view = S.view === "detail" ? (S.prev || "feed") : "feed"; S.detail = null; render(); break;
       case "sync": await sync(); break;
       case "like": {
         const it = S.byPath[p.toLowerCase()]; const v = !it.liked; it.liked = v; render();
         try { await modify(it, t => setFm(t, "tim", v)); it.fm.tim = v; } catch (e) { it.liked = !v; render(); throw e; }
         break;
       }
+      case "tick": await tick(S.byPath[p.toLowerCase()], +el.dataset.i); break;
+      case "tickname": { const it = todayTask(); if (!it) break; const i = it.tasks.findIndex(t => norm(t.text) === norm(el.dataset.n)); if (i >= 0) await tick(it, i); break; }
       case "comment": {
         const box = $("#cmbox"), txt = box.value.trim(); if (!txt) return; const it = S.detail; box.disabled = true;
         await modify(it, t => /^## Bình luận\s*$/m.test(t) ? t.replace(/\s*$/, "") + `\n\n### ${stamp(new Date())}\n${txt}\n` : t.replace(/\s*$/, "") + `\n\n## Bình luận\n### ${stamp(new Date())}\n${txt}\n`);
@@ -657,20 +912,15 @@ document.addEventListener("click", async ev => {
       }
       case "menu": S.menu = !S.menu; render(); break;
       case "copy": await navigator.clipboard.writeText(relOf(S.detail.path)).catch(() => {}); S.menu = null; toast("Đã chép đường dẫn"); render(); break;
-      case "edit": S.editing = true; S.menu = null; render(); break;
-      case "canceledit": S.editing = false; render(); break;
-      case "saveedit": {
-        const nv = $("#editbox").value.trim(), it = S.detail;
-        await modify(it, t => { const { raw, body } = splitFm(t); const i = body.search(/^## Bình luận\s*$/m); return raw + nv + "\n\n" + (i < 0 ? "## Bình luận\n" : body.slice(i)); });
-        S.editing = false; await refreshOne(it.path); render(); toast("✓ Đã lưu"); break;
-      }
+      case "edit": { const it = S.byPath[(p || S.detail.path).toLowerCase()]; S.menu = null; S.compose = composeFromItem(it); renderCompose(); break; }
       case "del": {
         const it = S.detail; S.menu = null;
         if (!confirm("Xóa bài này? File sẽ vào thùng rác Dropbox (khôi phục được trong 30 ngày).")) return render();
-        await rpc("files/delete_v2", { path: it.path }); S.items = S.items.filter(x => x !== it); delete S.byPath[it.path.toLowerCase()];
+        await rpc("files/delete_v2", { path: it.path }); index(S.items.filter(x => x !== it));
         S.view = S.prev || "feed"; S.detail = null; render(); toast("Đã xóa"); break;
       }
-      case "compose": S.compose = { kind: S.filter !== "all" && DIRS[S.filter] ? S.filter : "mail", lk: "course" }; await prefillToday(); renderCompose(); setTimeout(() => $(".mask textarea, .mask input")?.focus(), 30); break;
+      case "compose": { const k = el.dataset.k || (S.filter !== "all" && DIRS[S.filter] ? S.filter : "mail"); S.compose = { kind: k, lk: "course" }; await prefillToday(); renderCompose(); setTimeout(() => $(".mask textarea, .mask input")?.focus(), 30); break; }
+      case "readon": { S.compose = { kind: "read", lk: "course" }; await prefillToday(); const b = readingBooks().find(x => norm(x.name) === norm(el.dataset.b)); if (norm(S.compose.read.sach) !== norm(el.dataset.b)) S.compose.read = { sach: el.dataset.b, "tong-trang": b && b.tot ? b.tot : "" }; renderCompose(); setTimeout(() => $("#r-trang")?.focus(), 30); break; }
       case "kind": grabCompose(); S.compose.kind = el.dataset.k; S.compose.err = ""; await prefillToday(); renderCompose(); break;
       case "lk": grabCompose(); S.compose.lk = el.dataset.k; await prefillToday(); renderCompose(); break;
       case "closecompose": S.compose = null; $(".mask")?.remove(); break;
@@ -682,7 +932,7 @@ document.addEventListener("click", async ev => {
         render(); break;
       }
       case "login": { const k = $("#appkey").value.trim(); if (!k) return toast("Dán App key trước đã"); LS.set("appKey", k); await login(); break; }
-      case "saveroot": { const r = $("#rootin").value.trim().replace(/\/+$/, ""); if (!(await checkRoot(r))) return renderSetup(`Không thấy thư mục “00 Andy” trong ${r}.`); LS.set("root", r); cache = {}; saveCache(); render(); await sync(); loadAvatar(); break; }
+      case "saveroot": { const r = $("#rootin").value.trim().replace(/\/+$/, ""); if (!(await checkRoot(r))) return renderSetup(`Không thấy thư mục “00 Andy” trong ${r}.`); LS.set("root", r); cache = {}; saveCache(); render(); await sync(); loadAvatar(); ensureTodayTasks(); break; }
       case "findroot": { const r = await findRoot(); $("#rootin").value = r; toast("Đã tìm thấy: " + r); break; }
       case "changeroot": LS.set("root", null); renderSetup(); break;
       case "logout": if (!confirm("Đăng xuất Dropbox trên trình duyệt này?")) return; try { await rpc("auth/token/revoke", null); } catch {} LS.set("refresh", null); LS.set("root", null); LS.set("cache", null); tok = null; cache = {}; S.items = []; renderSetup(); break;
@@ -691,30 +941,37 @@ document.addEventListener("click", async ev => {
 });
 document.addEventListener("input", ev => {
   if (ev.target.id === "c-sender") { const av = $(".mbody .av"), n = ev.target.value.trim() || "?"; if (av) { av.textContent = initials(n); av.style.background = `hsl(${hue(n)} 30% 42%)`; } }
-  if (ev.target.id === "q") { S.q = ev.target.value; clearTimeout(S.qt); S.qt = setTimeout(render, 200); } });
+  if (ev.target.id === "q") { S.q = ev.target.value; clearTimeout(S.qt); S.qt = setTimeout(render, 200); }
+  if (ev.target.id === "q2") { S.q = ev.target.value; S.q2 = ""; clearTimeout(S.qt); S.qt = setTimeout(() => { S.view = "search"; S.detail = null; render(); const q = $("#q"); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }, 250); }
+});
 document.addEventListener("keydown", ev => {
   if (ev.target.id === "cmbox" && ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); $('[data-act="comment"]').click(); }
   if (ev.target.closest && ev.target.closest(".mask") && ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); $('[data-act="post"]').click(); }
   if (ev.key === "Escape" && S.compose) { S.compose = null; $(".mask")?.remove(); }
 });
 document.addEventListener("change", async ev => {
-  if (ev.target.id !== "avfile" || !ev.target.files[0]) return;
-  const f = ev.target.files[0]; if (f.size > 5e6) return toast("Ảnh quá lớn (tối đa 5 MB)");
-  const ext = (f.name.match(/\.(jpe?g|png|webp|gif)$/i) || [, "jpg"])[1].toLowerCase(), rel = `00 Andy/avatar.${ext}`;
-  try {
-    toast("Đang tải ảnh lên…");
-    let rev; try { rev = (await rpc("files/get_metadata", { path: abs(rel) })).rev; } catch {}
-    await upload(abs(rel), f, rev); LS.set("avatar", rel); await loadAvatar(); toast("✓ Đã đổi ảnh đại diện");
-  } catch (e) { toast("⚠️ " + e.message, 4500); }
+  const t = ev.target;
+  if (t.id === "avfile" && t.files[0]) {
+    const f = t.files[0]; if (f.size > 5e6) return toast("Ảnh quá lớn (tối đa 5 MB)");
+    const ext = (f.name.match(/\.(jpe?g|png|webp|gif)$/i) || [, "jpg"])[1].toLowerCase(), rel = `00 Andy/avatar.${ext}`;
+    try { toast("Đang tải ảnh lên…"); let rev; try { rev = (await rpc("files/get_metadata", { path: abs(rel) })).rev; } catch {} await upload(abs(rel), f, rev); LS.set("avatar", rel); await loadAvatar(); toast("✓ Đã đổi ảnh đại diện"); }
+    catch (e) { toast("⚠️ " + e.message, 4500); }
+  }
+  if (t.dataset && t.dataset.cover && t.files[0]) {   // ảnh bìa sách → 00 Andy/Đọc sách/bìa/<tên sách>.jpg
+    const f = t.files[0], book = t.dataset.cover; if (f.size > 5e6) return toast("Ảnh quá lớn (tối đa 5 MB)");
+    const ext = (f.name.match(/\.(jpe?g|png|webp)$/i) || [, "jpg"])[1].toLowerCase(), path = abs(`${COVER_DIR}/${safeName(book)}.${ext}`);
+    try { toast("Đang tải bìa lên…"); let rev; try { rev = (await rpc("files/get_metadata", { path })).rev; } catch {} await upload(path, f, rev); S.covers[norm(book)] = await tempLink(path); S.coverFiles = null; renderSide(); toast("✓ Đã cập nhật bìa sách"); }
+    catch (e) { toast("⚠️ " + e.message, 4500); }
+  }
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && S.synced && Date.now() - S.synced > 60e3) sync(true); });
-setInterval(() => { if (!document.hidden && LS.get("refresh") && root() && !S.compose && !S.editing) sync(true); }, 120e3);
+setInterval(() => { if (!document.hidden && LS.get("refresh") && root() && !S.compose) sync(true); }, 120e3);
 
 /* ---------- khởi động ---------- */
 (async () => {
   try { await handleRedirect(); } catch (e) { return renderSetup(e.message); }
   if (!LS.get("refresh") || !root()) return renderSetup();
-  render(); await sync(); loadAvatar();
+  render(); await sync(); loadAvatar(); ensureTodayTasks();
 })();
 </script>
 </body>
