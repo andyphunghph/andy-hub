@@ -19,56 +19,64 @@ svg{display:block}
 .navb{width:56px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:0;background:none;cursor:pointer;color:#9a9a9a}
 .navb:hover{background:#f0f0f0}.navb.on{color:var(--ink)}.navb.plus{background:#f2f2f2}
 .rail .grow{flex:1}
-.body{flex:1;min-width:0;display:flex;justify-content:center;gap:28px;padding:14px 16px 80px}
-main{flex:0 1 660px;min-width:0;display:flex;flex-direction:column;align-items:center}
-.top{width:100%;display:flex;align-items:center;justify-content:space-between;padding:6px 4px 14px}
-.top h1{margin:0;font-size:15px;font-weight:700}
-.sync{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute2);border:0;background:none;cursor:pointer;min-width:90px;justify-content:flex-end}
+.body{flex:1;min-width:0;display:flex;justify-content:center;gap:36px;padding:10px 20px 80px}
+main{flex:0 1 800px;min-width:0;display:flex;flex-direction:column;align-items:center}
+.top{width:100%;display:flex;align-items:center;justify-content:space-between;padding:8px 28px 18px}
+.top .tl,.top .tr{display:flex;align-items:center;gap:12px}
+.top h1{margin:0;font-size:20px;font-weight:600}
+.sync{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute2);border:0;background:none;cursor:pointer}
+.ibtn{border:0;background:none;cursor:pointer;color:var(--ink);padding:4px;border-radius:8px}.ibtn:hover{background:#f0f0f0}
 .dot{width:8px;height:8px;border-radius:50%;background:#2e9e5b}.dot.busy{background:#e0a100}.dot.err{background:#d33}
-.back{width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.panel{width:100%;background:#fff;border:1px solid var(--line2);border-radius:24px;overflow:hidden}
+.back{width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.panel{width:100%;background:#fff;border:1px solid var(--line2);border-radius:24px;overflow:visible}
+.panel>:first-child{border-top-left-radius:24px;border-top-right-radius:24px}
 .panel+.panel{margin-top:16px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px;border-bottom:1px solid var(--line)}
-.chip{border:1px solid #dedede;background:#fff;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:500;cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 24px;border-bottom:1px solid var(--line)}
+.chip{border:1px solid #dedede;background:#fff;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:500;cursor:pointer}
 .chip.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
-.quick{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;border-left:0;border-right:0;border-top:0;background:#fff;text-align:left}
+.quick{display:flex;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;border-left:0;border-right:0;border-top:0;background:#fff;text-align:left}
 .quick span.ph{flex:1;color:var(--mute);font-size:15px}
-.btn-o{border:1px solid #d6d6d6;background:#fff;border-radius:10px;padding:7px 16px;font-weight:600;font-size:14px;cursor:pointer}
-.btn{border:0;background:var(--ink);color:#fff;border-radius:12px;padding:10px 20px;font-weight:600;font-size:14px;cursor:pointer}
+.btn-o{border:1px solid #d6d6d6;background:#fff;border-radius:10px;padding:6px 16px;font-weight:600;font-size:14px;cursor:pointer}
+.btn{border:0;background:var(--ink);color:#fff;border-radius:12px;padding:9px 18px;font-weight:600;font-size:14px;cursor:pointer}
 .btn:disabled{opacity:.5;cursor:default}
 .btn-d{border:1px solid #f0c4c8;background:#fff;color:#b3261e;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
-.av{flex:0 0 40px;width:40px;height:40px;border-radius:50%;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;background:#2f2f2f;overflow:hidden}
+.av{flex:0 0 36px;width:36px;height:36px;border-radius:50%;color:#fff;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;background:#2f2f2f;overflow:hidden}
 .av img{width:100%;height:100%;object-fit:cover}
-.av.s{flex-basis:36px;width:36px;height:36px;font-size:13px}.av.xs{flex-basis:24px;width:24px;height:24px;font-size:10px}
-.post{display:flex;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);cursor:pointer}
-.post:hover{background:#fcfcfc}.post:last-child{border-bottom:0}
+.av.s{flex-basis:32px;width:32px;height:32px;font-size:12px}.av.xs{flex-basis:22px;width:22px;height:22px;font-size:10px}
+.post{display:flex;gap:12px;padding:14px 24px 10px;border-bottom:1px solid var(--line);cursor:pointer}
+.post:last-child{border-bottom:0}
+.cav{display:flex;flex-direction:column;align-items:center;flex:0 0 36px}
+.cav .vline{flex:1;width:2px;background:#e3e3e3;border-radius:2px;margin:6px 0 2px;min-height:20px}
 .pcol{flex:1;min-width:0}
-.ph{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.who{font-weight:600}.sep{color:#9a9a9a}.fold{font-weight:400;color:#555}
-.badge{font-size:12px;border-radius:6px;padding:1px 7px}
+.ph{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:22px}
+.who{font-weight:600;font-size:15px}.sep{color:#b0b0b0}.fold{font-weight:400;color:var(--ink)}
+.badge{font-size:11px;border-radius:5px;padding:0 6px;line-height:18px}
 .b-mail{color:#4f6d8f;background:#eef3f8}.b-note{color:#6b5a8f;background:#f2eff8}.b-lesson{color:#8a6420;background:#f8f2e6}.b-read{color:#4f7a4a;background:#eef5ec}.b-task{color:#9a3d2e;background:#fbeeeb}
-.time{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
-.subj{font-size:13px;color:var(--mute);margin-top:2px}
-.ttl{font-weight:600;margin-top:6px}
-.md{line-height:1.5;margin-top:6px;overflow-wrap:anywhere}
-.md p{margin:0 0 6px}.md ul,.md ol{margin:2px 0 6px;padding-left:22px}.md h4{font-size:15px;margin:8px 0 4px}
+.time{font-size:15px;color:#999;white-space:nowrap}
+.ph .menu{margin-left:auto}
+.more-b{border:0;background:none;color:#999;cursor:pointer;padding:2px 4px;border-radius:99px}.more-b:hover{background:#f2f2f2;color:var(--ink)}
+.subj{font-size:13px;color:var(--mute);margin-top:1px}
+.ttl{font-weight:600;margin-top:3px}
+.md{line-height:1.45;margin-top:3px;overflow-wrap:anywhere;font-size:15px}
+.md p{margin:0 0 8px}.md ul,.md ol{margin:2px 0 8px;padding-left:22px}.md h4{font-size:15px;margin:8px 0 4px}
 .md>:last-child{margin-bottom:0}
 .md code{background:#f3f3f3;border-radius:4px;padding:0 4px;font-size:13px}
 .md blockquote{margin:6px 0;padding-left:12px;border-left:3px solid var(--line2);color:#444}
-.cnt{display:inline-block;font-size:12px;color:var(--mute);background:#f2f2f2;border-radius:99px;padding:1px 8px;margin-left:4px;vertical-align:1px}
-.acts{display:flex;gap:4px;margin:10px 0 0 -8px;align-items:center}
-.act{display:flex;align-items:center;gap:6px;border:0;background:none;padding:6px 8px;border-radius:99px;cursor:pointer;font-size:13px;color:#555}
+.cnt{display:inline-block;font-size:12px;color:var(--mute);background:#f2f2f2;border-radius:99px;padding:0 8px;margin-left:6px;line-height:20px;vertical-align:1px}
+.acts{display:flex;gap:2px;margin:6px 0 0 -8px;align-items:center}
+.act{display:flex;align-items:center;gap:4px;border:0;background:none;padding:7px 9px;border-radius:99px;cursor:pointer;font-size:13px;color:var(--ink)}
+.act svg{width:19px;height:19px}
 .act:hover{background:#f2f2f2}.act.liked{color:var(--heart)}
-.lastc{display:flex;gap:10px;margin-top:8px;padding:10px 12px;background:#f6f6f6;border-radius:12px;font-size:14px;line-height:1.45}
-.meta{display:flex;gap:18px;margin-top:8px;font-size:14px;color:#444}
-.bar{height:6px;background:#eee;border-radius:99px;margin-top:8px;overflow:hidden}.bar>div{height:100%;background:#4f7a4a}
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pill{font-size:12px;border:1px solid var(--line2);border-radius:99px;padding:3px 10px}
+.lastc{display:flex;gap:10px;margin:4px 0 6px;padding:9px 12px;background:#f6f6f6;border-radius:12px;font-size:14px;line-height:1.45}
+.meta{display:flex;gap:18px;margin-top:6px;font-size:14px;color:#444}
+.bar{height:5px;background:#eee;border-radius:99px;margin-top:8px;overflow:hidden}.bar>div{height:100%;background:#4f7a4a}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pill{font-size:12px;border:1px solid var(--line2);border-radius:99px;padding:2px 10px}
 .empty{padding:40px 20px;text-align:center;color:var(--mute)}
 /* chuỗi bài */
-.chain{display:flex;gap:12px;padding:0 22px}
-.chain .cav{display:flex;flex-direction:column;align-items:center;padding-top:16px}
-.chain .vline{flex:1;width:2px;background:#e3e3e3;border-radius:2px;margin:6px 0 -14px}
-.chain .pcol{padding:16px 0 12px}
+.chain{display:flex;gap:12px;padding:0 24px}
+.chain .cav{padding-top:14px}
+.chain .vline{margin:6px 0 -10px}
+.chain .pcol{padding:14px 0 10px}
 /* việc cần làm */
 .tasks{display:flex;flex-direction:column;gap:2px;margin-top:8px}
 .task{display:flex;align-items:center;gap:10px;border:0;background:none;padding:6px 4px;border-radius:10px;cursor:pointer;text-align:left;width:100%;font-size:15px}
@@ -77,10 +85,10 @@ main{flex:0 1 660px;min-width:0;display:flex;flex-direction:column;align-items:c
 .task.done .ck{background:var(--ink);border-color:var(--ink)}
 .task.done .tt{color:var(--mute);text-decoration:line-through}
 .streak{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap}
-.todaycard{padding:16px 20px;border-bottom:1px solid var(--line);background:#fffdf8}
+.todaycard{padding:14px 24px;border-bottom:1px solid var(--line);background:#fffdf8}
 .todaycard h3{margin:0;font-size:14px}
-.cm{display:flex;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line)}
-.reply{display:flex;gap:12px;padding:16px 22px 20px;align-items:flex-start}
+.cm{display:flex;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line)}
+.reply{display:flex;gap:12px;padding:14px 24px 18px;align-items:flex-start}
 .reply textarea,.field textarea,.field input,.field select{width:100%;border:1px solid var(--line2);border-radius:12px;padding:9px 12px;line-height:1.45;resize:vertical;background:#fff}
 .field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute2)}
 .field input,.field textarea,.field select{font-size:15px;color:var(--ink)}
@@ -88,7 +96,7 @@ main{flex:0 1 660px;min-width:0;display:flex;flex-direction:column;align-items:c
 .search{width:100%;border:1px solid var(--line2);border-radius:14px;padding:12px 16px;font-size:15px;background:#fff}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{font-size:12px;color:var(--mute);font-weight:500;text-align:left;padding:8px 20px;border-bottom:1px solid var(--line)}.tbl td{padding:10px 20px;border-bottom:1px solid var(--line)}.tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
 /* cột phải */
-aside.side{flex:0 0 330px;position:sticky;top:0;align-self:flex-start;padding-top:8px;max-height:100vh;overflow-y:auto}
+aside.side{flex:0 0 340px;position:sticky;top:0;align-self:flex-start;padding-top:8px;max-height:100vh;overflow-y:auto}
 .sbar{display:flex;align-items:center;gap:10px;background:#f0f0f0;border-radius:16px;padding:12px 16px;color:var(--mute)}
 .sbar input{flex:1;border:0;background:none;font-size:15px;outline:none;color:var(--ink)}
 .sbox{padding:22px 14px 6px}
@@ -135,11 +143,11 @@ aside.side{flex:0 0 330px;position:sticky;top:0;align-self:flex-start;padding-to
 .menu-pop{position:absolute;right:0;top:34px;background:#fff;border:1px solid var(--line2);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.1);padding:6px;z-index:5;min-width:170px}
 .menu-pop button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px}.menu-pop button:hover{background:#f3f3f3}
 .keep{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media (max-width:1120px){aside.side{display:none}}
+@media (max-width:1240px){aside.side{display:none}}
 @media (max-width:700px){
  .shell{flex-direction:column}.rail{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:6px;z-index:10}
  .logo,.rail .grow{display:none}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.keep{grid-template-columns:1fr}.toast{bottom:84px}
- .chain{padding:0 14px}
+ .chain{padding:0 14px}.post{padding:12px 14px 8px}.top{padding:8px 10px 14px}
 }
 </style>
 </head>
@@ -188,6 +196,15 @@ function when(s, withTime = true) {
   const date = diff === 0 ? "Hôm nay" : diff === 1 ? "Hôm qua" : d.getFullYear() === t0.getFullYear() ? `${pad(d.getDate())}/${pad(d.getMonth() + 1)}` : `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
   return withTime ? `${date} · ${hm(d)}` : date;
 }
+function whenShort(s, withTime = true) {   // kiểu Threads: gọn, đứng ngay sau tên
+  const d = parseStamp(s); if (!d) return String(s || "");
+  const t0 = new Date(); t0.setHours(0, 0, 0, 0); const day = new Date(d); day.setHours(0, 0, 0, 0);
+  const diff = Math.round((t0 - day) / 864e5), t = withTime ? hm(d) : "";
+  if (diff === 0) return withTime ? t : "Hôm nay";
+  if (diff === 1) return withTime ? `Hôm qua ${t}` : "Hôm qua";
+  const dm = `${pad(d.getDate())}/${pad(d.getMonth() + 1)}` + (d.getFullYear() === t0.getFullYear() ? "" : `/${d.getFullYear()}`);
+  return withTime ? `${dm} ${t}` : dm;
+}
 const longDate = s => { const d = parseStamp(s); return d ? `${WD[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}` : s; };
 const clean = s => String(s ?? "").replace(/\r?\n/g, " ").trim();
 const norm = s => clean(s).toLowerCase();
@@ -208,6 +225,7 @@ const I = {
   todo: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9"/></svg>',
   check: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',
   back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>',
+  newpost: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
   more: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
   lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
 };
@@ -521,8 +539,12 @@ function badgeOf(it) {
   if (it.kind === "task") return `${it.tasks.filter(t => t.done).length}/${it.tasks.length} hoàn thành`;
   return it.book || "Đọc sách";
 }
-function head(it, i = 0) {
-  return `<div class="ph"><span class="who">${esc(it.sender)}</span>${it.folder ? `<span class="sep">›</span><span class="fold">${esc(it.folder)}</span>` : ""}${i === 0 ? `<span class="badge b-${it.kind}">${esc(badgeOf(it))}</span>` : ""}<span class="time" title="${esc(it.t)}">${esc(when(it.t, it.showTime))}</span></div>`;
+function postMenu(it) {
+  const open = S.menu === it.path;
+  return `<div class="menu"><button class="more-b" data-act="menu" data-p="${esc(it.path)}" aria-label="Thêm" aria-expanded="${open}">${I.more}</button>${open ? `<div class="menu-pop"><button data-act="edit" data-p="${esc(it.path)}">Sửa bài</button><button data-act="copy" data-p="${esc(it.path)}">Chép đường dẫn file</button>${it.kind === "mail" || it.kind === "note" || it.kind === "task" ? `<button data-act="del" data-p="${esc(it.path)}" style="color:#b3261e">Xóa bài</button>` : ""}</div>` : ""}</div>`;
+}
+function head(it, i = 0, menu = true) {
+  return `<div class="ph"><span class="who">${esc(it.sender)}</span>${it.folder ? `<span class="sep">›</span><span class="fold">${esc(it.folder)}</span>` : ""}<span class="time" title="${esc(it.t)}">${esc(whenShort(it.t, it.showTime))}</span>${i === 0 ? `<span class="badge b-${it.kind}">${esc(badgeOf(it))}</span>` : ""}${menu && i === 0 ? postMenu(it) : ""}</div>`;
 }
 function readHtml(it, full) {
   const f = it.fm, tot = +f["tong-trang"] || 0, at = +f.trang || 0, pct = tot ? Math.min(100, Math.round(at / tot * 100)) : (+f["tien-do"] || 0);
@@ -550,13 +572,13 @@ function partHtml(it, i, full) {     // nội dung một phần của bài
   if (i === 0 && !full && it.kind === "lesson" && it.daily) h += `<div class="pills"><span class="pill">biết ơn ${Math.min(it.grat, 5)}/5</span></div>`;
   return h;
 }
-function actions(it, full) {
+function actions(it, full) {   // chỉ biểu tượng + số, như Threads
   const canCm = it.kind !== "read" && it.kind !== "task";
-  return `<div class="acts"><button class="act${it.liked ? " liked" : ""}" data-act="like" data-p="${esc(it.path)}" aria-label="Thả tim">${I.heart(it.liked)}${HEART_LABEL[it.kind]}</button>${canCm && !full ? `<button class="act" data-act="open" data-p="${esc(it.path)}">${I.comment}${it.cm.length || (it.kind === "note" ? "Viết tiếp" : "Bình luận")}</button>` : ""}<button class="act" data-act="edit" data-p="${esc(it.path)}" aria-label="Sửa bài">${I.edit}Sửa</button></div>`;
+  return `<div class="acts"><button class="act${it.liked ? " liked" : ""}" data-act="like" data-p="${esc(it.path)}" aria-label="${it.liked ? "Bỏ tim" : "Thả tim · " + HEART_LABEL[it.kind]}" title="${HEART_LABEL[it.kind]}">${I.heart(it.liked)}</button>${canCm ? `<button class="act" data-act="open" data-p="${esc(it.path)}" aria-label="Bình luận" title="Bình luận">${I.comment}${it.cm.length ? `<span>${it.cm.length}</span>` : ""}</button>` : ""}<button class="act" data-act="edit" data-p="${esc(it.path)}" aria-label="Sửa bài" title="Sửa">${I.edit}</button></div>`;
 }
 function postHtml(it) {
   const last = it.cm[it.cm.length - 1];
-  return `<article class="post" data-act="open" data-p="${esc(it.path)}">${avatar(it.sender)}<div class="pcol">${head(it)}${partHtml(it, 0, false)}${actions(it, false)}${last ? `<div class="lastc">${avatar("Andy", "xs")}<span><b>Andy</b> <span style="color:#8a8a8a;font-size:12px">${esc(when(last.time))}</span><br>${inline(firstText(last.text).slice(0, 200))}</span></div>` : ""}</div></article>`;
+  return `<article class="post" data-act="open" data-p="${esc(it.path)}"><div class="cav">${avatar(it.sender)}${it.parts.length > 1 ? '<div class="vline"></div>' : ""}</div><div class="pcol">${head(it)}${partHtml(it, 0, false)}${actions(it, false)}${last ? `<div class="lastc">${avatar("Andy", "xs")}<span><b>Andy</b> <span style="color:#8a8a8a;font-size:12px">${esc(whenShort(last.time))}</span><br>${inline(firstText(last.text).slice(0, 200))}</span></div>` : ""}</div></article>`;
 }
 function rail() {
   const v = S.view;
@@ -572,7 +594,7 @@ function rail() {
 }
 function topBar(title, backable) {
   const st = S.loading ? "busy" : S.error ? "err" : "";
-  return `<div class="top">${backable ? `<button class="back" data-act="back" aria-label="Quay lại">${I.back}</button>` : '<span style="width:90px"></span>'}<h1>${esc(title)}</h1><button class="sync" data-act="sync" title="${S.synced ? "Đồng bộ lúc " + hm(S.synced) : ""}"><span class="dot ${st}"></span>${S.loading ? "Đang tải…" : S.error ? "Lỗi" : "Dropbox"}</button></div>`;
+  return `<div class="top"><div class="tl">${backable ? `<button class="back" data-act="back" aria-label="Quay lại">${I.back}</button>` : ""}<h1>${esc(title)}</h1></div><div class="tr"><button class="sync" data-act="sync" title="${S.synced ? "Đồng bộ lúc " + hm(S.synced) : "Đồng bộ"}"><span class="dot ${st}"></span>${S.loading ? "Đang tải…" : S.error ? "Lỗi" : "Dropbox"}</button><button class="ibtn" data-act="compose" aria-label="Đăng bài mới" title="Đăng bài mới">${I.newpost}</button></div></div>`;
 }
 function renderTop() { const t = $(".top .sync"); if (t) t.innerHTML = `<span class="dot ${S.loading ? "busy" : S.error ? "err" : ""}"></span>${S.loading ? "Đang tải…" : S.error ? "Lỗi" : "Dropbox"}`; }
 const typing = () => { const a = document.activeElement; return (a && /^(TEXTAREA|INPUT)$/.test(a.tagName) && a.id !== "q" && a.id !== "q2") || !!($("#cmbox") && $("#cmbox").value.trim()) || !!S.compose; };
@@ -613,10 +635,10 @@ function viewTasks() {
 function viewDetail() {
   const it = S.detail; if (!it) return topBar("Bài viết", true) + '<section class="panel"><div class="empty">Không tìm thấy bài.</div></section>';
   const canCm = it.kind !== "read" && it.kind !== "task", n = it.parts.length;
-  const chain = it.parts.map((_, i) => `<div class="chain"><div class="cav">${avatar(it.sender)}${i < n - 1 ? '<div class="vline"></div>' : ""}</div><div class="pcol">${head(it, i)}<div style="font-size:16px">${partHtml(it, i, true)}</div>${i === n - 1 ? actions(it, true) : ""}</div>${i === 0 ? `<div class="menu" style="padding-top:12px"><button class="act" data-act="menu" aria-label="Thêm">${I.more}</button>${S.menu ? `<div class="menu-pop"><button data-act="edit" data-p="${esc(it.path)}">Sửa bài</button><button data-act="copy">Chép đường dẫn file</button>${it.kind === "mail" || it.kind === "note" || it.kind === "task" ? '<button data-act="del" style="color:#b3261e">Xóa bài</button>' : ""}</div>` : ""}</div>` : ""}</div>`).join("");
+  const chain = it.parts.map((_, i) => `<div class="chain"><div class="cav">${avatar(it.sender)}${i < n - 1 ? '<div class="vline"></div>' : ""}</div><div class="pcol">${head(it, i)}${partHtml(it, i, true)}${i === n - 1 ? actions(it, true) : ""}</div></div>`).join("");
   return topBar(KIND_LABEL[it.kind], true) + `<section class="panel"><div style="padding-bottom:8px">${chain}</div>
     ${canCm ? `<div style="display:flex;justify-content:space-between;padding:10px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;font-weight:600"><span>Bình luận · ${it.cm.length}</span><span style="color:#8a8a8a;font-weight:400">Cũ nhất trước</span></div>
-    ${it.cm.map(c => `<div class="cm">${avatar("Andy", "s")}<div class="pcol"><div style="display:flex;justify-content:space-between;font-size:14px"><b>Andy</b><span style="color:#8a8a8a;font-size:13px">${esc(when(c.time))}</span></div><div class="md" style="margin-top:4px">${md(c.text)}</div></div></div>`).join("")}
+    ${it.cm.map(c => `<div class="cm">${avatar("Andy", "s")}<div class="pcol"><div style="display:flex;justify-content:space-between;font-size:14px"><b>Andy</b><span class="time">${esc(whenShort(c.time))}</span></div><div class="md" style="margin-top:2px">${md(c.text)}</div></div></div>`).join("")}
     <div class="reply">${avatar("Andy", "s")}<label class="field" style="flex:1">${it.kind === "mail" ? "Trả lời, FWD hoặc việc cần làm" : it.kind === "note" ? "Viết tiếp ý tưởng" : "Ghi thêm"}<textarea id="cmbox" rows="2" placeholder="Viết bình luận…  (Enter gửi · Shift+Enter xuống dòng)"></textarea></label><button class="btn" data-act="comment" style="margin-top:20px">Gửi</button></div>` : ""}</section>`;
 }
 function readStreak() {
@@ -910,14 +932,14 @@ document.addEventListener("click", async ev => {
         await modify(it, t => /^## Bình luận\s*$/m.test(t) ? t.replace(/\s*$/, "") + `\n\n### ${stamp(new Date())}\n${txt}\n` : t.replace(/\s*$/, "") + `\n\n## Bình luận\n### ${stamp(new Date())}\n${txt}\n`);
         await refreshOne(it.path); render(); break;
       }
-      case "menu": S.menu = !S.menu; render(); break;
-      case "copy": await navigator.clipboard.writeText(relOf(S.detail.path)).catch(() => {}); S.menu = null; toast("Đã chép đường dẫn"); render(); break;
+      case "menu": S.menu = S.menu === p ? null : p; render(); break;
+      case "copy": await navigator.clipboard.writeText(relOf(p || S.detail.path)).catch(() => {}); S.menu = null; toast("Đã chép đường dẫn"); render(); break;
       case "edit": { const it = S.byPath[(p || S.detail.path).toLowerCase()]; S.menu = null; S.compose = composeFromItem(it); renderCompose(); break; }
       case "del": {
-        const it = S.detail; S.menu = null;
+        const it = S.byPath[(p || S.detail.path).toLowerCase()]; S.menu = null;
         if (!confirm("Xóa bài này? File sẽ vào thùng rác Dropbox (khôi phục được trong 30 ngày).")) return render();
         await rpc("files/delete_v2", { path: it.path }); index(S.items.filter(x => x !== it));
-        S.view = S.prev || "feed"; S.detail = null; render(); toast("Đã xóa"); break;
+        if (S.view === "detail") { S.view = S.prev || "feed"; S.detail = null; } render(); toast("Đã xóa"); break;
       }
       case "compose": { const k = el.dataset.k || (S.filter !== "all" && DIRS[S.filter] ? S.filter : "mail"); S.compose = { kind: k, lk: "course" }; await prefillToday(); renderCompose(); setTimeout(() => $(".mask textarea, .mask input")?.focus(), 30); break; }
       case "readon": { S.compose = { kind: "read", lk: "course" }; await prefillToday(); const b = readingBooks().find(x => norm(x.name) === norm(el.dataset.b)); if (norm(S.compose.read.sach) !== norm(el.dataset.b)) S.compose.read = { sach: el.dataset.b, "tong-trang": b && b.tot ? b.tot : "" }; renderCompose(); setTimeout(() => $("#r-trang")?.focus(), 30); break; }
