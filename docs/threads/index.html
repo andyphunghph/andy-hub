@@ -138,6 +138,14 @@ aside.side{position:sticky;top:0;align-self:start;padding:14px 28px 20px 4px;max
 .row .field{flex:1 1 150px}
 .mfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px 18px;flex-wrap:wrap}
 .lock{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute2)}
+.aitag{display:inline-block;font-size:10px;font-weight:700;color:#6b5a8f;background:#efeaf7;border-radius:5px;padding:1px 5px;vertical-align:1px;letter-spacing:.2px}
+.aitag.on{color:#1b7f3b;background:#e6f4ea}
+.botcard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.morecm{display:flex;align-items:center;gap:6px;border:1px solid #dedede;background:#fff;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+.morecm:hover{background:#f4f4f4}.morecm:disabled{opacity:.5;cursor:default}
+.typing{font-size:13px;color:#8a8a8a;margin-top:4px;display:flex;align-items:center;gap:3px}
+.typing i{width:5px;height:5px;border-radius:50%;background:#aaa;animation:blink 1.2s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s;margin-right:4px}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
 .err{color:#b3261e;font-size:13px}
 .hint{font-size:12px;color:var(--mute)}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -581,7 +589,7 @@ function badgeOf(it) {
 }
 function postMenu(it) {
   const open = S.menu === it.path;
-  return `<div class="menu"><button class="more-b" data-act="menu" data-p="${esc(it.path)}" aria-label="Thêm" aria-expanded="${open}">${I.more}</button>${open ? `<div class="menu-pop">${["mail", "note", "lesson"].includes(it.kind) ? `<button data-act="askai" data-p="${esc(it.path)}" style="display:flex;align-items:center;gap:8px">${I.sparkle(16)}Hỏi AI</button>` : ""}<button data-act="edit" data-p="${esc(it.path)}">Sửa bài</button><button data-act="copy" data-p="${esc(it.path)}">Chép đường dẫn file</button>${it.kind === "mail" || it.kind === "note" || it.kind === "task" ? `<button data-act="del" data-p="${esc(it.path)}" style="color:#b3261e">Xóa bài</button>` : ""}</div>` : ""}</div>`;
+  return `<div class="menu"><button class="more-b" data-act="menu" data-p="${esc(it.path)}" aria-label="Thêm" aria-expanded="${open}">${I.more}</button>${open ? `<div class="menu-pop">${["mail", "note", "lesson"].includes(it.kind) ? `<button data-act="askai" data-p="${esc(it.path)}" style="display:flex;align-items:center;gap:8px">${I.sparkle(16)}Hỏi Groq AI</button><button data-act="allai" data-p="${esc(it.path)}" style="display:flex;align-items:center;gap:8px">${ph("chat-circle-dots", 0, 16)}Xem thêm bình luận</button>` : ""}<button data-act="edit" data-p="${esc(it.path)}">Sửa bài</button><button data-act="copy" data-p="${esc(it.path)}">Chép đường dẫn file</button>${it.kind === "mail" || it.kind === "note" || it.kind === "task" ? `<button data-act="del" data-p="${esc(it.path)}" style="color:#b3261e">Xóa bài</button>` : ""}</div>` : ""}</div>`;
 }
 function head(it, i = 0, menu = true) {
   return `<div class="ph"><span class="who">${esc(it.sender)}</span>${it.folder ? `<span class="sep">›</span><span class="fold">${esc(it.folder)}</span>` : ""}<span class="time" title="${esc(it.t)}">${esc(whenShort(it.t, it.showTime))}</span>${i === 0 ? `<span class="badge b-${it.kind}">${esc(badgeOf(it))}</span>` : ""}${menu && i === 0 ? postMenu(it) : ""}</div>`;
@@ -618,7 +626,7 @@ function actions(it, full) {   // chỉ biểu tượng + số, như Threads
 }
 function postHtml(it) {
   const last = it.cm[it.cm.length - 1];
-  return `<article class="post" data-act="open" data-p="${esc(it.path)}"><div class="cav">${avatar(it.sender)}${it.parts.length > 1 ? '<div class="vline"></div>' : ""}</div><div class="pcol">${head(it)}${partHtml(it, 0, false)}${actions(it, false)}${last ? `<div class="lastc">${/·\s*AI\b/.test(last.time) ? `<div class="av xs ai">${I.sparkle(12)}</div>` : avatar("Andy", "xs")}<span><b>${/·\s*AI\b/.test(last.time) ? "AI · Claude" : "Andy"}</b> <span style="color:#8a8a8a;font-size:12px">${esc(whenShort(last.time))}</span><br>${inline(firstText(last.text).slice(0, 200))}</span></div>` : ""}</div></article>`;
+  return `<article class="post" data-act="open" data-p="${esc(it.path)}"><div class="cav">${avatar(it.sender)}${it.parts.length > 1 ? '<div class="vline"></div>' : ""}</div><div class="pcol">${head(it)}${partHtml(it, 0, false)}${actions(it, false)}${last ? `<div class="lastc">${cmAv(last, "xs")}<span><b>${cmName(last)}</b> <span style="color:#8a8a8a;font-size:12px">${esc(whenShort(last.time))}</span><br>${inline(firstText(last.text).slice(0, 200))}</span></div>` : ""}</div></article>`;
 }
 const NAV = [   // [khóa, nhãn, view, bộ lọc]
   ["all", "Dành cho bạn", "feed", "all", "home"], ["search", "Tìm kiếm", "search", null, "search"], ["mail", "Email", "feed", "mail", "mail"],
@@ -632,7 +640,7 @@ function sideL() {
   const item = ([key, label, , , ic]) => `<button class="navi${k === key ? " on" : ""}${["note", "lesson", "read"].includes(key) ? " optional" : ""}" data-act="nav" data-k="${key}" aria-current="${k === key ? "page" : "false"}" aria-label="${label}">${I.nav[ic](k === key)}<span>${label}</span></button>`;
   return `<nav class="side-l" aria-label="Điều hướng chính">
     <div class="brand"><b data-act="nav" data-k="all"><span class="mk">${S.avatar ? `<img src="${esc(S.avatar)}" alt="">` : "A"}</span><span>andy hub</span></b>
-      <div class="hmenu"><button class="ibtn" data-act="menu" data-p="__app" aria-label="Menu" aria-expanded="${S.menu === "__app"}">${I.burger}</button>${S.menu === "__app" ? `<div class="menu-pop" style="left:0;right:auto"><button data-act="sync">Đồng bộ ngay${S.synced ? ` <span style="color:#999">· ${hm(S.synced)}</span>` : ""}</button><button data-act="aisettings">Cài đặt AI (Claude)</button><button data-act="changeroot">Đổi thư mục vault</button><button data-act="logout" style="color:#b3261e">Đăng xuất</button></div>` : ""}</div></div>
+      <div class="hmenu"><button class="ibtn" data-act="menu" data-p="__app" aria-label="Menu" aria-expanded="${S.menu === "__app"}">${I.burger}</button>${S.menu === "__app" ? `<div class="menu-pop" style="left:0;right:auto"><button data-act="sync">Đồng bộ ngay${S.synced ? ` <span style="color:#999">· ${hm(S.synced)}</span>` : ""}</button><button data-act="aisettings">Cài đặt AI</button><button data-act="changeroot">Đổi thư mục vault</button><button data-act="logout" style="color:#b3261e">Đăng xuất</button></div>` : ""}</div></div>
     ${NAV.map(item).join("")}
     <div class="navsec"><span>Bảng feed khác</span></div>
     ${NAV2.map(item).join("")}
@@ -687,8 +695,8 @@ function viewDetail() {
   const canCm = it.kind !== "read" && it.kind !== "task", n = it.parts.length;
   const chain = it.parts.map((_, i) => `<div class="chain"><div class="cav">${avatar(it.sender)}${i < n - 1 ? '<div class="vline"></div>' : ""}</div><div class="pcol">${head(it, i)}${partHtml(it, i, true)}${i === n - 1 ? actions(it, true) : ""}</div></div>`).join("");
   return topBar(KIND_LABEL[it.kind], true) + `<section class="panel"><div style="padding-bottom:8px">${chain}</div>
-    ${canCm ? `<div style="display:flex;justify-content:space-between;padding:10px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;font-weight:600"><span>Bình luận · ${it.cm.length}</span><span style="color:#8a8a8a;font-weight:400">Cũ nhất trước</span></div>
-    ${it.cm.map(c => { const ai = /·\s*AI\b/.test(c.time); return `<div class="cm">${ai ? `<div class="av s ai">${I.sparkle(16)}</div>` : avatar("Andy", "s")}<div class="pcol"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${ai ? "AI · Claude" : "Andy"}</b><span class="time">${esc(whenShort(c.time))}</span></div><div class="md" style="margin-top:2px">${md(c.text)}</div></div></div>`; }).join("")}
+    ${canCm ? `<div style="display:flex;justify-content:space-between;padding:10px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;font-weight:600"><span>Bình luận · ${it.cm.length}</span>${["mail", "note", "lesson"].includes(it.kind) ? `<button class="morecm" data-act="allai" data-p="${esc(it.path)}" ${S.aiRun && S.aiRun[it.path.toLowerCase()] ? "disabled" : ""}>${I.sparkle(14)}Xem thêm bình luận</button>` : '<span style="color:#8a8a8a;font-weight:400">Cũ nhất trước</span>'}</div>
+    ${it.cm.map(c => `<div class="cm">${cmAv(c, "s")}<div class="pcol"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${cmName(c)}</b><span class="time">${esc(whenShort(c.time))}</span></div><div class="md" style="margin-top:2px">${md(c.text)}</div></div></div>`).join("")}${aiPending(it)}
     <div class="reply">${avatar("Andy", "s")}<label class="field" style="flex:1">${it.kind === "mail" ? "Trả lời, FWD hoặc việc cần làm" : it.kind === "note" ? "Viết tiếp ý tưởng" : "Ghi thêm"}<textarea id="cmbox" rows="2" placeholder="Viết bình luận…  (Enter gửi · Shift+Enter xuống dòng)"></textarea></label><button class="btn" data-act="comment" style="margin-top:20px">Gửi</button></div>` : ""}</section>`;
 }
 function readStreak() {
@@ -920,11 +928,36 @@ async function ensureTodayTasks() {   // tạo trang việc hôm nay từ việc
   catch (e) { if (!/conflict/.test(e.summary || "")) console.warn(e); }
 }
 
-/* ---------- Hỏi AI (Claude API, khóa riêng của bạn, gọi thẳng từ trình duyệt) ---------- */
-const AI_MODELS = [["claude-sonnet-5-5", "Claude Sonnet 5.5 — cân bằng (khuyên dùng)"], ["claude-haiku-5-5", "Claude Haiku 5.5 — nhanh, rẻ"], ["claude-opus-5-5", "Claude Opus 5.5 — kỹ nhất"]];
+/* ---------- AI là thành viên của Andy hub (mỗi AI dùng khóa riêng của bạn, gọi thẳng từ trình duyệt) ---------- */
+const BOTS = {
+  groq: { name: "Groq AI", short: "GQ", color: "#e0533b", api: "openai", url: "https://api.groq.com/openai/v1/chat/completions", model: "openai/gpt-oss-120b", ph: "gsk_...", keyUrl: "https://console.groq.com/keys", mail: true,
+    note: "Miễn phí, không cần thẻ. Không dùng nội dung của bạn để huấn luyện." },
+  gemini: { name: "Gemini", short: "GM", color: "#3b6fd8", api: "gemini", model: "gemini-3.5-flash", ph: "AIza...", keyUrl: "https://aistudio.google.com/apikey", mail: false,
+    note: "Miễn phí nhưng gói miễn phí có thể dùng nội dung để huấn luyện → mặc định không đọc Email MIVN." },
+  openrouter: { name: "OpenRouter", short: "OR", color: "#5b5fd6", api: "openai", url: "https://openrouter.ai/api/v1/chat/completions", model: "openrouter/free", ph: "sk-or-...", keyUrl: "https://openrouter.ai/settings/keys", mail: false,
+    note: "Miễn phí khoảng 50 lượt/ngày, tự chọn model miễn phí. Bên cung cấp model miễn phí có thể lưu nội dung → mặc định không đọc Email." },
+  cerebras: { name: "Cerebras", short: "CB", color: "#c2672a", api: "openai", url: "https://api.cerebras.ai/v1/chat/completions", model: "gpt-oss-120b", ph: "csk-...", keyUrl: "https://cloud.cerebras.ai", mail: true,
+    note: "Đã bỏ gói miễn phí từ 07/2026: cần thẻ, tặng $5 dùng thử." },
+  claude: { name: "Claude", short: "CL", color: "#b8664a", api: "claude", url: "https://api.anthropic.com/v1/messages", model: "claude-sonnet-5-5", ph: "sk-ant-...", keyUrl: "https://platform.claude.com/settings/keys", mail: true,
+    note: "Trả phí theo lượt dùng (tài khoản API, khác gói Claude.ai). Chất lượng tốt nhất, nhất là soạn email tiếng Trung." },
+};
+const BOT_IDS = Object.keys(BOTS), ASK_BOT = "groq";
+const bk = id => LS.get(id === "claude" ? "aikey" : "aikey_" + id) || "";
+const bmodel = id => LS.get(id === "claude" ? "aimodel" : "aimodel_" + id) || BOTS[id].model;
+const bmail = id => { const v = LS.get("aimail_" + id); return v == null ? BOTS[id].mail : v === "1"; };
+const botsFor = it => BOT_IDS.filter(id => bk(id) && (it.kind !== "mail" || bmail(id)));
+function cmBot(head) {   // "2026-12-11 11:40 · Groq AI" → bot
+  const m = String(head || "").match(/·\s*(.+)$/); if (!m) return null; const n = m[1].trim();
+  if (n === "AI") return BOTS.claude;   // bình luận AI cũ (trước khi có nhiều AI)
+  return Object.values(BOTS).find(b => b.name === n) || { name: n, short: initials(n), color: "#6b5a8f" };
+}
+const botAv = (b, cls = "") => `<div class="av ${cls}" style="background:${b.color};font-size:${cls === "xs" ? 8 : 11}px;letter-spacing:.3px" title="${esc(b.name)}">${esc(b.short)}</div>`;
+const cmAv = (c, cls) => { const b = cmBot(c.time); return b ? botAv(b, cls) : avatar("Andy", cls); };
+const cmName = c => { const b = cmBot(c.time); return b ? `${esc(b.name)} <span class="aitag">AI</span>` : "Andy"; };
 const AI_QUICK = { mail: ["Tóm tắt ngắn email này", "Việc tôi cần làm tiếp theo là gì?", "Soạn giúp tôi email trả lời (tiếng Trung + tiếng Việt)", "Có rủi ro gì cần lưu ý?"],
   note: ["Phát triển ý tưởng này thêm", "Phản biện ý tưởng này", "Biến ghi chú này thành 3 hành động cụ thể"],
   lesson: ["Tóm tắt bài học thành 3 ý chính", "Tôi áp dụng bài học này thế nào trong tuần này?", "Đặt 3 câu hỏi để tôi tự kiểm tra đã hiểu chưa"] };
+const AI_ALL_Q = "Hãy đọc bài viết và các bình luận, rồi viết MỘT bình luận trả lời cho vấn đề của Andy trong bài: nhận định ngắn, hướng xử lý hoặc việc cần làm tiếp theo cụ thể, và rủi ro cần lưu ý nếu có. Không nhắc lại điều các bình luận trước đã nói; nếu đồng ý thì bổ sung góc nhìn mới. Tối đa khoảng 150 từ.";
 function aiContext(it) {
   const who = it.kind === "mail" ? `${it.sender}${it.folder ? " › " + it.folder : ""}` : `Andy${it.folder ? " › " + it.folder : ""}`;
   let t = `Loại bài: ${KIND_LABEL[it.kind]}\nNgười đăng: ${who}\nThời gian: ${it.t}\n`;
@@ -932,50 +965,132 @@ function aiContext(it) {
   if (it.title) t += `Tên bài: ${it.title}\n`;
   if (it.topic) t += `Chủ đề: ${it.topic}\n`;
   t += `\nNội dung:\n${it.main}\n`;
-  if (it.cm.length) t += `\nBình luận trước đó:\n${it.cm.map(c => `[${c.time}] ${c.text}`).join("\n\n")}\n`;
+  if (it.cm.length) t += `\nBình luận trước đó:\n${it.cm.map(c => { const b = cmBot(c.time); return `[${c.time.replace(/\s*·.*$/, "")} — ${b ? b.name + " (AI)" : "Andy"}] ${c.text}`; }).join("\n\n")}\n`;
   return t;
 }
-async function callClaude(question, it) {
-  const key = LS.get("aikey"); if (!key) throw new Error("NEED_AIKEY");
-  const sys = "Bạn là trợ lý cá nhân của Andy, giúp Andy theo dõi công việc, ghi chú và bài học. Trả lời bằng tiếng Việt (trừ khi được yêu cầu ngôn ngữ khác), ngắn gọn, rõ ràng, dùng gạch đầu dòng khi hợp. Chỉ dựa vào nội dung được cung cấp; điều gì không có trong bài thì nói rõ là không có, không tự bịa." + (LS.get("aiprompt") ? "\n\nGhi chú thêm của Andy về bản thân và cách trả lời:\n" + LS.get("aiprompt") : "");
-  const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST",
-    headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true", "content-type": "application/json" },
-    body: JSON.stringify({ model: LS.get("aimodel") || AI_MODELS[0][0], max_tokens: 2000, system: sys, messages: [{ role: "user", content: aiContext(it) + "\n---\nCâu hỏi của Andy: " + question }] }) });
+function aiSystem(id) {
+  return `Bạn là ${BOTS[id].name}, một thành viên AI trên Andy hub — trang cá nhân kiểu Threads của Andy, nơi Andy theo dõi email công việc (xuất nhập khẩu, đối tác Trung Quốc), ghi chú và bài học. Trả lời bằng tiếng Việt (trừ khi được yêu cầu ngôn ngữ khác), ngắn gọn, rõ ràng, dùng gạch đầu dòng khi hợp. Chỉ dựa vào nội dung được cung cấp; điều gì không có trong bài thì nói rõ là không có, không tự bịa.` + (LS.get("aiprompt") ? "\n\nGhi chú thêm của Andy về bản thân và cách trả lời:\n" + LS.get("aiprompt") : "");
+}
+async function callBot(id, user, key = bk(id), model = bmodel(id), maxTok = 2000) {
+  const b = BOTS[id]; if (!key) throw new Error("NEED_AIKEY");
+  const sys = aiSystem(id); let r;
+  try {
+    if (b.api === "claude") r = await fetch(b.url, { method: "POST", headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true", "content-type": "application/json" },
+      body: JSON.stringify({ model, max_tokens: maxTok, system: sys, messages: [{ role: "user", content: user }] }) });
+    else if (b.api === "gemini") r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: "POST", headers: { "x-goog-api-key": key, "content-type": "application/json" },
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: "user", parts: [{ text: user }] }], generationConfig: { maxOutputTokens: maxTok * 2 } }) });
+    else r = await fetch(b.url, { method: "POST", headers: { authorization: "Bearer " + key, "content-type": "application/json" },
+      body: JSON.stringify({ model, max_tokens: maxTok * 2, messages: [{ role: "system", content: sys }, { role: "user", content: user }] }) });
+  } catch (e) { throw new Error(`${b.name}: trình duyệt không gọi được (mất mạng, hoặc nhà cung cấp chặn gọi trực tiếp từ trang web).`); }
   const j = await r.json().catch(() => ({}));
   if (!r.ok) {
-    const m = (j.error && j.error.message) || r.statusText;
-    throw new Error(r.status === 401 ? "API key không đúng hoặc đã bị thu hồi — mở Cài đặt AI để nhập lại." : r.status === 429 ? "Đang gọi quá nhanh hoặc hết hạn mức — thử lại sau ít phút." : r.status === 529 || r.status === 503 ? "Claude đang quá tải — thử lại sau ít phút." : "Lỗi Claude API: " + m);
+    const m = (j.error && (j.error.message || j.error.status)) || (Array.isArray(j) && j[0] && j[0].error && j[0].error.message) || r.statusText;
+    throw new Error(`${b.name}: ` + (r.status === 401 || r.status === 403 ? "API key không đúng hoặc chưa được cấp quyền — mở Cài đặt AI để kiểm tra." : r.status === 429 ? "hết lượt miễn phí hoặc gọi quá nhanh — thử lại sau." : r.status === 404 ? `không tìm thấy model “${model}” — sửa tên model trong Cài đặt AI.` : r.status >= 500 ? "máy chủ đang quá tải — thử lại sau ít phút." : m));
   }
-  return (j.content || []).filter(b => b.type === "text").map(b => b.text).join("\n").trim();
+  let out = "";
+  if (b.api === "claude") out = (j.content || []).filter(x => x.type === "text").map(x => x.text).join("\n");
+  else if (b.api === "gemini") out = ((((j.candidates || [])[0] || {}).content || {}).parts || []).filter(p => !p.thought && p.text).map(p => p.text).join("\n");
+  else { const c = ((j.choices || [])[0] || {}).message || {}; out = typeof c.content === "string" ? c.content : Array.isArray(c.content) ? c.content.map(x => x.text || "").join("") : ""; }
+  out = out.replace(/<think>[\s\S]*?<\/think>/g, "").trim();
+  if (!out) throw new Error(`${b.name}: không trả về nội dung nào.`);
+  return out;
 }
+const appendCm = (t, head, block) => /^## Bình luận\s*$/m.test(t) ? t.replace(/\s*$/, "") + `\n\n### ${head}\n${block}\n` : t.replace(/\s*$/, "") + `\n\n## Bình luận\n### ${head}\n${block}\n`;
+function openDetail(it) {
+  if (S.view !== "detail") { S.prevNav = navKey(); S.prev = S.view; }
+  S.detail = S.byPath[it.path.toLowerCase()] || it; S.view = "detail"; render();
+}
+const scrollLastCm = () => setTimeout(() => { const l = document.querySelectorAll(".cm"); l.length && l[l.length - 1].scrollIntoView({ behavior: "smooth", block: "center" }); }, 50);
+
+/* Hỏi Groq AI: hỏi một câu, câu trả lời thành bình luận */
 function renderAI() {
   const a = S.ai; let m = $(".mask"); if (!m) { m = document.createElement("div"); m.className = "mask"; document.body.appendChild(m); }
-  const it = a.path ? S.byPath[a.path.toLowerCase()] : null, hasKey = !!LS.get("aikey");
-  const settings = `<div class="field">Claude API key (bắt đầu bằng sk-ant-…)<input id="ai-key" type="password" autocomplete="off" value="${esc(LS.get("aikey") || "")}" placeholder="sk-ant-..."></div>
-      <div class="field">Model<select id="ai-model">${AI_MODELS.map(([v, l]) => `<option value="${v}"${(LS.get("aimodel") || AI_MODELS[0][0]) === v ? " selected" : ""}>${l}</option>`).join("")}</select></div>
-      <div class="field">Giới thiệu bản thân / cách AI nên trả lời (tùy chọn)<textarea id="ai-prompt" rows="3" placeholder="vd: Tôi làm xuất nhập khẩu, đối tác Trung Quốc. Trả lời ngắn, ưu tiên việc cần làm.">${esc(LS.get("aiprompt") || "")}</textarea></div>
-      <div class="hint">Lấy key tại <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener" style="text-decoration:underline">platform.claude.com</a> (tài khoản API tính phí theo lượt dùng, khác gói Claude.ai). Key chỉ lưu trong trình duyệt này.</div>`;
-  const ask = it ? `<div class="lastc" style="margin:0"><span><b>${esc(it.sender)}${it.folder ? " › " + esc(it.folder) : ""}</b> <span style="color:#8a8a8a;font-size:12px">${esc(whenShort(it.t, it.showTime))}</span><br>${esc(firstText(it.title ? it.title + " · " + it.main : it.main).replace(/\*\*|__|`|^#+\s*/g, "").slice(0, 180))}…</span></div>
+  if (a.mode === "settings") return renderAISettings(m);
+  const it = S.byPath[a.path.toLowerCase()], b = BOTS[ASK_BOT];
+  m.innerHTML = `<div class="mhead"><button data-act="closeai">Hủy</button><b>Hỏi ${esc(b.name)}</b><span style="width:30px"></span></div>
+    <div class="mbox"><div class="mbody">${botAv(b)}<div class="mcol">
+      <div class="lastc" style="margin:0"><span><b>${esc(it.sender)}${it.folder ? " › " + esc(it.folder) : ""}</b> <span style="color:#8a8a8a;font-size:12px">${esc(whenShort(it.t, it.showTime))}</span><br>${esc(firstText(it.title ? it.title + " · " + it.main : it.main).replace(/\*\*|__|`|^#+\s*/g, "").slice(0, 180))}…</span></div>
       <div class="pills" style="margin:0">${(AI_QUICK[it.kind] || []).map(q => `<button class="chip" data-act="aiq" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
-      <div class="field">Câu hỏi cho AI<textarea id="ai-q" rows="3" placeholder="Hỏi gì về bài này… (Ctrl+Enter để gửi)">${esc(a.q || "")}</textarea></div>
-      <div class="hint">Câu trả lời sẽ được lưu thành một bình luận “AI · Claude” dưới bài.</div>` : "";
-  m.innerHTML = `<div class="mhead"><button data-act="closeai">Hủy</button><b>${a.mode === "settings" ? "Cài đặt AI" : "Hỏi AI"}</b><span style="width:30px"></span></div>
-    <div class="mbox"><div class="mbody"><div class="av ai">${I.sparkle(18)}</div><div class="mcol">${a.mode === "settings" || !hasKey ? (hasKey ? "" : '<p style="margin:0;font-size:14px">Cần nhập Claude API key một lần trước khi hỏi AI.</p>') + settings : ask}${a.err ? `<div class="err">${esc(a.err)}</div>` : ""}</div></div>
-    <div class="mfoot"><span class="lock">${I.lock}Nội dung bài được gửi tới Claude API để trả lời</span><div style="display:flex;gap:8px">${a.mode === "settings" && hasKey ? '<button class="btn-d" data-act="aidelkey">Xóa key</button>' : ""}<button class="btn" data-act="${a.mode === "settings" || !hasKey ? "aisave" : "aisend"}" ${a.busy ? "disabled" : ""}>${a.busy ? "AI đang trả lời…" : a.mode === "settings" || !hasKey ? "Lưu" : "Hỏi AI"}</button></div></div></div>`;
+      <div class="field">Câu hỏi cho ${esc(b.name)}<textarea id="ai-q" rows="3" placeholder="Hỏi gì về bài này… (Ctrl+Enter để gửi)">${esc(a.q || "")}</textarea></div>
+      <div class="hint">Câu trả lời được lưu thành bình luận của “${esc(b.name)}” dưới bài.</div>${a.err ? `<div class="err">${esc(a.err)}</div>` : ""}</div></div>
+    <div class="mfoot"><span class="lock">${I.lock}Nội dung bài được gửi tới ${esc(b.name)}</span><button class="btn" data-act="aisend" ${a.busy ? "disabled" : ""}>${a.busy ? "Đang trả lời…" : "Gửi câu hỏi"}</button></div></div>`;
 }
 async function aiSend() {
   const a = S.ai, it = S.byPath[a.path.toLowerCase()]; a.q = ($("#ai-q") || {}).value || a.q || ""; a.err = "";
   if (!a.q.trim()) { a.err = "Nhập câu hỏi hoặc chọn một gợi ý."; return renderAI(); }
   a.busy = true; renderAI();
   try {
-    const ans = await callClaude(a.q.trim(), it); if (!ans) throw new Error("AI không trả lời được nội dung nào.");
-    const block = `**Hỏi:** ${a.q.trim()}\n\n${ans}`;
-    await modify(it, t => /^## Bình luận\s*$/m.test(t) ? t.replace(/\s*$/, "") + `\n\n### ${stamp(new Date())} · AI\n${block}\n` : t.replace(/\s*$/, "") + `\n\n## Bình luận\n### ${stamp(new Date())} · AI\n${block}\n`);
-    await refreshOne(it.path); S.ai = null; $(".mask")?.remove();
-    if (S.view !== "detail") S.prevNav = navKey(); S.prev = S.view === "detail" ? S.prev : S.view;
-    S.detail = S.byPath[it.path.toLowerCase()]; S.view = "detail"; render(); toast("✓ Đã lưu câu trả lời của AI thành bình luận");
-    setTimeout(() => { const l = document.querySelectorAll(".cm"); l.length && l[l.length - 1].scrollIntoView({ behavior: "smooth", block: "center" }); }, 50);
-  } catch (e) { a.busy = false; a.err = e.message === "NEED_AIKEY" ? "Chưa có API key." : e.message; renderAI(); }
+    const ans = await callBot(ASK_BOT, aiContext(it) + "\n---\nCâu hỏi của Andy: " + a.q.trim());
+    await modify(it, t => appendCm(t, `${stamp(new Date())} · ${BOTS[ASK_BOT].name}`, `**Hỏi:** ${a.q.trim()}\n\n${ans}`));
+    const fresh = await refreshOne(it.path); S.ai = null; $(".mask")?.remove();
+    openDetail(fresh); toast(`✓ ${BOTS[ASK_BOT].name} đã bình luận`); scrollLastCm();
+  } catch (e) { a.busy = false; a.err = e.message; renderAI(); }
+}
+
+/* Xem thêm bình luận: mọi AI đã có key cùng bình luận dưới bài */
+async function allAI(it) {
+  const ids = botsFor(it);
+  if (!ids.length) { S.ai = { mode: "settings", err: it.kind === "mail" && BOT_IDS.some(bk) ? "Chưa có AI nào được phép đọc Email MIVN. Bật “Cho đọc Email MIVN” cho ít nhất một AI." : "Chưa có AI nào. Dán API key cho ít nhất một AI (Groq miễn phí)." }; return renderAI(); }
+  const key = it.path.toLowerCase(); S.aiRun ||= {};
+  if (S.aiRun[key]) return toast("Các AI đang trả lời bài này…");
+  S.aiRun[key] = Object.fromEntries(ids.map(id => [id, "wait"])); openDetail(it); scrollLastCm();
+  let chain = Promise.resolve(); const errs = [];
+  const user = aiContext(it) + "\n---\nYêu cầu: " + AI_ALL_Q;
+  await Promise.all(ids.map(async id => {
+    try {
+      const ans = await callBot(id, user, bk(id), bmodel(id), 1200);
+      chain = chain.then(async () => {   // ghi lần lượt để không đè nhau
+        await modify(S.byPath[key] || it, t => appendCm(t, `${stamp(new Date())} · ${BOTS[id].name}`, ans));
+        delete S.aiRun[key][id]; await refreshOne(it.path); if (S.view === "detail" && S.detail && S.detail.path.toLowerCase() === key) render();
+      }).catch(e => { errs.push(`${BOTS[id].name}: không lưu được (${e.message || e.summary || e})`); delete S.aiRun[key][id]; });
+      await chain;
+    } catch (e) { errs.push(e.message); delete S.aiRun[key][id]; if (S.view === "detail") render(); }
+  }));
+  await chain; delete S.aiRun[key]; if (S.view === "detail") render();
+  const ok = ids.length - errs.length;
+  if (errs.length) toast((ok ? `✓ ${ok} AI đã bình luận. ` : "") + errs.join(" · "), 9000); else toast(`✓ ${ok} AI đã bình luận`);
+}
+function aiPending(it) {
+  const run = S.aiRun && S.aiRun[it.path.toLowerCase()]; if (!run) return "";
+  return Object.keys(run).map(id => `<div class="cm">${botAv(BOTS[id], "s")}<div class="pcol"><b style="font-size:14px">${esc(BOTS[id].name)} <span class="aitag">AI</span></b><div class="typing"><i></i><i></i><i></i> đang viết bình luận…</div></div></div>`).join("");
+}
+
+/* Cài đặt AI */
+function renderAISettings(m) {
+  const a = S.ai; a.test ||= {};
+  m.innerHTML = `<div class="mhead"><button data-act="closeai">Hủy</button><b>Cài đặt AI</b><span style="width:30px"></span></div>
+    <div class="mbox"><div class="mbody" style="display:block">
+      <p style="margin:0 0 10px;font-size:14px;line-height:1.5">Mỗi AI là một thành viên của Andy hub. Dán API key của AI nào thì AI đó sẽ bình luận khi bạn bấm <b>Xem thêm bình luận</b>. <b>Hỏi Groq AI</b> dùng Groq. Key chỉ lưu trong trình duyệt này.</p>
+      ${a.err ? `<div class="err" style="margin-bottom:8px">${esc(a.err)}</div>` : ""}
+      ${BOT_IDS.map(id => { const b = BOTS[id], t = a.test[id]; return `<div class="botcard">
+        <div style="display:flex;align-items:center;gap:10px">${botAv(b, "s")}<b style="font-size:15px">${esc(b.name)}</b>${bk(id) ? '<span class="aitag on">đang bật</span>' : ""}<a href="${b.keyUrl}" target="_blank" rel="noopener" style="margin-left:auto;font-size:13px;text-decoration:underline">Lấy key</a></div>
+        <div class="hint" style="margin:4px 0 8px">${esc(b.note)}</div>
+        <div style="display:grid;grid-template-columns:1fr 200px;gap:8px">
+          <label class="field">API key<input data-bk="${id}" type="password" autocomplete="off" value="${esc(bk(id))}" placeholder="${b.ph}"></label>
+          <label class="field">Model<input data-bm="${id}" value="${esc(bmodel(id))}" placeholder="${b.model}"></label></div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:8px;font-size:13px">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" data-bmail="${id}"${bmail(id) ? " checked" : ""}>Cho đọc Email MIVN</label>
+          <button class="btn-o" data-act="aitest" data-id="${id}" style="padding:4px 12px;font-size:13px" ${t === "…" ? "disabled" : ""}>${t === "…" ? "Đang kiểm tra…" : "Kiểm tra kết nối"}</button>
+          ${t && t !== "…" ? `<span style="color:${t.ok ? "#1b7f3b" : "#b3261e"}">${esc(t.msg)}</span>` : ""}</div></div>`; }).join("")}
+      <label class="field" style="margin-top:12px">Giới thiệu bản thân / cách AI nên trả lời (dùng chung cho mọi AI)<textarea id="ai-prompt" rows="3" placeholder="vd: Tôi làm xuất nhập khẩu, đối tác Trung Quốc. Trả lời ngắn, ưu tiên việc cần làm.">${esc(LS.get("aiprompt") || "")}</textarea></label>
+    </div>
+    <div class="mfoot"><span class="lock">${I.lock}Key không bao giờ được đưa lên GitHub</span><button class="btn" data-act="aisave">Lưu</button></div></div>`;
+}
+function aiSaveSettings() {
+  document.querySelectorAll("[data-bk]").forEach(el => { const id = el.dataset.bk, v = el.value.trim(); LS.set(id === "claude" ? "aikey" : "aikey_" + id, v || null); });
+  document.querySelectorAll("[data-bm]").forEach(el => { const id = el.dataset.bm, v = el.value.trim(); LS.set(id === "claude" ? "aimodel" : "aimodel_" + id, v && v !== BOTS[id].model ? v : null); });
+  document.querySelectorAll("[data-bmail]").forEach(el => LS.set("aimail_" + el.dataset.bmail, el.checked ? "1" : "0"));
+  LS.set("aiprompt", ($("#ai-prompt").value || "").trim() || null);
+}
+async function aiTest(id) {
+  const key = ($(`[data-bk="${id}"]`) || {}).value?.trim(), model = ($(`[data-bm="${id}"]`) || {}).value?.trim() || BOTS[id].model;
+  const keep = {}; document.querySelectorAll("[data-bk],[data-bm]").forEach(el => keep[el.dataset.bk ? "k" + el.dataset.bk : "m" + el.dataset.bm] = el.value);
+  const restore = () => document.querySelectorAll("[data-bk],[data-bm]").forEach(el => { const v = keep[el.dataset.bk ? "k" + el.dataset.bk : "m" + el.dataset.bm]; if (v != null) el.value = v; });
+  if (!key) { S.ai.test[id] = { ok: false, msg: "Chưa dán key." }; renderAI(); return restore(); }
+  S.ai.test[id] = "…"; renderAI(); restore();
+  try { await callBot(id, "Trả lời đúng một chữ: OK", key, model, 200); S.ai.test[id] = { ok: true, msg: "✓ Kết nối được" }; }
+  catch (e) { S.ai.test[id] = { ok: false, msg: e.message.replace(/^[^:]+:\s*/, "✗ ") }; }
+  if (S.ai && S.ai.mode === "settings") { renderAI(); restore(); }
 }
 
 /* ---------- thiết lập lần đầu ---------- */
@@ -1058,12 +1173,13 @@ document.addEventListener("click", async ev => {
       case "kind": grabCompose(); S.compose.kind = el.dataset.k; S.compose.err = ""; await prefillToday(); renderCompose(); break;
       case "lk": grabCompose(); S.compose.lk = el.dataset.k; await prefillToday(); renderCompose(); break;
       case "closecompose": S.compose = null; $(".mask")?.remove(); break;
-      case "askai": S.menu = null; render(); S.ai = { path: p, mode: "ask" }; renderAI(); setTimeout(() => $("#ai-q")?.focus(), 30); break;
+      case "askai": S.menu = null; render(); S.ai = bk(ASK_BOT) ? { path: p, mode: "ask" } : { mode: "settings", err: "Dán Groq API key (miễn phí) để dùng Hỏi Groq AI." }; renderAI(); setTimeout(() => $("#ai-q")?.focus(), 30); break;
       case "aisettings": S.menu = null; render(); S.ai = { mode: "settings" }; renderAI(); break;
       case "aiq": { const q = $("#ai-q"); if (q) { q.value = el.dataset.q; S.ai.q = el.dataset.q; } await aiSend(); break; }
       case "aisend": await aiSend(); break;
-      case "aisave": { const k = $("#ai-key").value.trim(); if (!/^sk-ant-/.test(k)) { S.ai.err = "Key phải bắt đầu bằng sk-ant-"; return renderAI(); } LS.set("aikey", k); LS.set("aimodel", $("#ai-model").value); LS.set("aiprompt", $("#ai-prompt").value.trim() || null); toast("✓ Đã lưu cài đặt AI"); if (S.ai.path) { S.ai.mode = "ask"; S.ai.err = ""; renderAI(); } else { S.ai = null; $(".mask")?.remove(); } break; }
-      case "aidelkey": if (!confirm("Xóa Claude API key khỏi trình duyệt này?")) return; LS.set("aikey", null); S.ai = null; $(".mask")?.remove(); toast("Đã xóa key"); break;
+      case "allai": { S.menu = null; const it = S.byPath[p.toLowerCase()]; if (it) await allAI(it); break; }
+      case "aitest": await aiTest(el.dataset.id); break;
+      case "aisave": aiSaveSettings(); toast("✓ Đã lưu cài đặt AI"); S.ai = null; $(".mask")?.remove(); render(); break;
       case "closeai": S.ai = null; $(".mask")?.remove(); break;
       case "post": await submitCompose(); break;
       case "editprofile": {
