@@ -77,7 +77,7 @@ main{width:100%;max-width:640px;min-width:0;display:flex;flex-direction:column;a
 .acts{display:flex;gap:2px;margin:6px 0 0 -8px;align-items:center}
 .act{display:flex;align-items:center;gap:4px;border:0;background:none;padding:7px 9px;border-radius:99px;cursor:pointer;font-size:13px;color:var(--ink)}
 .act svg{width:20px;height:20px}
-.act:hover{background:#f2f2f2}.act.liked{color:var(--heart)}
+.act:hover{background:#f2f2f2}.act:disabled{opacity:.4;cursor:default}.act.liked{color:var(--heart)}
 .lastc{display:flex;gap:10px;margin:4px 0 6px;padding:9px 12px;background:#f6f6f6;border-radius:12px;font-size:14px;line-height:1.45}
 .meta{display:flex;gap:18px;margin-top:6px;font-size:14px;color:#444}
 .bar{height:5px;background:#eee;border-radius:99px;margin-top:8px;overflow:hidden}.bar>div{height:100%;background:#4f7a4a}
@@ -598,7 +598,7 @@ function badgeOf(it) {
 }
 function postMenu(it) {
   const open = S.menu === it.path;
-  return `<div class="menu"><button class="more-b" data-act="menu" data-p="${esc(it.path)}" aria-label="Thêm" aria-expanded="${open}">${I.more}</button>${open ? `<div class="menu-pop">${canAI(it) ? `<button data-act="askai" data-p="${esc(it.path)}" style="display:flex;align-items:center;gap:8px">${I.sparkle(16)}Hỏi Groq AI</button><button data-act="allai" data-p="${esc(it.path)}" style="display:flex;align-items:center;gap:8px">${ph("chat-circle-dots", 0, 16)}Xem thêm bình luận</button>` : ""}<button data-act="edit" data-p="${esc(it.path)}">Sửa bài</button><button data-act="copy" data-p="${esc(it.path)}">Chép đường dẫn file</button>${it.kind === "mail" || it.kind === "note" || it.kind === "task" ? `<button data-act="del" data-p="${esc(it.path)}" style="color:#b3261e">Xóa bài</button>` : ""}</div>` : ""}</div>`;
+  return `<div class="menu"><button class="more-b" data-act="menu" data-p="${esc(it.path)}" aria-label="Thêm" aria-expanded="${open}">${I.more}</button>${open ? `<div class="menu-pop">${canAI(it) ? `<button data-act="askai" data-p="${esc(it.path)}" style="display:flex;align-items:center;gap:8px">${I.sparkle(16)}Hỏi Groq AI</button>` : ""}<button data-act="edit" data-p="${esc(it.path)}">Sửa bài</button><button data-act="copy" data-p="${esc(it.path)}">Chép đường dẫn file</button>${it.kind === "mail" || it.kind === "note" || it.kind === "task" ? `<button data-act="del" data-p="${esc(it.path)}" style="color:#b3261e">Xóa bài</button>` : ""}</div>` : ""}</div>`;
 }
 function head(it, i = 0, menu = true) {
   return `<div class="ph"><span class="who">${esc(it.sender)}</span>${it.folder ? `<span class="sep">›</span><span class="fold">${esc(it.folder)}</span>` : ""}<span class="time" title="${esc(it.t)}">${esc(whenShort(it.t, it.showTime))}</span>${i === 0 ? `<span class="badge b-${it.kind}">${esc(badgeOf(it))}</span>` : ""}${menu && i === 0 ? postMenu(it) : ""}</div>`;
@@ -631,7 +631,7 @@ function partHtml(it, i, full) {     // nội dung một phần của bài
 }
 function actions(it, full) {   // chỉ biểu tượng + số, như Threads
   const canCm = it.kind !== "read" && it.kind !== "task";
-  return `<div class="acts"><button class="act${it.liked ? " liked" : ""}" data-act="like" data-p="${esc(it.path)}" aria-label="${it.liked ? "Bỏ tim" : "Thả tim · " + HEART_LABEL[it.kind]}" title="${HEART_LABEL[it.kind]}">${I.heart(it.liked)}</button>${canCm ? `<button class="act" data-act="open" data-p="${esc(it.path)}" aria-label="Bình luận" title="Bình luận">${I.comment}${it.cm.length ? `<span>${it.cm.length}</span>` : ""}</button>` : ""}<button class="act" data-act="edit" data-p="${esc(it.path)}" aria-label="Sửa bài" title="Sửa">${I.edit}</button></div>`;
+  return `<div class="acts"><button class="act${it.liked ? " liked" : ""}" data-act="like" data-p="${esc(it.path)}" aria-label="${it.liked ? "Bỏ tim" : "Thả tim · " + HEART_LABEL[it.kind]}" title="${HEART_LABEL[it.kind]}">${I.heart(it.liked)}</button>${canCm ? `<button class="act" data-act="open" data-p="${esc(it.path)}" aria-label="Bình luận" title="Bình luận">${I.comment}${it.cm.length ? `<span>${it.cm.length}</span>` : ""}</button>` : ""}${canAI(it) ? `<button class="act" data-act="allai" data-p="${esc(it.path)}" aria-label="Xem thêm bình luận" title="Xem thêm bình luận — các AI cùng bình luận" ${S.aiRun && S.aiRun[it.path.toLowerCase()] ? "disabled" : ""}>${ph("sparkle", 0, 20)}</button>` : ""}</div>`;
 }
 function postHtml(it) {
   const last = it.cm[it.cm.length - 1];
@@ -704,7 +704,7 @@ function viewDetail() {
   const canCm = it.kind !== "read" && it.kind !== "task", n = it.parts.length;
   const chain = it.parts.map((_, i) => `<div class="chain"><div class="cav">${avatar(it.sender)}${i < n - 1 ? '<div class="vline"></div>' : ""}</div><div class="pcol">${head(it, i)}${partHtml(it, i, true)}${i === n - 1 ? actions(it, true) : ""}</div></div>`).join("");
   return topBar(KIND_LABEL[it.kind], true) + `<section class="panel"><div style="padding-bottom:8px">${chain}</div>
-    ${canCm ? `<div style="display:flex;justify-content:space-between;padding:10px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;font-weight:600"><span>Bình luận · ${it.cm.length}</span>${canAI(it) ? `<button class="morecm" data-act="allai" data-p="${esc(it.path)}" ${S.aiRun && S.aiRun[it.path.toLowerCase()] ? "disabled" : ""}>${I.sparkle(14)}Xem thêm bình luận</button>` : '<span style="color:#8a8a8a;font-weight:400">Cũ nhất trước</span>'}</div>
+    ${canCm ? `<div style="display:flex;justify-content:space-between;padding:10px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;font-weight:600"><span>Bình luận · ${it.cm.length}</span><span style="color:#8a8a8a;font-weight:400">Cũ nhất trước</span></div>
     ${it.cm.map(c => `<div class="cm">${cmAv(c, "s")}<div class="pcol"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${cmName(c)}</b><span class="time">${esc(whenShort(c.time))}</span></div><div class="md" style="margin-top:2px">${md(c.text)}</div></div></div>`).join("")}${aiPending(it)}
     <div class="reply">${avatar("Andy", "s")}<label class="field" style="flex:1">${it.kind === "mail" ? "Trả lời, FWD hoặc việc cần làm" : it.kind === "note" ? "Viết tiếp ý tưởng" : "Ghi thêm"}<textarea id="cmbox" rows="2" placeholder="Viết bình luận…  (Enter gửi · Shift+Enter xuống dòng)"></textarea></label><button class="btn" data-act="comment" style="margin-top:20px">Gửi</button></div>` : ""}</section>`;
 }
