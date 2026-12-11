@@ -18,9 +18,10 @@ svg{display:block}
 .side-l{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:16px 16px 20px 16px}
 .brand{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 22px 8px}
 .brand b{font-size:26px;font-weight:800;font-style:italic;letter-spacing:-.5px;display:flex;align-items:center;gap:8px;cursor:pointer}
-.brand .mk{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-style:normal;display:inline-flex;align-items:center;justify-content:center}
+.brand .mk{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:15px;font-style:normal;display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
+.brand .mk img{width:100%;height:100%;object-fit:cover}
 .navi{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff;color:var(--ink);font-size:15px;padding:8px 12px;border-radius:10px;cursor:pointer;text-align:left;font-weight:400}
-.navi svg{width:22px;height:22px;flex:0 0 22px}
+.navi svg{width:24px;height:24px;flex:0 0 24px}
 .navi:hover{background:#f6f6f6}
 .navi.on{background:#efefef;font-weight:600}
 .navsec{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute);padding:18px 12px 6px;border-top:1px solid var(--line);margin-top:10px}
@@ -51,6 +52,7 @@ main{width:100%;max-width:640px;min-width:0;display:flex;flex-direction:column;a
 .btn-d{border:1px solid #f0c4c8;background:#fff;color:#b3261e;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
 .av{flex:0 0 36px;width:36px;height:36px;border-radius:50%;color:#fff;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;background:#2f2f2f;overflow:hidden}
 .av img{width:100%;height:100%;object-fit:cover}
+.av.ai{background:#6b5a8f}
 .av.s{flex-basis:32px;width:32px;height:32px;font-size:12px}.av.xs{flex-basis:22px;width:22px;height:22px;font-size:10px}
 .post{display:flex;gap:12px;padding:14px 24px 10px;border-bottom:1px solid var(--line);cursor:pointer}
 .post:last-child{border-bottom:0}
@@ -74,7 +76,7 @@ main{width:100%;max-width:640px;min-width:0;display:flex;flex-direction:column;a
 .cnt{display:inline-block;font-size:12px;color:var(--mute);background:#f2f2f2;border-radius:99px;padding:0 8px;margin-left:6px;line-height:20px;vertical-align:1px}
 .acts{display:flex;gap:2px;margin:6px 0 0 -8px;align-items:center}
 .act{display:flex;align-items:center;gap:4px;border:0;background:none;padding:7px 9px;border-radius:99px;cursor:pointer;font-size:13px;color:var(--ink)}
-.act svg{width:19px;height:19px}
+.act svg{width:20px;height:20px}
 .act:hover{background:#f2f2f2}.act.liked{color:var(--heart)}
 .lastc{display:flex;gap:10px;margin:4px 0 6px;padding:9px 12px;background:#f6f6f6;border-radius:12px;font-size:14px;line-height:1.45}
 .meta{display:flex;gap:18px;margin-top:6px;font-size:14px;color:#444}
@@ -254,6 +256,19 @@ const I = {
   more: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
   lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
 };
+
+/* Phosphor Icons v2.1.1 — MIT License © Phosphor Icons (phosphoricons.com) */
+const PH = {"house":["<path d=\"M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z\"/>","<path d=\"M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z\"/>"],"magnifying-glass":["<path d=\"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z\"/>","<path d=\"M168,112a56,56,0,1,1-56-56A56,56,0,0,1,168,112Zm61.66,117.66a8,8,0,0,1-11.32,0l-50.06-50.07a88,88,0,1,1,11.32-11.31l50.06,50.06A8,8,0,0,1,229.66,229.66ZM112,184a72,72,0,1,0-72-72A72.08,72.08,0,0,0,112,184Z\"/>"],"paper-plane-tilt":["<path d=\"M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z\"/>","<path d=\"M231.4,44.34s0,.1,0,.15l-58.2,191.94a15.88,15.88,0,0,1-14,11.51q-.69.06-1.38.06a15.86,15.86,0,0,1-14.42-9.15L107,164.15a4,4,0,0,1,.77-4.58l57.92-57.92a8,8,0,0,0-11.31-11.31L96.43,148.26a4,4,0,0,1-4.58.77L17.08,112.64a16,16,0,0,1,2.49-29.8l191.94-58.2.15,0A16,16,0,0,1,231.4,44.34Z\"/>"],"bookmark-simple":["<path d=\"M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z\"/>","<path d=\"M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Z\"/>"],"graduation-cap":["<path d=\"M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z\"/>","<path d=\"M176,207.24a119,119,0,0,0,16-7.73V240a8,8,0,0,1-16,0Zm11.76-88.43-56-29.87a8,8,0,0,0-7.52,14.12L171,128l17-9.06Zm64-29.87-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V130.67L171,128l-43,22.93L43.83,106l0,0L25,96,128,41.07,231,96l-18.78,10-.06,0L188,118.94a8,8,0,0,1,4,6.93v73.64a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12Z\"/>"],"book-open":["<path d=\"M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z\"/>","<path d=\"M240,56V200a8,8,0,0,1-8,8H160a24,24,0,0,0-24,23.94,7.9,7.9,0,0,1-5.12,7.55A8,8,0,0,1,120,232a24,24,0,0,0-24-24H24a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8H88a32,32,0,0,1,32,32v87.73a8.17,8.17,0,0,0,7.47,8.25,8,8,0,0,0,8.53-8V80a32,32,0,0,1,32-32h64A8,8,0,0,1,240,56Z\"/>"],"user":["<path d=\"M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z\"/>","<path d=\"M230.93,220a8,8,0,0,1-6.93,4H32a8,8,0,0,1-6.92-12c15.23-26.33,38.7-45.21,66.09-54.16a72,72,0,1,1,73.66,0c27.39,8.95,50.86,27.83,66.09,54.16A8,8,0,0,1,230.93,220Z\"/>"],"chat-circle":["<path d=\"M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z\"/>","<path d=\"M232,128A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Z\"/>"],"chat-circle-dots":["<path d=\"M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z\"/>","<path d=\"M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24ZM84,140a12,12,0,1,1,12-12A12,12,0,0,1,84,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,128,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,172,140Z\"/>"],"heart":["<path d=\"M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z\"/>","<path d=\"M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z\"/>"],"clipboard-text":["<path d=\"M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z\"/>","<path d=\"M200,32H163.74a47.92,47.92,0,0,0-71.48,0H56A16,16,0,0,0,40,48V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm-72,0a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm32,128H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Zm0-32H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Z\"/>"],"plus":["<path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/>","<path d=\"M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM184,136H136v48a8,8,0,0,1-16,0V136H72a8,8,0,0,1,0-16h48V72a8,8,0,0,1,16,0v48h48a8,8,0,0,1,0,16Z\"/>"],"list":["<path d=\"M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z\"/>","<path d=\"M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM192,184H64a8,8,0,0,1,0-16H192a8,8,0,0,1,0,16Zm0-48H64a8,8,0,0,1,0-16H192a8,8,0,0,1,0,16Zm0-48H64a8,8,0,0,1,0-16H192a8,8,0,0,1,0,16Z\"/>"],"funnel-simple":["<path d=\"M200,136a8,8,0,0,1-8,8H64a8,8,0,0,1,0-16H192A8,8,0,0,1,200,136Zm32-56H24a8,8,0,0,0,0,16H232a8,8,0,0,0,0-16Zm-80,96H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16Z\"/>","<path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM144,176H112a8,8,0,0,1,0-16h32a8,8,0,0,1,0,16Zm32-40H80a8,8,0,0,1,0-16h96a8,8,0,0,1,0,16Zm32-40H48a8,8,0,0,1,0-16H208a8,8,0,0,1,0,16Z\"/>"],"dots-three":["<path d=\"M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z\"/>","<path d=\"M224,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V96A16,16,0,0,0,224,80ZM60,140a12,12,0,1,1,12-12A12,12,0,0,1,60,140Zm68,0a12,12,0,1,1,12-12A12,12,0,0,1,128,140Zm68,0a12,12,0,1,1,12-12A12,12,0,0,1,196,140Z\"/>"],"repeat":["<path d=\"M24,128A72.08,72.08,0,0,1,96,56H204.69L194.34,45.66a8,8,0,0,1,11.32-11.32l24,24a8,8,0,0,1,0,11.32l-24,24a8,8,0,0,1-11.32-11.32L204.69,72H96a56.06,56.06,0,0,0-56,56,8,8,0,0,1-16,0Zm200-8a8,8,0,0,0-8,8,56.06,56.06,0,0,1-56,56H51.31l10.35-10.34a8,8,0,0,0-11.32-11.32l-24,24a8,8,0,0,0,0,11.32l24,24a8,8,0,0,0,11.32-11.32L51.31,200H160a72.08,72.08,0,0,0,72-72A8,8,0,0,0,224,120Z\"/>","<path d=\"M24,128A72.08,72.08,0,0,1,96,56h96V40a8,8,0,0,1,13.66-5.66l24,24a8,8,0,0,1,0,11.32l-24,24A8,8,0,0,1,192,88V72H96a56.06,56.06,0,0,0-56,56,8,8,0,0,1-16,0Zm200-8a8,8,0,0,0-8,8,56.06,56.06,0,0,1-56,56H64V168a8,8,0,0,0-13.66-5.66l-24,24a8,8,0,0,0,0,11.32l24,24A8,8,0,0,0,64,216V200h96a72.08,72.08,0,0,0,72-72A8,8,0,0,0,224,120Z\"/>"],"sparkle":["<path d=\"M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z\"/>","<path d=\"M208,144a15.78,15.78,0,0,1-10.42,14.94L146,178l-19,51.62a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88L78,110l19-51.62a15.92,15.92,0,0,1,29.88,0L146,110l51.62,19A15.78,15.78,0,0,1,208,144ZM152,48h16V64a8,8,0,0,0,16,0V48h16a8,8,0,0,0,0-16H184V16a8,8,0,0,0-16,0V32H152a8,8,0,0,0,0,16Zm88,32h-8V72a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0V96h8a8,8,0,0,0,0-16Z\"/>"],"arrow-left":["<path d=\"M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z\"/>","<path d=\"M224,128a8,8,0,0,1-8,8H120v64a8,8,0,0,1-13.66,5.66l-72-72a8,8,0,0,1,0-11.32l72-72A8,8,0,0,1,120,56v64h96A8,8,0,0,1,224,128Z\"/>"],"lock-simple":["<path d=\"M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z\"/>","<path d=\"M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96Z\"/>"],"robot":["<path d=\"M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z\"/>","<path d=\"M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48ZM172,96a12,12,0,1,1-12,12A12,12,0,0,1,172,96ZM96,184H80a16,16,0,0,1,0-32H96ZM84,120a12,12,0,1,1,12-12A12,12,0,0,1,84,120Zm60,64H112V152h32Zm32,0H160V152h16a16,16,0,0,1,0,32Z\"/>"],"x":["<path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>","<path d=\"M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM181.66,170.34a8,8,0,0,1-11.32,11.32L128,139.31,85.66,181.66a8,8,0,0,1-11.32-11.32L116.69,128,74.34,85.66A8,8,0,0,1,85.66,74.34L128,116.69l42.34-42.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>"]};
+
+const ph = (n, f, sz = 20) => `<svg width="${sz}" height="${sz}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${PH[n][f ? 1 : 0]}</svg>`;
+Object.assign(I, {
+  heart: (f, sz = 20) => ph("heart", f, sz), comment: ph("chat-circle", 0), edit: ph("repeat", 0), more: ph("dots-three", 0, 22),
+  search: (sz = 22) => ph("magnifying-glass", 0, sz), plus: ph("plus", 0, 20), burger: ph("list", 0, 24), filter: ph("funnel-simple", 0, 20),
+  back: ph("arrow-left", 0, 18), lock: ph("lock-simple", 0, 15), sparkle: (sz = 18) => ph("sparkle", 1, sz), close: ph("x", 0, 18),
+});
+I.nav = { home: f => ph("house", f, 24), search: f => ph("magnifying-glass", f, 24), mail: f => ph("paper-plane-tilt", f, 24), note: f => ph("bookmark-simple", f, 24),
+  lesson: f => ph("graduation-cap", f, 24), read: f => ph("book-open", f, 24), profile: f => ph("user", f, 24), following: f => ph("chat-circle-dots", f, 24),
+  liked: f => ph("heart", f, 24), tasks: f => ph("clipboard-text", f, 24) };
 
 /* ---------- Dropbox: đăng nhập PKCE ---------- */
 const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -566,7 +581,7 @@ function badgeOf(it) {
 }
 function postMenu(it) {
   const open = S.menu === it.path;
-  return `<div class="menu"><button class="more-b" data-act="menu" data-p="${esc(it.path)}" aria-label="Thêm" aria-expanded="${open}">${I.more}</button>${open ? `<div class="menu-pop"><button data-act="edit" data-p="${esc(it.path)}">Sửa bài</button><button data-act="copy" data-p="${esc(it.path)}">Chép đường dẫn file</button>${it.kind === "mail" || it.kind === "note" || it.kind === "task" ? `<button data-act="del" data-p="${esc(it.path)}" style="color:#b3261e">Xóa bài</button>` : ""}</div>` : ""}</div>`;
+  return `<div class="menu"><button class="more-b" data-act="menu" data-p="${esc(it.path)}" aria-label="Thêm" aria-expanded="${open}">${I.more}</button>${open ? `<div class="menu-pop">${["mail", "note", "lesson"].includes(it.kind) ? `<button data-act="askai" data-p="${esc(it.path)}" style="display:flex;align-items:center;gap:8px">${I.sparkle(16)}Hỏi AI</button>` : ""}<button data-act="edit" data-p="${esc(it.path)}">Sửa bài</button><button data-act="copy" data-p="${esc(it.path)}">Chép đường dẫn file</button>${it.kind === "mail" || it.kind === "note" || it.kind === "task" ? `<button data-act="del" data-p="${esc(it.path)}" style="color:#b3261e">Xóa bài</button>` : ""}</div>` : ""}</div>`;
 }
 function head(it, i = 0, menu = true) {
   return `<div class="ph"><span class="who">${esc(it.sender)}</span>${it.folder ? `<span class="sep">›</span><span class="fold">${esc(it.folder)}</span>` : ""}<span class="time" title="${esc(it.t)}">${esc(whenShort(it.t, it.showTime))}</span>${i === 0 ? `<span class="badge b-${it.kind}">${esc(badgeOf(it))}</span>` : ""}${menu && i === 0 ? postMenu(it) : ""}</div>`;
@@ -603,7 +618,7 @@ function actions(it, full) {   // chỉ biểu tượng + số, như Threads
 }
 function postHtml(it) {
   const last = it.cm[it.cm.length - 1];
-  return `<article class="post" data-act="open" data-p="${esc(it.path)}"><div class="cav">${avatar(it.sender)}${it.parts.length > 1 ? '<div class="vline"></div>' : ""}</div><div class="pcol">${head(it)}${partHtml(it, 0, false)}${actions(it, false)}${last ? `<div class="lastc">${avatar("Andy", "xs")}<span><b>Andy</b> <span style="color:#8a8a8a;font-size:12px">${esc(whenShort(last.time))}</span><br>${inline(firstText(last.text).slice(0, 200))}</span></div>` : ""}</div></article>`;
+  return `<article class="post" data-act="open" data-p="${esc(it.path)}"><div class="cav">${avatar(it.sender)}${it.parts.length > 1 ? '<div class="vline"></div>' : ""}</div><div class="pcol">${head(it)}${partHtml(it, 0, false)}${actions(it, false)}${last ? `<div class="lastc">${/·\s*AI\b/.test(last.time) ? `<div class="av xs ai">${I.sparkle(12)}</div>` : avatar("Andy", "xs")}<span><b>${/·\s*AI\b/.test(last.time) ? "AI · Claude" : "Andy"}</b> <span style="color:#8a8a8a;font-size:12px">${esc(whenShort(last.time))}</span><br>${inline(firstText(last.text).slice(0, 200))}</span></div>` : ""}</div></article>`;
 }
 const NAV = [   // [khóa, nhãn, view, bộ lọc]
   ["all", "Dành cho bạn", "feed", "all", "home"], ["search", "Tìm kiếm", "search", null, "search"], ["mail", "Email", "feed", "mail", "mail"],
@@ -616,8 +631,8 @@ function sideL() {
   const k = navKey();
   const item = ([key, label, , , ic]) => `<button class="navi${k === key ? " on" : ""}${["note", "lesson", "read"].includes(key) ? " optional" : ""}" data-act="nav" data-k="${key}" aria-current="${k === key ? "page" : "false"}" aria-label="${label}">${I.nav[ic](k === key)}<span>${label}</span></button>`;
   return `<nav class="side-l" aria-label="Điều hướng chính">
-    <div class="brand"><b data-act="nav" data-k="all"><span class="mk">A</span><span>andy hub</span></b>
-      <div class="hmenu"><button class="ibtn" data-act="menu" data-p="__app" aria-label="Menu" aria-expanded="${S.menu === "__app"}">${I.burger}</button>${S.menu === "__app" ? `<div class="menu-pop" style="left:0;right:auto"><button data-act="sync">Đồng bộ ngay${S.synced ? ` <span style="color:#999">· ${hm(S.synced)}</span>` : ""}</button><button data-act="changeroot">Đổi thư mục vault</button><button data-act="logout" style="color:#b3261e">Đăng xuất</button></div>` : ""}</div></div>
+    <div class="brand"><b data-act="nav" data-k="all"><span class="mk">${S.avatar ? `<img src="${esc(S.avatar)}" alt="">` : "A"}</span><span>andy hub</span></b>
+      <div class="hmenu"><button class="ibtn" data-act="menu" data-p="__app" aria-label="Menu" aria-expanded="${S.menu === "__app"}">${I.burger}</button>${S.menu === "__app" ? `<div class="menu-pop" style="left:0;right:auto"><button data-act="sync">Đồng bộ ngay${S.synced ? ` <span style="color:#999">· ${hm(S.synced)}</span>` : ""}</button><button data-act="aisettings">Cài đặt AI (Claude)</button><button data-act="changeroot">Đổi thư mục vault</button><button data-act="logout" style="color:#b3261e">Đăng xuất</button></div>` : ""}</div></div>
     ${NAV.map(item).join("")}
     <div class="navsec"><span>Bảng feed khác</span></div>
     ${NAV2.map(item).join("")}
@@ -630,7 +645,7 @@ function topBar(title, backable) {
   return `<div class="top"><div class="tl">${backable ? `<button class="back" data-act="back" aria-label="Quay lại">${I.back}</button>` : ""}<h1>${esc(title)}</h1></div><div class="tr"><button class="sync" data-act="sync" title="${S.synced ? "Đồng bộ lúc " + hm(S.synced) + " · bấm để đồng bộ lại" : "Đồng bộ"}"><span class="dot ${st}"></span>${S.loading ? "Đang tải…" : S.error ? "Lỗi" : ""}</button></div></div>`;
 }
 function renderTop() { const t = $(".top .sync"); if (t) t.innerHTML = `<span class="dot ${S.loading ? "busy" : S.error ? "err" : ""}"></span>${S.loading ? "Đang tải…" : S.error ? "Lỗi" : ""}`; }
-const typing = () => { const a = document.activeElement; return (a && /^(TEXTAREA|INPUT)$/.test(a.tagName) && a.id !== "q" && a.id !== "q2") || !!($("#cmbox") && $("#cmbox").value.trim()) || !!S.compose; };
+const typing = () => { const a = document.activeElement; return (a && /^(TEXTAREA|INPUT)$/.test(a.tagName) && a.id !== "q" && a.id !== "q2") || !!($("#cmbox") && $("#cmbox").value.trim()) || !!S.compose || !!S.ai; };
 const FILTERS = [["all", "Tất cả"], ["mail", "Email MIVN"], ["note", "Ghi chú"], ["lesson", "Bài học"], ["read", "Đọc sách"], ["task", "Việc cần làm"]];
 function feedList(list, emptyMsg) { const L = S.limit || 60; return list.length ? list.slice(0, L).map(postHtml).join("") + (list.length > L ? `<div style="padding:14px;text-align:center"><button class="chip" data-act="more">Xem thêm (${list.length - L})</button></div>` : "") : `<div class="empty">${emptyMsg}</div>`; }
 function todayCard() {
@@ -640,12 +655,9 @@ function todayCard() {
   return `<div class="todaycard"><div class="ph"><h3>3 việc phải làm hôm nay</h3></div><p style="margin:6px 0 10px;color:#6b6b6b;font-size:14px">${co.length ? `Chuyển từ hôm trước (chưa xong): ${co.map(esc).join(" · ")}` : "Hôm nay chưa đặt việc nào."}</p><button class="btn-o" data-act="compose" data-k="task">Đặt 3 việc hôm nay</button></div>`;
 }
 function viewFeed() {
-  const tt = todayTask();
-  let list = S.filter === "all" ? S.items : S.items.filter(x => x.kind === S.filter);
-  if (tt) list = list.filter(x => x !== tt);
+  const list = S.filter === "all" ? S.items.filter(x => x.kind !== "task") : S.items.filter(x => x.kind === S.filter);   // việc cần làm chỉ ở trang Việc cần làm
   return topBar(TITLE[S.filter] || "Dành cho bạn") + `<section class="panel">
     <button class="quick" data-act="compose">${avatar("Andy")}<span class="ph">Có gì mới?</span><span class="btn-o">Đăng</span></button>
-    ${S.filter === "all" || S.filter === "task" ? todayCard() : ""}
     ${S.error ? `<div class="empty err">${esc(S.error)}</div>` : ""}${S.loading && !S.items.length ? '<div class="empty">Đang tải từ Dropbox…</div>' : feedList(list, "Chưa có bài nào.")}</section>`;
 }
 function searchHits(q) {
@@ -676,7 +688,7 @@ function viewDetail() {
   const chain = it.parts.map((_, i) => `<div class="chain"><div class="cav">${avatar(it.sender)}${i < n - 1 ? '<div class="vline"></div>' : ""}</div><div class="pcol">${head(it, i)}${partHtml(it, i, true)}${i === n - 1 ? actions(it, true) : ""}</div></div>`).join("");
   return topBar(KIND_LABEL[it.kind], true) + `<section class="panel"><div style="padding-bottom:8px">${chain}</div>
     ${canCm ? `<div style="display:flex;justify-content:space-between;padding:10px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;font-weight:600"><span>Bình luận · ${it.cm.length}</span><span style="color:#8a8a8a;font-weight:400">Cũ nhất trước</span></div>
-    ${it.cm.map(c => `<div class="cm">${avatar("Andy", "s")}<div class="pcol"><div style="display:flex;justify-content:space-between;font-size:14px"><b>Andy</b><span class="time">${esc(whenShort(c.time))}</span></div><div class="md" style="margin-top:2px">${md(c.text)}</div></div></div>`).join("")}
+    ${it.cm.map(c => { const ai = /·\s*AI\b/.test(c.time); return `<div class="cm">${ai ? `<div class="av s ai">${I.sparkle(16)}</div>` : avatar("Andy", "s")}<div class="pcol"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${ai ? "AI · Claude" : "Andy"}</b><span class="time">${esc(whenShort(c.time))}</span></div><div class="md" style="margin-top:2px">${md(c.text)}</div></div></div>`; }).join("")}
     <div class="reply">${avatar("Andy", "s")}<label class="field" style="flex:1">${it.kind === "mail" ? "Trả lời, FWD hoặc việc cần làm" : it.kind === "note" ? "Viết tiếp ý tưởng" : "Ghi thêm"}<textarea id="cmbox" rows="2" placeholder="Viết bình luận…  (Enter gửi · Shift+Enter xuống dòng)"></textarea></label><button class="btn" data-act="comment" style="margin-top:20px">Gửi</button></div>` : ""}</section>`;
 }
 function readStreak() {
@@ -908,6 +920,64 @@ async function ensureTodayTasks() {   // tạo trang việc hôm nay từ việc
   catch (e) { if (!/conflict/.test(e.summary || "")) console.warn(e); }
 }
 
+/* ---------- Hỏi AI (Claude API, khóa riêng của bạn, gọi thẳng từ trình duyệt) ---------- */
+const AI_MODELS = [["claude-sonnet-5-5", "Claude Sonnet 5.5 — cân bằng (khuyên dùng)"], ["claude-haiku-5-5", "Claude Haiku 5.5 — nhanh, rẻ"], ["claude-opus-5-5", "Claude Opus 5.5 — kỹ nhất"]];
+const AI_QUICK = { mail: ["Tóm tắt ngắn email này", "Việc tôi cần làm tiếp theo là gì?", "Soạn giúp tôi email trả lời (tiếng Trung + tiếng Việt)", "Có rủi ro gì cần lưu ý?"],
+  note: ["Phát triển ý tưởng này thêm", "Phản biện ý tưởng này", "Biến ghi chú này thành 3 hành động cụ thể"],
+  lesson: ["Tóm tắt bài học thành 3 ý chính", "Tôi áp dụng bài học này thế nào trong tuần này?", "Đặt 3 câu hỏi để tôi tự kiểm tra đã hiểu chưa"] };
+function aiContext(it) {
+  const who = it.kind === "mail" ? `${it.sender}${it.folder ? " › " + it.folder : ""}` : `Andy${it.folder ? " › " + it.folder : ""}`;
+  let t = `Loại bài: ${KIND_LABEL[it.kind]}\nNgười đăng: ${who}\nThời gian: ${it.t}\n`;
+  if (it.subject) t += `Tiêu đề email: ${it.subject}\n`;
+  if (it.title) t += `Tên bài: ${it.title}\n`;
+  if (it.topic) t += `Chủ đề: ${it.topic}\n`;
+  t += `\nNội dung:\n${it.main}\n`;
+  if (it.cm.length) t += `\nBình luận trước đó:\n${it.cm.map(c => `[${c.time}] ${c.text}`).join("\n\n")}\n`;
+  return t;
+}
+async function callClaude(question, it) {
+  const key = LS.get("aikey"); if (!key) throw new Error("NEED_AIKEY");
+  const sys = "Bạn là trợ lý cá nhân của Andy, giúp Andy theo dõi công việc, ghi chú và bài học. Trả lời bằng tiếng Việt (trừ khi được yêu cầu ngôn ngữ khác), ngắn gọn, rõ ràng, dùng gạch đầu dòng khi hợp. Chỉ dựa vào nội dung được cung cấp; điều gì không có trong bài thì nói rõ là không có, không tự bịa." + (LS.get("aiprompt") ? "\n\nGhi chú thêm của Andy về bản thân và cách trả lời:\n" + LS.get("aiprompt") : "");
+  const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST",
+    headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true", "content-type": "application/json" },
+    body: JSON.stringify({ model: LS.get("aimodel") || AI_MODELS[0][0], max_tokens: 2000, system: sys, messages: [{ role: "user", content: aiContext(it) + "\n---\nCâu hỏi của Andy: " + question }] }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const m = (j.error && j.error.message) || r.statusText;
+    throw new Error(r.status === 401 ? "API key không đúng hoặc đã bị thu hồi — mở Cài đặt AI để nhập lại." : r.status === 429 ? "Đang gọi quá nhanh hoặc hết hạn mức — thử lại sau ít phút." : r.status === 529 || r.status === 503 ? "Claude đang quá tải — thử lại sau ít phút." : "Lỗi Claude API: " + m);
+  }
+  return (j.content || []).filter(b => b.type === "text").map(b => b.text).join("\n").trim();
+}
+function renderAI() {
+  const a = S.ai; let m = $(".mask"); if (!m) { m = document.createElement("div"); m.className = "mask"; document.body.appendChild(m); }
+  const it = a.path ? S.byPath[a.path.toLowerCase()] : null, hasKey = !!LS.get("aikey");
+  const settings = `<div class="field">Claude API key (bắt đầu bằng sk-ant-…)<input id="ai-key" type="password" autocomplete="off" value="${esc(LS.get("aikey") || "")}" placeholder="sk-ant-..."></div>
+      <div class="field">Model<select id="ai-model">${AI_MODELS.map(([v, l]) => `<option value="${v}"${(LS.get("aimodel") || AI_MODELS[0][0]) === v ? " selected" : ""}>${l}</option>`).join("")}</select></div>
+      <div class="field">Giới thiệu bản thân / cách AI nên trả lời (tùy chọn)<textarea id="ai-prompt" rows="3" placeholder="vd: Tôi làm xuất nhập khẩu, đối tác Trung Quốc. Trả lời ngắn, ưu tiên việc cần làm.">${esc(LS.get("aiprompt") || "")}</textarea></div>
+      <div class="hint">Lấy key tại <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener" style="text-decoration:underline">platform.claude.com</a> (tài khoản API tính phí theo lượt dùng, khác gói Claude.ai). Key chỉ lưu trong trình duyệt này.</div>`;
+  const ask = it ? `<div class="lastc" style="margin:0"><span><b>${esc(it.sender)}${it.folder ? " › " + esc(it.folder) : ""}</b> <span style="color:#8a8a8a;font-size:12px">${esc(whenShort(it.t, it.showTime))}</span><br>${esc(firstText(it.title ? it.title + " · " + it.main : it.main).replace(/\*\*|__|`|^#+\s*/g, "").slice(0, 180))}…</span></div>
+      <div class="pills" style="margin:0">${(AI_QUICK[it.kind] || []).map(q => `<button class="chip" data-act="aiq" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
+      <div class="field">Câu hỏi cho AI<textarea id="ai-q" rows="3" placeholder="Hỏi gì về bài này… (Ctrl+Enter để gửi)">${esc(a.q || "")}</textarea></div>
+      <div class="hint">Câu trả lời sẽ được lưu thành một bình luận “AI · Claude” dưới bài.</div>` : "";
+  m.innerHTML = `<div class="mhead"><button data-act="closeai">Hủy</button><b>${a.mode === "settings" ? "Cài đặt AI" : "Hỏi AI"}</b><span style="width:30px"></span></div>
+    <div class="mbox"><div class="mbody"><div class="av ai">${I.sparkle(18)}</div><div class="mcol">${a.mode === "settings" || !hasKey ? (hasKey ? "" : '<p style="margin:0;font-size:14px">Cần nhập Claude API key một lần trước khi hỏi AI.</p>') + settings : ask}${a.err ? `<div class="err">${esc(a.err)}</div>` : ""}</div></div>
+    <div class="mfoot"><span class="lock">${I.lock}Nội dung bài được gửi tới Claude API để trả lời</span><div style="display:flex;gap:8px">${a.mode === "settings" && hasKey ? '<button class="btn-d" data-act="aidelkey">Xóa key</button>' : ""}<button class="btn" data-act="${a.mode === "settings" || !hasKey ? "aisave" : "aisend"}" ${a.busy ? "disabled" : ""}>${a.busy ? "AI đang trả lời…" : a.mode === "settings" || !hasKey ? "Lưu" : "Hỏi AI"}</button></div></div></div>`;
+}
+async function aiSend() {
+  const a = S.ai, it = S.byPath[a.path.toLowerCase()]; a.q = ($("#ai-q") || {}).value || a.q || ""; a.err = "";
+  if (!a.q.trim()) { a.err = "Nhập câu hỏi hoặc chọn một gợi ý."; return renderAI(); }
+  a.busy = true; renderAI();
+  try {
+    const ans = await callClaude(a.q.trim(), it); if (!ans) throw new Error("AI không trả lời được nội dung nào.");
+    const block = `**Hỏi:** ${a.q.trim()}\n\n${ans}`;
+    await modify(it, t => /^## Bình luận\s*$/m.test(t) ? t.replace(/\s*$/, "") + `\n\n### ${stamp(new Date())} · AI\n${block}\n` : t.replace(/\s*$/, "") + `\n\n## Bình luận\n### ${stamp(new Date())} · AI\n${block}\n`);
+    await refreshOne(it.path); S.ai = null; $(".mask")?.remove();
+    if (S.view !== "detail") S.prevNav = navKey(); S.prev = S.view === "detail" ? S.prev : S.view;
+    S.detail = S.byPath[it.path.toLowerCase()]; S.view = "detail"; render(); toast("✓ Đã lưu câu trả lời của AI thành bình luận");
+    setTimeout(() => { const l = document.querySelectorAll(".cm"); l.length && l[l.length - 1].scrollIntoView({ behavior: "smooth", block: "center" }); }, 50);
+  } catch (e) { a.busy = false; a.err = e.message === "NEED_AIKEY" ? "Chưa có API key." : e.message; renderAI(); }
+}
+
 /* ---------- thiết lập lần đầu ---------- */
 function renderSetup(msg) {
   const key = LS.get("appKey") || "", logged = !!LS.get("refresh");
@@ -988,6 +1058,13 @@ document.addEventListener("click", async ev => {
       case "kind": grabCompose(); S.compose.kind = el.dataset.k; S.compose.err = ""; await prefillToday(); renderCompose(); break;
       case "lk": grabCompose(); S.compose.lk = el.dataset.k; await prefillToday(); renderCompose(); break;
       case "closecompose": S.compose = null; $(".mask")?.remove(); break;
+      case "askai": S.menu = null; render(); S.ai = { path: p, mode: "ask" }; renderAI(); setTimeout(() => $("#ai-q")?.focus(), 30); break;
+      case "aisettings": S.menu = null; render(); S.ai = { mode: "settings" }; renderAI(); break;
+      case "aiq": { const q = $("#ai-q"); if (q) { q.value = el.dataset.q; S.ai.q = el.dataset.q; } await aiSend(); break; }
+      case "aisend": await aiSend(); break;
+      case "aisave": { const k = $("#ai-key").value.trim(); if (!/^sk-ant-/.test(k)) { S.ai.err = "Key phải bắt đầu bằng sk-ant-"; return renderAI(); } LS.set("aikey", k); LS.set("aimodel", $("#ai-model").value); LS.set("aiprompt", $("#ai-prompt").value.trim() || null); toast("✓ Đã lưu cài đặt AI"); if (S.ai.path) { S.ai.mode = "ask"; S.ai.err = ""; renderAI(); } else { S.ai = null; $(".mask")?.remove(); } break; }
+      case "aidelkey": if (!confirm("Xóa Claude API key khỏi trình duyệt này?")) return; LS.set("aikey", null); S.ai = null; $(".mask")?.remove(); toast("Đã xóa key"); break;
+      case "closeai": S.ai = null; $(".mask")?.remove(); break;
       case "post": await submitCompose(); break;
       case "editprofile": {
         const n = prompt("Tên hiển thị", LS.get("pname") || "Andy"); if (n == null) return; LS.set("pname", n.trim() || "Andy");
@@ -1010,8 +1087,8 @@ document.addEventListener("input", ev => {
 });
 document.addEventListener("keydown", ev => {
   if (ev.target.id === "cmbox" && ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); $('[data-act="comment"]').click(); }
-  if (ev.target.closest && ev.target.closest(".mask") && ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); $('[data-act="post"]').click(); }
-  if (ev.key === "Escape" && S.compose) { S.compose = null; $(".mask")?.remove(); }
+  if (ev.target.closest && ev.target.closest(".mask") && ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); ($('[data-act="post"]') || $('[data-act="aisend"]') || $('[data-act="aisave"]'))?.click(); }
+  if (ev.key === "Escape" && (S.compose || S.ai)) { S.compose = null; S.ai = null; $(".mask")?.remove(); }
 });
 document.addEventListener("change", async ev => {
   const t = ev.target;
@@ -1029,7 +1106,7 @@ document.addEventListener("change", async ev => {
   }
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && S.synced && Date.now() - S.synced > 60e3) sync(true); });
-setInterval(() => { if (!document.hidden && LS.get("refresh") && root() && !S.compose) sync(true); }, 120e3);
+setInterval(() => { if (!document.hidden && LS.get("refresh") && root() && !S.compose && !S.ai) sync(true); }, 120e3);
 
 /* ---------- khởi động ---------- */
 (async () => {
