@@ -306,20 +306,22 @@ async function handleRedirect() {
   if (!p.verifier || p.st !== q.get("state")) throw new Error("Phiên đăng nhập không khớp, hãy thử lại.");
   const r = await fetch("https://api.dropboxapi.com/oauth2/token", { method: "POST", body: new URLSearchParams({ code, grant_type: "authorization_code", client_id: LS.get("appKey"), code_verifier: p.verifier, redirect_uri: REDIRECT }) });
   const j = await r.json(); if (!r.ok) throw new Error(j.error_description || "Không lấy được mã đăng nhập");
-  LS.set("refresh", j.refresh_token); tok = { at: j.access_token, exp: Date.now() + (j.expires_in - 60) * 1000 };
+  LS.set("refresh", j.refresh_token); tok = { at: j.access_token, exp: Date.now() + (j.expires_in - 60) * 1000 }; saveTok();
 }
-let tok = null;
+let tok = null; try { tok = JSON.parse(LS.get("tok") || "null"); } catch {}
+const saveTok = () => LS.set("tok", tok ? JSON.stringify(tok) : null);
 async function token() {
   if (tok && Date.now() < tok.exp) return tok.at;
   const rt = LS.get("refresh"); if (!rt) throw new Error("NEED_LOGIN");
   const r = await fetch("https://api.dropboxapi.com/oauth2/token", { method: "POST", body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: rt, client_id: LS.get("appKey") }) });
   const j = await r.json(); if (!r.ok) { if (r.status === 400) LS.set("refresh", null); throw new Error("NEED_LOGIN"); }
-  tok = { at: j.access_token, exp: Date.now() + (j.expires_in - 60) * 1000 }; return tok.at;
+  tok = { at: j.access_token, exp: Date.now() + (j.expires_in - 60) * 1000 }; saveTok(); return tok.at;
 }
 const hdrJson = o => JSON.stringify(o).replace(/[\u007f-￿]/g, c => "\\u" + ("000" + c.charCodeAt(0).toString(16)).slice(-4));
-async function rpc(ep, body) {
+async function rpc(ep, body, again) {
   const r = await fetch("https://api.dropboxapi.com/2/" + ep, { method: "POST", headers: { Authorization: "Bearer " + await token(), "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const t = await r.text(); let j; try { j = JSON.parse(t); } catch { j = { error_summary: t }; }
+  if (r.status === 401 && !again && LS.get("refresh")) { tok = null; saveTok(); return rpc(ep, body, true); }
   if (!r.ok) { const e = new Error(j.error_summary || "Lỗi Dropbox " + r.status); e.status = r.status; e.summary = j.error_summary || ""; throw e; }
   return j;
 }
@@ -476,44 +478,78 @@ function index(items) {
   S.items = items.filter(x => !(x.kind === "read" && !(x.fm.trang || x.fm.phut || x.fm["ghi-nho"] || x.fm["cau-noi"]))).sort((a, b) => b.t.localeCompare(a.t));
   S.byPath = Object.fromEntries(items.map(x => [x.path.toLowerCase(), x]));
 }
-async function sync(quiet) {
+async function sync(quiet) {   // đồng bộ kiểu "delta": chỉ hỏi Dropbox những gì đã đổi kể từ lần trước
   if (S.loading) return; S.loading = true; S.error = ""; if (!quiet) render(); else renderTop();
   try {
-    const items = [];
-    for (const kind of Object.keys(DIRS)) {
-      const ents = (await listFolder(abs(DIRS[kind]))).filter(e => e[".tag"] === "file" && /\.md$/i.test(e.name));
-      const res = await pool(ents.map(e => async () => {
-        const k = e.path_lower; let text;
-        if (cache[k] && cache[k].rev === e.rev) text = cache[k].text;
-        else { try { text = (await download(e.path_display)).text; cache[k] = { rev: e.rev, text }; } catch (er) { console.warn(er); return null; } }
-        return buildItem(kind, e, text);
-      }));
-      res.forEach(x => x && items.push(x));
+    const base = abs("00 Andy").toLowerCase(), coverDir = abs(COVER_DIR).toLowerCase(), contactsP = abs(CONTACTS).toLowerCase();
+    let cur = LS.get("cursor"), j = null, reset = false;
+    if (cur) { try { j = await rpc("files/list_folder/continue", { cursor: cur }); } catch (e) { if (e.status === 409) cur = null; else throw e; } }
+    if (!cur) { reset = true; j = await rpc("files/list_folder", { path: abs("00 Andy"), recursive: true, limit: 2000 }); }
+    let ents = j.entries; while (j.has_more) { j = await rpc("files/list_folder/continue", { cursor: j.cursor }); ents = ents.concat(j.entries); }
+    const seen = new Set(), todo = []; let coverFiles = reset ? {} : JSON.parse(LS.get("coverfiles") || "{}"), coversChanged = reset, contactsE = null;
+    for (const e of ents) {
+      const k = e.path_lower, parent = k.slice(0, k.lastIndexOf("/"));
+      if (e[".tag"] === "deleted") {
+        for (const c in cache) if (c === k || c.startsWith(k + "/")) delete cache[c];
+        for (const c in coverFiles) if (coverFiles[c].p === k || coverFiles[c].p.startsWith(k + "/")) { delete coverFiles[c]; coversChanged = true; }
+        if (k === (LS.get("avatarP") || "")) { LS.set("avatarP", null); LS.set("avatarRev", null); }
+        continue;
+      }
+      if (e[".tag"] !== "file") continue; seen.add(k);
+      const kind = kindOf(parent);
+      if (kind && /\.md$/i.test(e.name)) {
+        const meta = { kind, path: e.path_display, name: e.name, mod: e.server_modified };
+        if (cache[k] && cache[k].rev === e.rev && cache[k].text != null) Object.assign(cache[k], meta); else todo.push([k, e, meta]);
+      } else if (k === contactsP) contactsE = e;
+      else if (parent === base && /^avatar\.(jpe?g|png|webp|gif)$/i.test(e.name)) { LS.set("avatarP", k); if (LS.get("avatarRev") !== e.rev) { LS.set("avatarRev", e.rev); S.avatarStale = e.path_display; } }
+      else if (parent === coverDir) { const n = norm(e.name.replace(/\.[^.]+$/, "")); if (!coverFiles[n] || coverFiles[n].rev !== e.rev) coversChanged = true; coverFiles[n] = { p: k, path: e.path_display, rev: e.rev }; }
     }
-    const live = new Set(items.map(x => x.path.toLowerCase())); for (const k in cache) if (!live.has(k)) delete cache[k]; saveCache();
-    index(items);
-    try { const c = await download(abs(CONTACTS)); S.contacts = c.text.split(/\r?\n/).map(l => (l.match(/^\s*-\s+([^|]+)/) || [])[1]).filter(Boolean).map(s => s.trim()).filter(Boolean); } catch { S.contacts = []; }
-    try { S.arcBooks = (await listFolder(abs(ARC_BOOKS))).filter(e => e[".tag"] === "folder").map(e => e.name); } catch { S.arcBooks = []; }
-    S.coverFiles = null;
-    S.synced = new Date();
+    if (reset) for (const c in cache) if (cache[c].kind && !seen.has(c)) delete cache[c];
+    await pool(todo.map(([k, e, meta]) => async () => { try { cache[k] = { rev: e.rev, text: (await download(e.path_display)).text, ...meta }; } catch (er) { console.warn(er); } }));
+    if (contactsE && (!cache[contactsP] || cache[contactsP].rev !== contactsE.rev)) { try { cache[contactsP] = { rev: contactsE.rev, text: (await download(contactsE.path_display)).text }; } catch {} }
+    if (cache[contactsP]) S.contacts = parseContacts(cache[contactsP].text);
+    saveCache(); LS.set("coverfiles", JSON.stringify(coverFiles)); LS.set("cursor", j.cursor);
+    if (coversChanged) { S.covers = {}; LS.set("covers", null); }
+    index(itemsFromCache());
+    S.synced = new Date(); LS.set("syncedAt", String(+S.synced));
     if (S.detail) S.detail = S.byPath[S.detail.path.toLowerCase()] || null;
   } catch (e) { if (e.message === "NEED_LOGIN") { S.loading = false; return renderSetup(); } S.error = e.message; console.error(e); }
   S.loading = false;
   if (quiet && typing()) renderTop(); else render();
-  loadCovers();
+  if (S.avatarStale || (!S.avatar && LS.get("avatarP"))) loadAvatar();
+  loadArcBooks().then(loadCovers);
+}
+const kindOf = parent => Object.keys(DIRS).find(k => abs(DIRS[k]).toLowerCase() === parent);
+const parseContacts = t => t.split(/\r?\n/).map(l => (l.match(/^\s*-\s+([^|]+)/) || [])[1]).filter(Boolean).map(s => s.trim()).filter(Boolean);
+function itemsFromCache() {
+  const out = [];
+  for (const k in cache) { const c = cache[k]; if (!c.kind || c.text == null) continue;
+    try { out.push(buildItem(c.kind, { name: c.name, path_display: c.path, path_lower: k, rev: c.rev, server_modified: c.mod }, c.text)); } catch (e) { console.warn(e); } }
+  return out;
+}
+async function loadArcBooks(force) {   // sách trong kho lưu trữ: hiếm khi đổi → hỏi lại tối đa 12 giờ một lần
+  if (!force && Date.now() - (+LS.get("arcAt") || 0) < 12 * 3600e3) return;
+  try { S.arcBooks = (await listFolder(abs(ARC_BOOKS))).filter(e => e[".tag"] === "folder").map(e => e.name); LS.set("arcbooks", JSON.stringify(S.arcBooks)); LS.set("arcAt", String(Date.now())); if (!typing()) renderSide(); } catch {}
+}
+async function imgData(path, max) {   // tải ảnh → thu nhỏ → lưu trong trình duyệt để lần sau hiện ngay
+  const r = await fetch("https://content.dropboxapi.com/2/files/download", { method: "POST", headers: { Authorization: "Bearer " + await token(), "Dropbox-API-Arg": hdrJson({ path }) } });
+  if (!r.ok) throw new Error("img " + r.status);
+  const bm = await createImageBitmap(await r.blob()), s = Math.min(1, max / Math.max(bm.width, bm.height));
+  const c = document.createElement("canvas"); c.width = Math.round(bm.width * s); c.height = Math.round(bm.height * s);
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(bm, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", 0.85);
 }
 async function modify(item, fn) {   // tải bản mới nhất → sửa → ghi lại đúng phiên bản (không ghi đè sửa đổi ở Obsidian)
   for (let a = 0; a < 2; a++) {
     const cur = await download(item.path);
     const next = fn(cur.text);
-    try { const m = await upload(item.path, next, cur.rev); cache[item.path.toLowerCase()] = { rev: m.rev, text: next }; saveCache(); return next; }
+    try { const m = await upload(item.path, next, cur.rev); cache[item.path.toLowerCase()] = { ...(cache[item.path.toLowerCase()] || {}), rev: m.rev, text: next, mod: m.server_modified }; saveCache(); return next; }
     catch (e) { if (!/conflict/.test(e.summary) || a) throw e; }
   }
 }
 async function refreshOne(path) {
   const e = await rpc("files/get_metadata", { path }); const d = await download(path);
-  cache[e.path_lower] = { rev: e.rev, text: d.text }; saveCache();
-  const kind = Object.keys(DIRS).find(k => e.path_lower.startsWith(abs(DIRS[k]).toLowerCase() + "/"));
+  const kind = kindOf(e.path_lower.slice(0, e.path_lower.lastIndexOf("/")));
+  cache[e.path_lower] = { rev: e.rev, text: d.text, kind, path: e.path_display, name: e.name, mod: e.server_modified }; saveCache();
   const it = buildItem(kind, e, d.text);
   index([...S.items.filter(x => x.path.toLowerCase() !== e.path_lower), it]);
   if (S.detail && S.detail.path.toLowerCase() === e.path_lower) S.detail = S.byPath[e.path_lower]; return it;
@@ -525,12 +561,8 @@ async function addContact(name) {
   S.contacts.push(name);
 }
 async function loadAvatar() {
-  let p = LS.get("avatar");
-  if (!p) {
-    try { const e = (await listFolder(abs("00 Andy"))).find(x => /^avatar\.(jpe?g|png|webp|gif)$/i.test(x.name)); if (e) { p = "00 Andy/" + e.name; LS.set("avatar", p); } } catch {}
-    if (!p) return;
-  }
-  S.avatar = await tempLink(abs(p)); render();
+  const p = S.avatarStale || (LS.get("avatarP") && (cache[LS.get("avatarP")] || {}).path) || (LS.get("avatar") ? abs(LS.get("avatar")) : null); if (!p) return;
+  try { S.avatar = await imgData(p, 192); LS.set("avatarData", S.avatar); S.avatarStale = null; if (!typing()) render(); } catch (e) { console.warn(e); }
 }
 
 /* ---------- Việc cần làm: chuỗi + số lần hoàn thành ---------- */
@@ -574,15 +606,14 @@ function readingBooks() {
 }
 async function loadCovers() {
   const books = readingBooks().slice(0, 3); if (!books.length || !LS.get("refresh")) return;
-  if (!S.coverFiles) { try { S.coverFiles = (await listFolder(abs(COVER_DIR))).filter(e => e[".tag"] === "file"); } catch { S.coverFiles = []; } }
-  let changed = false;
+  const files = JSON.parse(LS.get("coverfiles") || "{}"); let changed = false;
   for (const b of books) {
     const k = norm(b.name); if (k in S.covers) continue;
-    const f = S.coverFiles.find(e => norm(e.name.replace(/\.[^.]+$/, "")) === norm(safeName(b.name)));
-    S.covers[k] = f ? await tempLink(f.path_display) : await tempLink(abs(`${ARC_BOOKS}/${b.name}/hình/bia.jpg`));
+    const f = files[norm(safeName(b.name))];
+    try { S.covers[k] = await imgData(f ? f.path : abs(`${ARC_BOOKS}/${b.name}/hình/bia.jpg`), 200); } catch { S.covers[k] = ""; }
     changed = true;
   }
-  if (changed && !typing()) renderSide();
+  if (changed) { try { LS.set("covers", JSON.stringify(S.covers)); } catch {} if (!typing()) renderSide(); }
 }
 
 /* ---------- giao diện ---------- */
@@ -1197,10 +1228,10 @@ document.addEventListener("click", async ev => {
         render(); break;
       }
       case "login": { const k = $("#appkey").value.trim(); if (!k) return toast("Dán App key trước đã"); LS.set("appKey", k); await login(); break; }
-      case "saveroot": { const r = $("#rootin").value.trim().replace(/\/+$/, ""); if (!(await checkRoot(r))) return renderSetup(`Không thấy thư mục “00 Andy” trong ${r}.`); LS.set("root", r); cache = {}; saveCache(); render(); await sync(); loadAvatar(); ensureTodayTasks(); break; }
+      case "saveroot": { const r = $("#rootin").value.trim().replace(/\/+$/, ""); if (!(await checkRoot(r))) return renderSetup(`Không thấy thư mục “00 Andy” trong ${r}.`); LS.set("root", r); cache = {}; saveCache(); clearLocal(); render(); await sync(); ensureTodayTasks(); break; }
       case "findroot": { const r = await findRoot(); $("#rootin").value = r; toast("Đã tìm thấy: " + r); break; }
       case "changeroot": LS.set("root", null); renderSetup(); break;
-      case "logout": if (!confirm("Đăng xuất Dropbox trên trình duyệt này?")) return; try { await rpc("auth/token/revoke", null); } catch {} LS.set("refresh", null); LS.set("root", null); LS.set("cache", null); tok = null; cache = {}; S.items = []; renderSetup(); break;
+      case "logout": if (!confirm("Đăng xuất Dropbox trên trình duyệt này?")) return; try { await rpc("auth/token/revoke", null); } catch {} LS.set("refresh", null); LS.set("root", null); LS.set("cache", null); clearLocal(); tok = null; saveTok(); cache = {}; S.items = []; renderSetup(); break;
     }
   } catch (e) { console.error(e); if (e.message === "NEED_LOGIN") return renderSetup("Phiên đăng nhập hết hạn, hãy đăng nhập lại."); toast(/conflict/.test(e.summary || "") ? "File vừa bị sửa ở nơi khác — đã tải lại, hãy thử lại." : "⚠️ " + (e.message || e), 4500); if (/conflict/.test(e.summary || "")) sync(true); }
 });
@@ -1219,24 +1250,36 @@ document.addEventListener("change", async ev => {
   if (t.id === "avfile" && t.files[0]) {
     const f = t.files[0]; if (f.size > 5e6) return toast("Ảnh quá lớn (tối đa 5 MB)");
     const ext = (f.name.match(/\.(jpe?g|png|webp|gif)$/i) || [, "jpg"])[1].toLowerCase(), rel = `00 Andy/avatar.${ext}`;
-    try { toast("Đang tải ảnh lên…"); let rev; try { rev = (await rpc("files/get_metadata", { path: abs(rel) })).rev; } catch {} await upload(abs(rel), f, rev); LS.set("avatar", rel); await loadAvatar(); toast("✓ Đã đổi ảnh đại diện"); }
+    try { toast("Đang tải ảnh lên…"); let rev; try { rev = (await rpc("files/get_metadata", { path: abs(rel) })).rev; } catch {} const m = await upload(abs(rel), f, rev); LS.set("avatar", rel); LS.set("avatarP", m.path_lower); LS.set("avatarRev", m.rev); S.avatarStale = m.path_display; await loadAvatar(); toast("✓ Đã đổi ảnh đại diện"); }
     catch (e) { toast("⚠️ " + e.message, 4500); }
   }
   if (t.dataset && t.dataset.cover && t.files[0]) {   // ảnh bìa sách → 00 Andy/Đọc sách/bìa/<tên sách>.jpg
     const f = t.files[0], book = t.dataset.cover; if (f.size > 5e6) return toast("Ảnh quá lớn (tối đa 5 MB)");
     const ext = (f.name.match(/\.(jpe?g|png|webp)$/i) || [, "jpg"])[1].toLowerCase(), path = abs(`${COVER_DIR}/${safeName(book)}.${ext}`);
-    try { toast("Đang tải bìa lên…"); let rev; try { rev = (await rpc("files/get_metadata", { path })).rev; } catch {} await upload(path, f, rev); S.covers[norm(book)] = await tempLink(path); S.coverFiles = null; renderSide(); toast("✓ Đã cập nhật bìa sách"); }
+    try { toast("Đang tải bìa lên…"); let rev; try { rev = (await rpc("files/get_metadata", { path })).rev; } catch {} const m = await upload(path, f, rev); const cf = JSON.parse(LS.get("coverfiles") || "{}"); cf[norm(m.name.replace(/\.[^.]+$/, ""))] = { p: m.path_lower, path: m.path_display, rev: m.rev }; LS.set("coverfiles", JSON.stringify(cf));
+      S.covers[norm(book)] = await imgData(m.path_display, 200); LS.set("covers", JSON.stringify(S.covers)); renderSide(); toast("✓ Đã cập nhật bìa sách"); }
     catch (e) { toast("⚠️ " + e.message, 4500); }
   }
 });
-document.addEventListener("visibilitychange", () => { if (!document.hidden && S.synced && Date.now() - S.synced > 60e3) sync(true); });
-setInterval(() => { if (!document.hidden && LS.get("refresh") && root() && !S.compose && !S.ai) sync(true); }, 120e3);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S.synced && Date.now() - S.synced > 20e3) sync(true); });
+setInterval(() => { if (!document.hidden && LS.get("refresh") && root() && !S.compose && !S.ai) sync(true); }, 60e3);
 
 /* ---------- khởi động ---------- */
+function clearLocal() { ["cursor", "coverfiles", "covers", "avatarP", "avatarRev", "avatarData", "arcbooks", "arcAt", "syncedAt"].forEach(k => LS.set(k, null)); S.covers = {}; S.avatar = null; S.arcBooks = []; }
+function bootFromCache() {
+  if (!LS.get("cursor")) return;     // lần đầu (hoặc bản cũ chưa có dữ liệu đầy đủ) → tải đầy đủ
+  try {
+    index(itemsFromCache()); const cp = abs(CONTACTS).toLowerCase(); if (cache[cp]) S.contacts = parseContacts(cache[cp].text);
+    S.arcBooks = JSON.parse(LS.get("arcbooks") || "[]"); S.covers = JSON.parse(LS.get("covers") || "{}"); S.avatar = LS.get("avatarData") || null;
+    if (LS.get("syncedAt")) S.synced = new Date(+LS.get("syncedAt"));
+  } catch (e) { console.warn(e); }
+}
 (async () => {
   try { await handleRedirect(); } catch (e) { return renderSetup(e.message); }
   if (!LS.get("refresh") || !root()) return renderSetup();
-  render(); await sync(); loadAvatar(); ensureTodayTasks();
+  bootFromCache(); render();          // hiện ngay bảng tin đã lưu trong trình duyệt
+  await sync(!!S.items.length);        // rồi đồng bộ ngầm phần thay đổi
+  ensureTodayTasks();
 })();
 </script>
 </body>
