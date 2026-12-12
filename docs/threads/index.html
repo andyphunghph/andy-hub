@@ -78,6 +78,7 @@ main{width:100%;max-width:640px;min-width:0;display:flex;flex-direction:column;a
 .act{display:flex;align-items:center;gap:4px;border:0;background:none;padding:7px 9px;border-radius:99px;cursor:pointer;font-size:13px;color:var(--ink)}
 .act svg{width:20px;height:20px}
 .act:hover{background:#f2f2f2}
+.upd{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#101010;color:#fff;border-radius:99px;padding:8px 8px 8px 18px;font-size:14px;display:flex;align-items:center;gap:12px;z-index:60;box-shadow:0 6px 24px rgba(0,0,0,.18)}.upd button{border:0;background:#fff;color:#101010;border-radius:99px;padding:5px 14px;font-weight:600;cursor:pointer}
 .cmed{border:0;background:none;color:#9a9a9a;cursor:pointer;padding:3px 5px;border-radius:6px;display:flex}.cmed:hover{background:#f2f2f2;color:var(--ink)}
 .cmta{width:100%;box-sizing:border-box;border:1px solid var(--line2);border-radius:12px;padding:8px 12px;font:inherit;font-size:15px;line-height:1.45;margin-top:4px;resize:vertical}.cmta:focus{outline:none;border-color:var(--ink)}
 .cmbar{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:6px}.cmbar .hint{margin-right:auto}.act:disabled{opacity:.4;cursor:default}.act.liked{color:var(--heart)}
@@ -698,7 +699,7 @@ function sideL() {
   const item = ([key, label, , , ic]) => `<button class="navi${k === key ? " on" : ""}${["note", "lesson", "read"].includes(key) ? " optional" : ""}" data-act="nav" data-k="${key}" aria-current="${k === key ? "page" : "false"}" aria-label="${label}">${I.nav[ic](k === key)}<span>${label}</span></button>`;
   return `<nav class="side-l" aria-label="Điều hướng chính">
     <div class="brand"><b data-act="nav" data-k="all"><span class="mk">${S.avatar ? `<img src="${esc(S.avatar)}" alt="">` : "A"}</span><span>andy hub</span></b>
-      <div class="hmenu"><button class="ibtn" data-act="menu" data-p="__app" aria-label="Menu" aria-expanded="${S.menu === "__app"}">${I.burger}</button>${S.menu === "__app" ? `<div class="menu-pop" style="left:0;right:auto"><button data-act="sync">Đồng bộ ngay${S.synced ? ` <span style="color:#999">· ${hm(S.synced)}</span>` : ""}</button><button data-act="aisettings">Cài đặt AI</button><button data-act="changeroot">Đổi thư mục vault</button><button data-act="logout" style="color:#b3261e">Đăng xuất</button></div>` : ""}</div></div>
+      <div class="hmenu"><button class="ibtn" data-act="menu" data-p="__app" aria-label="Menu" aria-expanded="${S.menu === "__app"}">${I.burger}</button>${S.menu === "__app" ? `<div class="menu-pop" style="left:0;right:auto"><button data-act="sync">Đồng bộ ngay${S.synced ? ` <span style="color:#999">· ${hm(S.synced)}</span>` : ""}</button><button data-act="aisettings">Cài đặt AI</button><button data-act="changeroot">Đổi thư mục vault</button><button data-act="logout" style="color:#b3261e">Đăng xuất</button><div style="padding:6px 12px 2px;font-size:11px;color:#999">Phiên bản ${APP_VER}</div></div>` : ""}</div></div>
     ${NAV.map(item).join("")}
     <div class="navsec"><span>Bảng feed khác</span></div>
     ${NAV2.map(item).join("")}
@@ -1205,6 +1206,7 @@ document.addEventListener("click", async ev => {
       case "back": S.view = S.view === "detail" ? (S.prev || "feed") : "feed"; S.detail = null; render(); break;
       case "sync": await sync(); break;
       case "cmedit": S.cmEdit = { path: p, i: +el.dataset.i }; render(); setTimeout(() => { const t = $("#cm-ed"); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }, 0); break;
+      case "reloadapp": location.replace(location.pathname + "?v=" + Date.now()); break;
       case "cmcancel": S.cmEdit = null; render(); break;
       case "cmsave": await saveCmEdit(p, +el.dataset.i); break;
       case "like": {
@@ -1306,6 +1308,15 @@ async function saveCmEdit(path, idx) {   // sửa (hoặc xóa nếu để trố
     S.cmEdit = null; await refreshOne(path); render(); toast(txt.trim() ? "✓ Đã sửa bình luận" : "✓ Đã xóa bình luận");
   } catch (e) { toast("Không lưu được: " + (e.message || e.summary), 6000); }
 }
+/* ---------- tự kiểm tra bản mới (trình duyệt hay giữ bản cũ trong bộ nhớ đệm) ---------- */
+const APP_VER = "2026-12-12.4";
+async function checkUpdate() {
+  try {
+    const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
+    const v = (t.match(/const APP_VER = "([^"]+)"/) || [])[1];
+    if (v && v !== APP_VER && !$(".upd")) { const d = document.createElement("div"); d.className = "upd"; d.innerHTML = `Có bản Andy hub mới <button data-act="reloadapp">Tải lại</button>`; document.body.appendChild(d); }
+  } catch {}
+}
 /* ---------- khởi động ---------- */
 function clearLocal() { ["cursor", "coverfiles", "covers", "avatarP", "avatarRev", "avatarData", "arcbooks", "arcAt", "syncedAt"].forEach(k => LS.set(k, null)); S.covers = {}; S.avatar = null; S.arcBooks = []; }
 function bootFromCache() {
@@ -1321,7 +1332,7 @@ function bootFromCache() {
   if (!LS.get("refresh") || !root()) return renderSetup();
   bootFromCache(); render();          // hiện ngay bảng tin đã lưu trong trình duyệt
   await sync(!!S.items.length);        // rồi đồng bộ ngầm phần thay đổi
-  ensureTodayTasks();
+  ensureTodayTasks(); checkUpdate(); setInterval(checkUpdate, 10 * 60e3);
 })();
 </script>
 </body>
