@@ -14,13 +14,13 @@ a{color:var(--ink);text-decoration:none}
 button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
 svg{display:block}
 /* 3 cột: menu trái (sát mép) · cột bài (giữa) · cột phải (sát mép phải) */
-.shell{display:grid;grid-template-columns:260px minmax(0,1fr) 340px;min-height:100vh;background:#fff}
-.side-l{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:16px 16px 20px 16px}
+.shell{display:grid;grid-template-columns:234px minmax(0,1fr) 306px;min-height:100vh;background:#fff}
+.side-l{zoom:.9;position:sticky;top:0;height:111.2vh;display:flex;flex-direction:column;padding:16px 16px 20px 16px}
 .brand{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 22px 8px}
 .brand b{font-size:26px;font-weight:800;font-style:italic;letter-spacing:-.5px;display:flex;align-items:center;gap:8px;cursor:pointer}
 .brand .mk{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:15px;font-style:normal;display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
 .brand .mk img{width:100%;height:100%;object-fit:cover}
-.navi{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff;color:var(--ink);font-size:15px;padding:8px 12px;border-radius:10px;cursor:pointer;text-align:left;font-weight:400}
+.navi{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff;color:var(--ink);font-size:15px;line-height:1.2;padding:6px 12px;border-radius:10px;cursor:pointer;text-align:left;font-weight:400}
 .navi svg{width:24px;height:24px;flex:0 0 24px}
 .navi:hover{background:#f6f6f6}
 .navi.on{background:#efefef;font-weight:600}
@@ -77,7 +77,10 @@ main{width:100%;max-width:640px;min-width:0;display:flex;flex-direction:column;a
 .acts{display:flex;gap:2px;margin:6px 0 0 -8px;align-items:center}
 .act{display:flex;align-items:center;gap:4px;border:0;background:none;padding:7px 9px;border-radius:99px;cursor:pointer;font-size:13px;color:var(--ink)}
 .act svg{width:20px;height:20px}
-.act:hover{background:#f2f2f2}.act:disabled{opacity:.4;cursor:default}.act.liked{color:var(--heart)}
+.act:hover{background:#f2f2f2}
+.cmed{border:0;background:none;color:#9a9a9a;cursor:pointer;padding:3px 5px;border-radius:6px;display:flex}.cmed:hover{background:#f2f2f2;color:var(--ink)}
+.cmta{width:100%;box-sizing:border-box;border:1px solid var(--line2);border-radius:12px;padding:8px 12px;font:inherit;font-size:15px;line-height:1.45;margin-top:4px;resize:vertical}.cmta:focus{outline:none;border-color:var(--ink)}
+.cmbar{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:6px}.cmbar .hint{margin-right:auto}.act:disabled{opacity:.4;cursor:default}.act.liked{color:var(--heart)}
 .lastc{display:flex;gap:10px;margin:4px 0 6px;padding:9px 12px;background:#f6f6f6;border-radius:12px;font-size:14px;line-height:1.45}
 .meta{display:flex;gap:18px;margin-top:6px;font-size:14px;color:#444}
 .bar{height:5px;background:#eee;border-radius:99px;margin-top:8px;overflow:hidden}.bar>div{height:100%;background:#4f7a4a}
@@ -107,19 +110,20 @@ main{width:100%;max-width:640px;min-width:0;display:flex;flex-direction:column;a
 .search{width:100%;border:1px solid var(--line2);border-radius:14px;padding:12px 16px;font-size:15px;background:#fff}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{font-size:12px;color:var(--mute);font-weight:500;text-align:left;padding:8px 20px;border-bottom:1px solid var(--line)}.tbl td{padding:10px 20px;border-bottom:1px solid var(--line)}.tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
 /* cột phải */
-aside.side{position:sticky;top:0;align-self:start;padding:14px 28px 20px 4px;max-height:100vh;overflow-y:auto}
+aside.side{zoom:.9;position:sticky;top:0;align-self:start;padding:14px 28px 20px 4px;max-height:111.2vh;overflow-y:auto}
 .sbar{display:flex;align-items:center;gap:8px;background:#f3f3f3;border-radius:20px;padding:0 14px;height:40px;color:var(--mute)}
 .sbar input{flex:1;border:0;background:none;font-size:15px;outline:none;color:var(--ink);min-width:0}
 .sbar .flt{border:0;background:none;color:#aaa;cursor:pointer;padding:2px}
-.sbox{padding:20px 10px 4px}
+.sbox{padding:16px 10px 2px}
+.sbox.tasksbox{background:#fff6cc;border-radius:16px;padding:14px 14px 6px;margin-top:14px}.tasksbox .spill{background:#f5e6a3;color:#6b5a00}.tasksbox .sitem{padding:8px 0}
 .sbox h2{margin:0;font-size:17px;font-weight:700}
 .sbox .sub{font-size:13px;color:var(--mute);margin-top:2px}
-.sitem{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 0;cursor:pointer}
+.sitem{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 0;cursor:pointer;line-height:1.25}
 .sitem .st{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
-.sitem .sd{font-size:13px;color:var(--mute);margin-top:3px;line-height:1.4}
-.spill{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:var(--mute2);background:#efefef;border-radius:8px;padding:3px 8px}
+.sitem .sd{font-size:13px;color:var(--mute);margin-top:2px;line-height:1.3}
+.spill{display:inline-block;margin-top:5px;font-size:12px;font-weight:600;color:var(--mute2);background:#efefef;border-radius:8px;padding:3px 8px}
 .more{border:0;background:none;color:var(--mute);font-size:15px;padding:6px 0;cursor:pointer}
-.book{display:flex;gap:12px;align-items:flex-start;padding:12px 0}
+.book{display:flex;gap:12px;align-items:flex-start;padding:8px 0;line-height:1.3}
 .cover{flex:0 0 44px;width:44px;height:62px;border-radius:6px;background:#e9e6df;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;color:#8a7f6a;font-weight:700;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .cover img{width:100%;height:100%;object-fit:cover}
 .book .bt{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -279,13 +283,26 @@ const PH = {"house":["<path d=\"M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80
 const ph = (n, f, sz = 20) => `<svg width="${sz}" height="${sz}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${PH[n][f ? 1 : 0]}</svg>`;
 Object.assign(I, {
   heart: (f, sz = 20) => ph("heart", f, sz), comment: ph("chat-circle", 0), edit: ph("repeat", 0), more: ph("dots-three", 0, 22),
-  search: (sz = 22) => ph("magnifying-glass", 0, sz), plus: ph("plus", 0, 20), burger: ph("list", 0, 24), filter: ph("funnel-simple", 0, 20),
+  search: (sz = 22) => ci("search", 0, sz), plus: ph("plus", 0, 20), burger: ph("list", 0, 24), filter: ph("funnel-simple", 0, 20),
   back: ph("arrow-left", 0, 18), lock: ph("lock-simple", 0, 15), sparkle: (sz = 18) => ph("sparkle", 1, sz), close: ph("x", 0, 18),
 });
-const HOME_D = "M108 83V56.8583C108 48.5939 103.748 40.9109 96.7451 36.5221L76.7451 23.9877C68.9505 19.1026 59.0495 19.1026 51.2549 23.9877L31.2549 36.5221C24.2521 40.9109 20 48.5939 20 56.8583V83C20 96.2548 30.7452 107 44 107H50.3111H77.6889H84C97.2548 107 108 96.2548 108 83Z";
-I.nav = { home: f => `<svg width="24" height="24" viewBox="12 12 104 104" aria-hidden="true"><path d="${HOME_D}" fill="${f ? "currentColor" : "none"}" stroke="currentColor" stroke-width="7.5" stroke-linejoin="round"/></svg>`, search: f => ph("magnifying-glass", f, 24), mail: f => ph("paper-plane-tilt", f, 24), note: f => ph("bookmark-simple", f, 24),
-  lesson: f => ph("graduation-cap", f, 24), read: f => ph("book-open", f, 24), profile: f => ph("user", f, 24), following: f => ph("chat-circle-dots", f, 24),
-  liked: f => ph("heart", f, 24), tasks: f => ph("clipboard-text", f, 24), ai: f => ph("robot", f, 24) };
+
+/* Icon Andy chọn (hugeicons, nét 1.5) — đang chọn thì nét đậm hơn */
+const CI = {
+  home: '<path d="M3 11.9896V14.5C3 17.7998 3 19.4497 4.02513 20.4749C5.05025 21.5 6.70017 21.5 10 21.5H14C17.2998 21.5 18.9497 21.5 19.9749 20.4749C21 19.4497 21 17.7998 21 14.5V11.9896C21 10.3083 21 9.46773 20.6441 8.74005C20.2882 8.01237 19.6247 7.49628 18.2976 6.46411L16.2976 4.90855C14.2331 3.30285 13.2009 2.5 12 2.5C10.7991 2.5 9.76689 3.30285 7.70242 4.90855L5.70241 6.46411C4.37533 7.49628 3.71179 8.01237 3.3559 8.74005C3 9.46773 3 10.3083 3 11.9896Z"/>',
+  search: '<path d="M17 17L21 21"/><path d="M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z"/>',
+  mail: '<path d="M8.87038 6.13264L14.7327 4.19538C18.033 3.10476 19.6831 2.55945 20.5579 3.43426C21.4327 4.30907 20.8874 5.95922 19.7968 9.25953L17.8595 15.1218C16.6236 18.8619 16.0056 20.7319 14.8796 20.9603C14.6411 21.0087 14.3955 21.0129 14.1549 20.9727C13.019 20.7832 12.3132 18.9359 10.9016 15.2413C10.6328 14.5376 10.4983 14.1858 10.2574 13.9127C10.2018 13.8497 10.1424 13.7903 10.0795 13.7348C9.80638 13.4938 9.45455 13.3594 8.75089 13.0906C5.05627 11.679 3.20896 10.9732 3.01945 9.83727C2.97931 9.59669 2.98353 9.35108 3.03189 9.11259C3.26025 7.98657 5.13029 7.36859 8.87038 6.13264Z"/><path d="M12.8008 11.1865L15.498 8.48926"/>',
+  note: '<path d="M4.5 18.212V8.23515C4.5 5.53157 4.5 4.17979 5.32376 3.33989C6.14752 2.5 7.47335 2.5 10.125 2.5H13.875C16.5267 2.5 17.8525 2.5 18.6762 3.33989C19.5 4.17979 19.5 5.53158 19.5 8.23515V18.212C19.5 20.1274 19.5 21.0852 18.8987 21.4076C18.2975 21.7301 17.5234 21.1875 15.9753 20.1024L14.1245 18.805C13.0964 18.0843 12.5824 17.724 12 17.724C11.4176 17.724 10.9036 18.0843 9.87552 18.805L8.02469 20.1024C6.47657 21.1875 5.70252 21.7301 5.10126 21.4076C4.5 21.0852 4.5 20.1274 4.5 18.212Z"/>',
+  lesson: '<path d="M16.4964 9V6.5C16.4964 4.01472 14.4817 2 11.9964 2C9.51112 2 7.4964 4.01472 7.4964 6.5V9"/><path d="M13.4958 9H10.4964C8.16158 9 6.99417 9 6.11049 9.47237C5.41275 9.84535 4.84128 10.4169 4.46837 11.1146C3.99608 11.9984 3.99619 13.1658 3.99641 15.5006C3.99662 17.835 3.99673 19.0023 4.46907 19.8858C4.84203 20.5835 5.41347 21.1548 6.11115 21.5277C6.99475 22 8.16197 22 10.4964 22H13.4958C15.8304 22 16.9978 22 17.8814 21.5277C18.5791 21.1548 19.1506 20.5833 19.5235 19.8856C19.9958 19.0019 19.9958 17.8346 19.9958 15.5C19.9958 13.1654 19.9958 11.9981 19.5235 11.1144C19.1506 10.4167 18.5791 9.84525 17.8814 9.47231C16.9978 9 15.8304 9 13.4958 9Z"/><circle cx="11.9964" cy="15.5" r="2"/>',
+  read: '<path d="M2.49219 12C2.49219 7.52166 2.49219 5.28249 3.88343 3.89124C5.27467 2.5 7.51384 2.5 11.9922 2.5C16.4705 2.5 18.7097 2.5 20.1009 3.89124C21.4922 5.28249 21.4922 7.52166 21.4922 12C21.4922 16.4783 21.4922 18.7175 20.1009 20.1088C18.7097 21.5 16.4705 21.5 11.9922 21.5C7.51384 21.5 5.27467 21.5 3.88343 20.1088C2.49219 18.7175 2.49219 16.4783 2.49219 12Z"/><path d="M6.99219 7V17"/><path d="M10.9922 7V17"/><path d="M13.9922 7L16.9922 17"/>',
+  tasks: f => `<path d="M9 14L11 16L15 12"/><path d="M8.00002 4L8 4.99997C7.99998 5.94279 7.99998 6.4142 8.29287 6.7071C8.58577 7 9.05718 7 10 7L14 7C14.9428 7 15.4142 7 15.7071 6.70711C16 6.41421 16 5.94281 16 5V4"/><path fill="currentColor" stroke="${f ? "currentColor" : "none"}" stroke-width="${f ? 0.7 : 0}" d="M14.45 4L13.7149 4.1492C13.7853 4.49569 14.088 4.746 14.4416 4.74995L14.45 4ZM9.54997 4L9.55835 4.74995C9.91188 4.746 10.2146 4.49569 10.285 4.1492L9.54997 4ZM19.1213 4.87868L19.6517 4.34835L19.6517 4.34835L19.1213 4.87868ZM19.1213 21.1213L19.6517 21.6517V21.6517L19.1213 21.1213ZM16 4.01732L16.0226 3.26766C16.0179 3.26752 16.0131 3.26742 16.0084 3.26737L16 4.01732ZM4.87868 4.87868L5.40901 5.40901V5.40901L4.87868 4.87868ZM8 4.01732L7.99162 3.26737C7.98688 3.26742 7.98215 3.26752 7.97741 3.26766L8 4.01732ZM14.45 4L15.185 3.8508C14.8838 2.36703 13.5732 1.25 12 1.25V2V2.75C12.8457 2.75 13.5529 3.35073 13.7149 4.1492L14.45 4ZM12 2V1.25C10.4268 1.25 9.11615 2.36703 8.81496 3.8508L9.54997 4L10.285 4.1492C10.4471 3.35073 11.1542 2.75 12 2.75V2ZM20 10H20.75C20.75 8.60699 20.7516 7.48678 20.6335 6.60825C20.5125 5.70814 20.2536 4.95027 19.6517 4.34835L19.1213 4.87868L18.591 5.40901C18.8678 5.68577 19.0482 6.07435 19.1469 6.80812C19.2484 7.56347 19.25 8.56458 19.25 10H20ZM20 16H20.75V10H20H19.25V16H20ZM20 16H19.25C19.25 17.4354 19.2484 18.4365 19.1469 19.1919C19.0482 19.9257 18.8678 20.3142 18.591 20.591L19.1213 21.1213L19.6517 21.6517C20.2536 21.0497 20.5125 20.2919 20.6335 19.3918C20.7516 18.5132 20.75 17.393 20.75 16H20ZM14 22V22.75C15.393 22.75 16.5132 22.7516 17.3918 22.6335C18.2919 22.5125 19.0497 22.2536 19.6517 21.6517L19.1213 21.1213L18.591 20.591C18.3142 20.8678 17.9257 21.0482 17.1919 21.1469C16.4365 21.2484 15.4354 21.25 14 21.25V22ZM16 4.01732L15.9774 4.76698C17.5421 4.81413 18.1804 4.99842 18.591 5.40901L19.1213 4.87868L19.6517 4.34835C18.7796 3.47633 17.5648 3.31413 16.0226 3.26766L16 4.01732ZM10 22V22.75H14V22V21.25H10V22ZM10 22V21.25C8.56458 21.25 7.56347 21.2484 6.80812 21.1469C6.07434 21.0482 5.68577 20.8678 5.40901 20.591L4.87868 21.1213L4.34835 21.6517C4.95027 22.2536 5.70814 22.5125 6.60825 22.6335C7.48678 22.7516 8.60699 22.75 10 22.75V22ZM4 16H3.25C3.25 17.393 3.24841 18.5132 3.36652 19.3918C3.48754 20.2919 3.74643 21.0497 4.34835 21.6517L4.87868 21.1213L5.40901 20.591C5.13225 20.3142 4.9518 19.9257 4.85315 19.1919C4.75159 18.4365 4.75 17.4354 4.75 16H4ZM4 10H4.75C4.75 8.56458 4.75159 7.56347 4.85315 6.80812C4.9518 6.07435 5.13225 5.68577 5.40901 5.40901L4.87868 4.87868L4.34835 4.34835C3.74643 4.95027 3.48754 5.70814 3.36652 6.60825C3.24841 7.48678 3.25 8.60699 3.25 10H4ZM8 4.01732L7.97741 3.26766C6.43521 3.31413 5.22037 3.47633 4.34835 4.34835L4.87868 4.87868L5.40901 5.40901C5.8196 4.99842 6.4579 4.81413 8.02259 4.76698L8 4.01732ZM4 10H3.25V16H4H4.75V10H4ZM8 4.01732L8.00838 4.76728L9.55835 4.74995L9.54997 4L9.54159 3.25005L7.99162 3.26737L8 4.01732ZM16 4.01732L16.0084 3.26737L14.4583 3.25005L14.45 4L14.4416 4.74995L15.9916 4.76728L16 4.01732Z"/>`,
+  ai: '<path d="M7 14.9999C5.34315 14.9999 4 16.343 4 17.9999C4 19.6567 5.34315 20.9999 7 20.9999C8.65685 20.9999 10 19.6567 10 17.9999C10 16.343 8.65685 14.9999 7 14.9999Z"/><path d="M17 14.9999C15.3431 14.9999 14 16.343 14 17.9999C14 19.6567 15.3431 20.9999 17 20.9999C18.6569 20.9999 20 19.6567 20 17.9999C20 16.343 18.6569 14.9999 17 14.9999Z"/><path d="M14 17H10"/><path d="M22 12.9999C19.5434 11.7724 15.9734 10.9999 12 10.9999C8.02658 10.9999 4.45659 11.7724 2 12.9999"/><path d="M19 11.4999L17.9425 4.71233C17.7268 3.32807 16.2232 2.578 15.0093 3.24907L14.3943 3.58903C12.9019 4.414 11.0981 4.414 9.60574 3.58903L8.99074 3.24907C7.77676 2.578 6.27318 3.32808 6.05751 4.71233L5 11.4999"/>',
+  bubble: '<circle cx="5" cy="7" r="3"/><circle cx="8" cy="18" r="4"/><circle cx="17" cy="7" r="5"/>',
+};
+const ci = (k, f = 0, sz = 24) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${f ? 2.2 : 1.5}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${typeof CI[k] === "function" ? CI[k](f) : CI[k]}</svg>`;
+I.nav = { home: f => ci("home", f), search: f => ci("search", f), mail: f => ci("mail", f), note: f => ci("note", f),
+  lesson: f => ci("lesson", f), read: f => ci("read", f), profile: f => ph("user", f, 24), following: f => ph("chat-circle-dots", f, 24),
+  liked: f => ph("heart", f, 24), tasks: f => ci("tasks", f), ai: f => ci("ai", f) };
 
 /* ---------- Dropbox: đăng nhập PKCE ---------- */
 const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -629,7 +646,7 @@ function badgeOf(it) {
 }
 function postMenu(it) {
   const open = S.menu === it.path;
-  return `<div class="menu"><button class="more-b" data-act="menu" data-p="${esc(it.path)}" aria-label="Thêm" aria-expanded="${open}">${I.more}</button>${open ? `<div class="menu-pop">${canAI(it) ? `<button data-act="askai" data-p="${esc(it.path)}" style="display:flex;align-items:center;gap:8px">${I.sparkle(16)}Hỏi Groq AI</button>` : ""}<button data-act="edit" data-p="${esc(it.path)}">Sửa bài</button><button data-act="copy" data-p="${esc(it.path)}">Chép đường dẫn file</button>${it.kind === "mail" || it.kind === "note" || it.kind === "task" ? `<button data-act="del" data-p="${esc(it.path)}" style="color:#b3261e">Xóa bài</button>` : ""}</div>` : ""}</div>`;
+  return `<div class="menu"><button class="more-b" data-act="menu" data-p="${esc(it.path)}" aria-label="Thêm" aria-expanded="${open}">${I.more}</button>${open ? `<div class="menu-pop">${canAI(it) ? `<button data-act="askai" data-p="${esc(it.path)}" style="display:flex;align-items:center;gap:8px">${ci("bubble", 0, 16)}Hỏi Groq AI</button>` : ""}<button data-act="copy" data-p="${esc(it.path)}">Chép đường dẫn file</button>${it.kind === "mail" || it.kind === "note" || it.kind === "task" ? `<button data-act="del" data-p="${esc(it.path)}" style="color:#b3261e">Xóa bài</button>` : ""}</div>` : ""}</div>`;
 }
 function head(it, i = 0, menu = true) {
   return `<div class="ph"><span class="who">${esc(it.sender)}</span>${it.folder ? `<span class="sep">›</span><span class="fold">${esc(it.folder)}</span>` : ""}<span class="time" title="${esc(it.t)}">${esc(whenShort(it.t, it.showTime))}</span>${i === 0 ? `<span class="badge b-${it.kind}">${esc(badgeOf(it))}</span>` : ""}${menu && i === 0 ? postMenu(it) : ""}</div>`;
@@ -662,7 +679,7 @@ function partHtml(it, i, full) {     // nội dung một phần của bài
 }
 function actions(it, full) {   // chỉ biểu tượng + số, như Threads
   const canCm = it.kind !== "read" && it.kind !== "task";
-  return `<div class="acts"><button class="act${it.liked ? " liked" : ""}" data-act="like" data-p="${esc(it.path)}" aria-label="${it.liked ? "Bỏ tim" : "Thả tim · " + HEART_LABEL[it.kind]}" title="${HEART_LABEL[it.kind]}">${I.heart(it.liked)}</button>${canCm ? `<button class="act" data-act="open" data-p="${esc(it.path)}" aria-label="Bình luận" title="Bình luận">${I.comment}${it.cm.length ? `<span>${it.cm.length}</span>` : ""}</button>` : ""}${canAI(it) ? `<button class="act" data-act="allai" data-p="${esc(it.path)}" aria-label="Xem thêm bình luận" title="Xem thêm bình luận — các AI cùng bình luận" ${S.aiRun && S.aiRun[it.path.toLowerCase()] ? "disabled" : ""}>${ph("sparkle", 0, 20)}</button>` : ""}</div>`;
+  return `<div class="acts"><button class="act${it.liked ? " liked" : ""}" data-act="like" data-p="${esc(it.path)}" aria-label="${it.liked ? "Bỏ tim" : "Thả tim · " + HEART_LABEL[it.kind]}" title="${HEART_LABEL[it.kind]}">${I.heart(it.liked)}</button>${canCm ? `<button class="act" data-act="open" data-p="${esc(it.path)}" aria-label="Bình luận" title="Bình luận">${I.comment}${it.cm.length ? `<span>${it.cm.length}</span>` : ""}</button>` : ""}${canAI(it) ? `<button class="act" data-act="allai" data-p="${esc(it.path)}" aria-label="Xem thêm bình luận" title="Xem thêm bình luận — các AI cùng bình luận" ${S.aiRun && S.aiRun[it.path.toLowerCase()] ? "disabled" : ""}>${ph("sparkle", 0, 20)}</button>` : ""}<button class="act" data-act="edit" data-p="${esc(it.path)}" aria-label="Sửa bài" title="Sửa bài">${I.edit}</button></div>`;
 }
 function postHtml(it) {
   const last = it.cm[it.cm.length - 1];
@@ -736,7 +753,7 @@ function viewDetail() {
   const chain = it.parts.map((_, i) => `<div class="chain"><div class="cav">${avatar(it.sender)}${i < n - 1 ? '<div class="vline"></div>' : ""}</div><div class="pcol">${head(it, i)}${partHtml(it, i, true)}${i === n - 1 ? actions(it, true) : ""}</div></div>`).join("");
   return topBar(KIND_LABEL[it.kind], true) + `<section class="panel"><div style="padding-bottom:8px">${chain}</div>
     ${canCm ? `<div style="display:flex;justify-content:space-between;padding:10px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;font-weight:600"><span>Bình luận · ${it.cm.length}</span><span style="color:#8a8a8a;font-weight:400">Cũ nhất trước</span></div>
-    ${it.cm.map(c => `<div class="cm">${cmAv(c, "s")}<div class="pcol"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${cmName(c)}</b><span class="time">${esc(whenShort(c.time))}</span></div><div class="md" style="margin-top:2px">${md(c.text)}</div></div></div>`).join("")}${aiPending(it)}
+    ${it.cm.map((c, i) => { const ed = S.cmEdit && S.cmEdit.path === it.path && S.cmEdit.i === i; return `<div class="cm">${cmAv(c, "s")}<div class="pcol"><div style="display:flex;justify-content:space-between;align-items:center;font-size:14px"><b>${cmName(c)}</b><span style="display:flex;align-items:center;gap:2px"><span class="time">${esc(whenShort(c.time))}</span>${ed ? "" : `<button class="cmed" data-act="cmedit" data-p="${esc(it.path)}" data-i="${i}" title="Sửa bình luận" aria-label="Sửa bình luận">${ph("repeat", 0, 15)}</button>`}</span></div>${ed ? `<textarea id="cm-ed" class="cmta" rows="${Math.min(14, Math.max(3, c.text.split("\n").length + 1))}">${esc(c.text)}</textarea><div class="cmbar"><span class="hint">Để trống rồi Lưu = xóa bình luận · Ctrl+Enter để lưu</span><button class="btn-o" data-act="cmcancel">Hủy</button><button class="btn" data-act="cmsave" data-p="${esc(it.path)}" data-i="${i}">Lưu</button></div>` : `<div class="md" style="margin-top:2px">${md(c.text)}</div>`}</div></div>`; }).join("")}${aiPending(it)}
     <div class="reply">${avatar("Andy", "s")}<label class="field" style="flex:1">${it.kind === "mail" ? "Trả lời, FWD hoặc việc cần làm" : it.kind === "note" ? "Viết tiếp ý tưởng" : "Ghi thêm"}<textarea id="cmbox" rows="2" placeholder="Viết bình luận…  (Enter gửi · Shift+Enter xuống dòng)"></textarea></label><button class="btn" data-act="comment" style="margin-top:20px">Gửi</button></div>` : ""}</section>`;
 }
 function readStreak() {
@@ -786,7 +803,7 @@ function sideHtml() {
       <button class="readon" data-act="readon" data-b="${esc(b.name)}">Đọc tiếp</button></div>`;
   };
   return `<div class="sbar">${I.search(18)}<input id="q2" type="search" placeholder="Tìm kiếm" value="${esc(S.view === "search" ? "" : S.q2 || "")}" aria-label="Tìm kiếm"><button class="flt" data-act="nav" data-k="search" aria-label="Tìm nâng cao">${I.filter}</button></div>
-    <div class="sbox"><h2>Việc cần làm</h2><div class="sub">3 việc có chuỗi cao nhất · tích khi xong</div>
+    <div class="sbox tasksbox"><h2>Việc cần làm</h2><div class="sub">3 việc có chuỗi cao nhất · tích khi xong</div>
       ${st.length ? st.map(taskRow).join("") : '<p class="sd" style="color:#8a8a8a;font-size:13px;margin:12px 0">Chưa có việc nào.</p>'}
       <button class="more" data-act="go" data-v="tasks">Hiển thị thêm</button></div>
     <div class="sbox" style="padding-top:10px"><h2 style="font-size:17px">Sách đang đọc</h2>
@@ -1186,6 +1203,9 @@ document.addEventListener("click", async ev => {
       case "open": if (ev.target.closest("a")) return; if (S.view !== "detail") S.prevNav = navKey(); S.prev = S.view === "detail" ? S.prev : S.view; S.detail = S.byPath[p.toLowerCase()]; S.view = "detail"; S.menu = null; render(); window.scrollTo(0, 0); break;
       case "back": S.view = S.view === "detail" ? (S.prev || "feed") : "feed"; S.detail = null; render(); break;
       case "sync": await sync(); break;
+      case "cmedit": S.cmEdit = { path: p, i: +el.dataset.i }; render(); setTimeout(() => { const t = $("#cm-ed"); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }, 0); break;
+      case "cmcancel": S.cmEdit = null; render(); break;
+      case "cmsave": await saveCmEdit(p, +el.dataset.i); break;
       case "like": {
         const it = S.byPath[p.toLowerCase()]; const v = !it.liked; it.liked = v; render();
         try { await modify(it, t => setFm(t, "tim", v)); it.fm.tim = v; } catch (e) { it.liked = !v; render(); throw e; }
@@ -1241,6 +1261,7 @@ document.addEventListener("input", ev => {
   if (ev.target.id === "q2") { S.q = ev.target.value; S.q2 = ""; clearTimeout(S.qt); S.qt = setTimeout(() => { S.view = "search"; S.detail = null; render(); const q = $("#q"); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }, 250); }
 });
 document.addEventListener("keydown", ev => {
+  if (ev.target && ev.target.id === "cm-ed") { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); const b = $('[data-act="cmsave"]'); b && b.click(); } else if (ev.key === "Escape") { S.cmEdit = null; render(); } return; }
   if (ev.target.id === "cmbox" && ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); $('[data-act="comment"]').click(); }
   if (ev.target.closest && ev.target.closest(".mask") && ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); ($('[data-act="post"]') || $('[data-act="aisend"]') || $('[data-act="aisave"]'))?.click(); }
   if (ev.key === "Escape" && (S.compose || S.ai)) { S.compose = null; S.ai = null; $(".mask")?.remove(); }
@@ -1264,6 +1285,26 @@ document.addEventListener("change", async ev => {
 document.addEventListener("visibilitychange", () => { if (!document.hidden && S.synced && Date.now() - S.synced > 20e3) sync(true); });
 setInterval(() => { if (!document.hidden && LS.get("refresh") && root() && !S.compose && !S.ai) sync(true); }, 60e3);
 
+async function saveCmEdit(path, idx) {   // sửa (hoặc xóa nếu để trống) bình luận thứ idx, giữ nguyên phần còn lại của file
+  const txt = ($("#cm-ed") || {}).value; if (txt == null) return; const it = S.byPath[path.toLowerCase()];
+  try {
+    await modify(it, t => {
+      const { raw, body } = splitFm(t), i = body.search(/^## Bình luận\s*$/m); if (i < 0) throw new Error("Không tìm thấy bình luận");
+      const headLine = body.slice(i).match(/^## Bình luận[^\n]*\n?/)[0], parts = body.slice(i + headLine.length).split(/^(?=### )/m);
+      let n = -1;
+      const out = parts.map(pt => {
+        if (!pt.startsWith("### ")) return pt;
+        const nl = pt.indexOf("\n"), head = (nl < 0 ? pt : pt.slice(0, nl)).slice(4).trim(), body2 = nl < 0 ? "" : pt.slice(nl + 1).trim();
+        if (!(head || body2)) return pt; n++;
+        if (n !== idx) return pt;
+        return txt.trim() ? `### ${head}\n${txt.trim()}\n\n` : "";
+      });
+      if (n < idx) throw new Error("Bình luận đã đổi ở nơi khác — hãy đồng bộ lại");
+      return (raw + body.slice(0, i) + headLine + out.join("")).replace(/\s*$/, "\n");
+    });
+    S.cmEdit = null; await refreshOne(path); render(); toast(txt.trim() ? "✓ Đã sửa bình luận" : "✓ Đã xóa bình luận");
+  } catch (e) { toast("Không lưu được: " + (e.message || e.summary), 6000); }
+}
 /* ---------- khởi động ---------- */
 function clearLocal() { ["cursor", "coverfiles", "covers", "avatarP", "avatarRev", "avatarData", "arcbooks", "arcAt", "syncedAt"].forEach(k => LS.set(k, null)); S.covers = {}; S.avatar = null; S.arcBooks = []; }
 function bootFromCache() {
