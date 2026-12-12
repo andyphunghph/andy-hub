@@ -94,6 +94,29 @@ main{width:100%;max-width:640px;min-width:0;display:flex;flex-direction:column;a
 .cmed.danger{color:#b3261e;font-size:12px;font-weight:600}
 .tbl.ctbl td{vertical-align:middle}.tbl.ctbl .acts{text-align:right;white-space:nowrap}.tbl.ctbl .acts>*{display:inline-flex;vertical-align:middle;margin-left:4px}
 .edrow input{width:100%;box-sizing:border-box;border:1px solid var(--line2);border-radius:8px;padding:6px 9px;font:inherit;font-size:14px}.edrow input:focus{outline:none;border-color:var(--ink)}
+.hbrow{padding:14px 22px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.hbst{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;white-space:nowrap;color:#3d2e00;background:#fff3bf;border-radius:99px;padding:3px 10px}
+.hbopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.hbopt{text-align:left;border-radius:12px;padding:8px 10px;min-height:52px;cursor:pointer;border:1px solid #e3e3e3;background:#fff;color:var(--ink);font:inherit}.hbopt:hover{border-color:#bbb}
+.hbopt b{display:block;font-size:15px}.hbopt span{display:block;font-size:12px;margin-top:2px;line-height:1.3;color:#444}
+.seg{display:flex;gap:4px;background:#f3f3f3;border-radius:12px;padding:3px}.seg button{border:0;border-radius:9px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer;background:transparent;color:#6b6b6b}.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.hbstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}.hbstats>div{border:1px solid #ededed;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column}
+.hbstats span{font-size:12px;color:var(--mute)}.hbstats b{font-size:28px;margin-top:4px}.hbstats em{font-style:normal;font-size:14px}.hbstats small{font-size:12px;color:var(--mute)}
+.hbbars{height:170px;display:flex;align-items:flex-end;gap:4px;margin-top:10px;border-bottom:1px solid #e3e3e3;padding-bottom:2px}
+.hbb{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}.hbb span{font-size:11px;color:var(--mute)}.hbb i{width:100%;max-width:34px;border-radius:6px 6px 2px 2px}
+.hbbl{display:flex;gap:4px;margin-top:6px}.hbbl span{flex:1 1 0;text-align:center;font-size:11px;color:#8a8a8a}
+.hbhr{display:grid;grid-template-columns:minmax(0,1fr) 110px 170px 120px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #ededed;font-size:14px;margin-top:4px}.hbhr small{color:var(--mute);font-size:12px}
+.hbsp{display:flex;align-items:flex-end;gap:2px;height:24px}.hbsp i{flex:1 1 0;border-radius:2px}
+.hbgrid-w{overflow-x:auto;margin-top:14px}.hbgrid{display:grid;gap:2px;align-items:center;min-width:560px}
+.hbdn{font-size:9px;color:#8a8a8a;text-align:center}.hbrn{font-size:12px;font-weight:600;line-height:1.25;padding-right:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbc{height:26px;border-radius:5px;border:0;padding:0;font:inherit;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center}.hbc.fut{border:1px dashed #e8e8e8;cursor:default}
+.hbtot{text-align:right;font-size:13px;font-weight:700}.hbdt{text-align:center;font-size:11px;font-weight:600}
+.hblg{display:flex;gap:12px;margin-top:14px;font-size:12px;color:var(--mute);flex-wrap:wrap}.hblg span{display:flex;align-items:center;gap:5px}.hblg i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.hbyear{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:14px}.hbyear>div{display:flex;flex-direction:column;align-items:center;gap:4px}.hbyear span{font-size:11px;color:var(--mute)}.hbyear b{font-size:12px}
+.hbyb{height:70px;width:100%;display:flex;align-items:flex-end}.hbyb i{width:100%;border-radius:6px 6px 2px 2px}
+.hbli{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 22px;border-top:1px solid var(--line)}
+.rnd{width:32px;height:32px;border-radius:50%;border:1px solid #e3e3e3;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}.rnd:disabled{opacity:.35;cursor:default}
+.btn-d.sm{padding:4px 12px;font-size:13px}
 .cmed{border:0;background:none;color:#9a9a9a;cursor:pointer;padding:3px 5px;border-radius:6px;display:flex}.cmed:hover{background:#f2f2f2;color:var(--ink)}
 .cmta{width:100%;box-sizing:border-box;border:1px solid var(--line2);border-radius:12px;padding:8px 12px;font:inherit;font-size:15px;line-height:1.45;margin-top:4px;resize:vertical}.cmta:focus{outline:none;border-color:var(--ink)}
 .cmbar{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:6px}.cmbar .hint{margin-right:auto}.act:disabled{opacity:.4;cursor:default}.act.liked{color:var(--heart)}
@@ -294,7 +317,7 @@ const I = {
 };
 
 /* Phosphor Icons v2.1.1 — MIT License © Phosphor Icons (phosphoricons.com) */
-const PH = {"house":["<path d=\"M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z\"/>","<path d=\"M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z\"/>"],"magnifying-glass":["<path d=\"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z\"/>","<path d=\"M168,112a56,56,0,1,1-56-56A56,56,0,0,1,168,112Zm61.66,117.66a8,8,0,0,1-11.32,0l-50.06-50.07a88,88,0,1,1,11.32-11.31l50.06,50.06A8,8,0,0,1,229.66,229.66ZM112,184a72,72,0,1,0-72-72A72.08,72.08,0,0,0,112,184Z\"/>"],"paper-plane-tilt":["<path d=\"M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z\"/>","<path d=\"M231.4,44.34s0,.1,0,.15l-58.2,191.94a15.88,15.88,0,0,1-14,11.51q-.69.06-1.38.06a15.86,15.86,0,0,1-14.42-9.15L107,164.15a4,4,0,0,1,.77-4.58l57.92-57.92a8,8,0,0,0-11.31-11.31L96.43,148.26a4,4,0,0,1-4.58.77L17.08,112.64a16,16,0,0,1,2.49-29.8l191.94-58.2.15,0A16,16,0,0,1,231.4,44.34Z\"/>"],"bookmark-simple":["<path d=\"M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z\"/>","<path d=\"M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Z\"/>"],"graduation-cap":["<path d=\"M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z\"/>","<path d=\"M176,207.24a119,119,0,0,0,16-7.73V240a8,8,0,0,1-16,0Zm11.76-88.43-56-29.87a8,8,0,0,0-7.52,14.12L171,128l17-9.06Zm64-29.87-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V130.67L171,128l-43,22.93L43.83,106l0,0L25,96,128,41.07,231,96l-18.78,10-.06,0L188,118.94a8,8,0,0,1,4,6.93v73.64a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12Z\"/>"],"book-open":["<path d=\"M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z\"/>","<path d=\"M240,56V200a8,8,0,0,1-8,8H160a24,24,0,0,0-24,23.94,7.9,7.9,0,0,1-5.12,7.55A8,8,0,0,1,120,232a24,24,0,0,0-24-24H24a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8H88a32,32,0,0,1,32,32v87.73a8.17,8.17,0,0,0,7.47,8.25,8,8,0,0,0,8.53-8V80a32,32,0,0,1,32-32h64A8,8,0,0,1,240,56Z\"/>"],"user":["<path d=\"M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z\"/>","<path d=\"M230.93,220a8,8,0,0,1-6.93,4H32a8,8,0,0,1-6.92-12c15.23-26.33,38.7-45.21,66.09-54.16a72,72,0,1,1,73.66,0c27.39,8.95,50.86,27.83,66.09,54.16A8,8,0,0,1,230.93,220Z\"/>"],"chat-circle":["<path d=\"M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z\"/>","<path d=\"M232,128A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Z\"/>"],"chat-circle-dots":["<path d=\"M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z\"/>","<path d=\"M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24ZM84,140a12,12,0,1,1,12-12A12,12,0,0,1,84,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,128,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,172,140Z\"/>"],"heart":["<path d=\"M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z\"/>","<path d=\"M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z\"/>"],"clipboard-text":["<path d=\"M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z\"/>","<path d=\"M200,32H163.74a47.92,47.92,0,0,0-71.48,0H56A16,16,0,0,0,40,48V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm-72,0a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm32,128H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Zm0-32H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Z\"/>"],"plus":["<path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/>","<path d=\"M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM184,136H136v48a8,8,0,0,1-16,0V136H72a8,8,0,0,1,0-16h48V72a8,8,0,0,1,16,0v48h48a8,8,0,0,1,0,16Z\"/>"],"list":["<path d=\"M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z\"/>","<path d=\"M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM192,184H64a8,8,0,0,1,0-16H192a8,8,0,0,1,0,16Zm0-48H64a8,8,0,0,1,0-16H192a8,8,0,0,1,0,16Zm0-48H64a8,8,0,0,1,0-16H192a8,8,0,0,1,0,16Z\"/>"],"funnel-simple":["<path d=\"M200,136a8,8,0,0,1-8,8H64a8,8,0,0,1,0-16H192A8,8,0,0,1,200,136Zm32-56H24a8,8,0,0,0,0,16H232a8,8,0,0,0,0-16Zm-80,96H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16Z\"/>","<path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM144,176H112a8,8,0,0,1,0-16h32a8,8,0,0,1,0,16Zm32-40H80a8,8,0,0,1,0-16h96a8,8,0,0,1,0,16Zm32-40H48a8,8,0,0,1,0-16H208a8,8,0,0,1,0,16Z\"/>"],"dots-three":["<path d=\"M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z\"/>","<path d=\"M224,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V96A16,16,0,0,0,224,80ZM60,140a12,12,0,1,1,12-12A12,12,0,0,1,60,140Zm68,0a12,12,0,1,1,12-12A12,12,0,0,1,128,140Zm68,0a12,12,0,1,1,12-12A12,12,0,0,1,196,140Z\"/>"],"repeat":["<path d=\"M24,128A72.08,72.08,0,0,1,96,56H204.69L194.34,45.66a8,8,0,0,1,11.32-11.32l24,24a8,8,0,0,1,0,11.32l-24,24a8,8,0,0,1-11.32-11.32L204.69,72H96a56.06,56.06,0,0,0-56,56,8,8,0,0,1-16,0Zm200-8a8,8,0,0,0-8,8,56.06,56.06,0,0,1-56,56H51.31l10.35-10.34a8,8,0,0,0-11.32-11.32l-24,24a8,8,0,0,0,0,11.32l24,24a8,8,0,0,0,11.32-11.32L51.31,200H160a72.08,72.08,0,0,0,72-72A8,8,0,0,0,224,120Z\"/>","<path d=\"M24,128A72.08,72.08,0,0,1,96,56h96V40a8,8,0,0,1,13.66-5.66l24,24a8,8,0,0,1,0,11.32l-24,24A8,8,0,0,1,192,88V72H96a56.06,56.06,0,0,0-56,56,8,8,0,0,1-16,0Zm200-8a8,8,0,0,0-8,8,56.06,56.06,0,0,1-56,56H64V168a8,8,0,0,0-13.66-5.66l-24,24a8,8,0,0,0,0,11.32l24,24A8,8,0,0,0,64,216V200h96a72.08,72.08,0,0,0,72-72A8,8,0,0,0,224,120Z\"/>"],"sparkle":["<path d=\"M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z\"/>","<path d=\"M208,144a15.78,15.78,0,0,1-10.42,14.94L146,178l-19,51.62a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88L78,110l19-51.62a15.92,15.92,0,0,1,29.88,0L146,110l51.62,19A15.78,15.78,0,0,1,208,144ZM152,48h16V64a8,8,0,0,0,16,0V48h16a8,8,0,0,0,0-16H184V16a8,8,0,0,0-16,0V32H152a8,8,0,0,0,0,16Zm88,32h-8V72a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0V96h8a8,8,0,0,0,0-16Z\"/>"],"arrow-left":["<path d=\"M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z\"/>","<path d=\"M224,128a8,8,0,0,1-8,8H120v64a8,8,0,0,1-13.66,5.66l-72-72a8,8,0,0,1,0-11.32l72-72A8,8,0,0,1,120,56v64h96A8,8,0,0,1,224,128Z\"/>"],"lock-simple":["<path d=\"M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z\"/>","<path d=\"M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96Z\"/>"],"robot":["<path d=\"M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z\"/>","<path d=\"M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48ZM172,96a12,12,0,1,1-12,12A12,12,0,0,1,172,96ZM96,184H80a16,16,0,0,1,0-32H96ZM84,120a12,12,0,1,1,12-12A12,12,0,0,1,84,120Zm60,64H112V152h32Zm32,0H160V152h16a16,16,0,0,1,0,32Z\"/>"],"x":["<path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>","<path d=\"M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM181.66,170.34a8,8,0,0,1-11.32,11.32L128,139.31,85.66,181.66a8,8,0,0,1-11.32-11.32L116.69,128,74.34,85.66A8,8,0,0,1,85.66,74.34L128,116.69l42.34-42.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>"]};
+const PH = {"fire":["<path d=\"M183.89,153.34a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68ZM216,144a88,88,0,0,1-176,0c0-27.92,11-56.47,32.66-84.85a8,8,0,0,1,11.93-.89l24.12,23.41,22-60.41a8,8,0,0,1,12.63-3.41C165.21,36,216,84.55,216,144Zm-16,0c0-46.09-35.79-85.92-58.21-106.33L119.52,98.74a8,8,0,0,1-13.09,3L80.06,76.16C64.09,99.21,56,122,56,144a72,72,0,0,0,144,0Z\"/>", "<path d=\"M143.38,17.85a8,8,0,0,0-12.63,3.41l-22,60.41L84.59,58.26a8,8,0,0,0-11.93.89C51,87.53,40,116.08,40,144a88,88,0,0,0,176,0C216,84.55,165.21,36,143.38,17.85Zm40.51,135.49a57.6,57.6,0,0,1-46.56,46.55A7.65,7.65,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68Z\"/>"],"caret-left":["<path d=\"M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z\"/>", "<path d=\"M168,48V208a8,8,0,0,1-13.66,5.66l-80-80a8,8,0,0,1,0-11.32l80-80A8,8,0,0,1,168,48Z\"/>"],"caret-right":["<path d=\"M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z\"/>", "<path d=\"M181.66,133.66l-80,80A8,8,0,0,1,88,208V48a8,8,0,0,1,13.66-5.66l80,80A8,8,0,0,1,181.66,133.66Z\"/>"],"house":["<path d=\"M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z\"/>","<path d=\"M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z\"/>"],"magnifying-glass":["<path d=\"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z\"/>","<path d=\"M168,112a56,56,0,1,1-56-56A56,56,0,0,1,168,112Zm61.66,117.66a8,8,0,0,1-11.32,0l-50.06-50.07a88,88,0,1,1,11.32-11.31l50.06,50.06A8,8,0,0,1,229.66,229.66ZM112,184a72,72,0,1,0-72-72A72.08,72.08,0,0,0,112,184Z\"/>"],"paper-plane-tilt":["<path d=\"M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z\"/>","<path d=\"M231.4,44.34s0,.1,0,.15l-58.2,191.94a15.88,15.88,0,0,1-14,11.51q-.69.06-1.38.06a15.86,15.86,0,0,1-14.42-9.15L107,164.15a4,4,0,0,1,.77-4.58l57.92-57.92a8,8,0,0,0-11.31-11.31L96.43,148.26a4,4,0,0,1-4.58.77L17.08,112.64a16,16,0,0,1,2.49-29.8l191.94-58.2.15,0A16,16,0,0,1,231.4,44.34Z\"/>"],"bookmark-simple":["<path d=\"M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z\"/>","<path d=\"M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Z\"/>"],"graduation-cap":["<path d=\"M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z\"/>","<path d=\"M176,207.24a119,119,0,0,0,16-7.73V240a8,8,0,0,1-16,0Zm11.76-88.43-56-29.87a8,8,0,0,0-7.52,14.12L171,128l17-9.06Zm64-29.87-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V130.67L171,128l-43,22.93L43.83,106l0,0L25,96,128,41.07,231,96l-18.78,10-.06,0L188,118.94a8,8,0,0,1,4,6.93v73.64a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12Z\"/>"],"book-open":["<path d=\"M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z\"/>","<path d=\"M240,56V200a8,8,0,0,1-8,8H160a24,24,0,0,0-24,23.94,7.9,7.9,0,0,1-5.12,7.55A8,8,0,0,1,120,232a24,24,0,0,0-24-24H24a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8H88a32,32,0,0,1,32,32v87.73a8.17,8.17,0,0,0,7.47,8.25,8,8,0,0,0,8.53-8V80a32,32,0,0,1,32-32h64A8,8,0,0,1,240,56Z\"/>"],"user":["<path d=\"M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z\"/>","<path d=\"M230.93,220a8,8,0,0,1-6.93,4H32a8,8,0,0,1-6.92-12c15.23-26.33,38.7-45.21,66.09-54.16a72,72,0,1,1,73.66,0c27.39,8.95,50.86,27.83,66.09,54.16A8,8,0,0,1,230.93,220Z\"/>"],"chat-circle":["<path d=\"M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z\"/>","<path d=\"M232,128A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Z\"/>"],"chat-circle-dots":["<path d=\"M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z\"/>","<path d=\"M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24ZM84,140a12,12,0,1,1,12-12A12,12,0,0,1,84,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,128,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,172,140Z\"/>"],"heart":["<path d=\"M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z\"/>","<path d=\"M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z\"/>"],"clipboard-text":["<path d=\"M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z\"/>","<path d=\"M200,32H163.74a47.92,47.92,0,0,0-71.48,0H56A16,16,0,0,0,40,48V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm-72,0a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm32,128H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Zm0-32H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Z\"/>"],"plus":["<path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/>","<path d=\"M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM184,136H136v48a8,8,0,0,1-16,0V136H72a8,8,0,0,1,0-16h48V72a8,8,0,0,1,16,0v48h48a8,8,0,0,1,0,16Z\"/>"],"list":["<path d=\"M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z\"/>","<path d=\"M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM192,184H64a8,8,0,0,1,0-16H192a8,8,0,0,1,0,16Zm0-48H64a8,8,0,0,1,0-16H192a8,8,0,0,1,0,16Zm0-48H64a8,8,0,0,1,0-16H192a8,8,0,0,1,0,16Z\"/>"],"funnel-simple":["<path d=\"M200,136a8,8,0,0,1-8,8H64a8,8,0,0,1,0-16H192A8,8,0,0,1,200,136Zm32-56H24a8,8,0,0,0,0,16H232a8,8,0,0,0,0-16Zm-80,96H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16Z\"/>","<path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM144,176H112a8,8,0,0,1,0-16h32a8,8,0,0,1,0,16Zm32-40H80a8,8,0,0,1,0-16h96a8,8,0,0,1,0,16Zm32-40H48a8,8,0,0,1,0-16H208a8,8,0,0,1,0,16Z\"/>"],"dots-three":["<path d=\"M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z\"/>","<path d=\"M224,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V96A16,16,0,0,0,224,80ZM60,140a12,12,0,1,1,12-12A12,12,0,0,1,60,140Zm68,0a12,12,0,1,1,12-12A12,12,0,0,1,128,140Zm68,0a12,12,0,1,1,12-12A12,12,0,0,1,196,140Z\"/>"],"repeat":["<path d=\"M24,128A72.08,72.08,0,0,1,96,56H204.69L194.34,45.66a8,8,0,0,1,11.32-11.32l24,24a8,8,0,0,1,0,11.32l-24,24a8,8,0,0,1-11.32-11.32L204.69,72H96a56.06,56.06,0,0,0-56,56,8,8,0,0,1-16,0Zm200-8a8,8,0,0,0-8,8,56.06,56.06,0,0,1-56,56H51.31l10.35-10.34a8,8,0,0,0-11.32-11.32l-24,24a8,8,0,0,0,0,11.32l24,24a8,8,0,0,0,11.32-11.32L51.31,200H160a72.08,72.08,0,0,0,72-72A8,8,0,0,0,224,120Z\"/>","<path d=\"M24,128A72.08,72.08,0,0,1,96,56h96V40a8,8,0,0,1,13.66-5.66l24,24a8,8,0,0,1,0,11.32l-24,24A8,8,0,0,1,192,88V72H96a56.06,56.06,0,0,0-56,56,8,8,0,0,1-16,0Zm200-8a8,8,0,0,0-8,8,56.06,56.06,0,0,1-56,56H64V168a8,8,0,0,0-13.66-5.66l-24,24a8,8,0,0,0,0,11.32l24,24A8,8,0,0,0,64,216V200h96a72.08,72.08,0,0,0,72-72A8,8,0,0,0,224,120Z\"/>"],"sparkle":["<path d=\"M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z\"/>","<path d=\"M208,144a15.78,15.78,0,0,1-10.42,14.94L146,178l-19,51.62a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88L78,110l19-51.62a15.92,15.92,0,0,1,29.88,0L146,110l51.62,19A15.78,15.78,0,0,1,208,144ZM152,48h16V64a8,8,0,0,0,16,0V48h16a8,8,0,0,0,0-16H184V16a8,8,0,0,0-16,0V32H152a8,8,0,0,0,0,16Zm88,32h-8V72a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0V96h8a8,8,0,0,0,0-16Z\"/>"],"arrow-left":["<path d=\"M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z\"/>","<path d=\"M224,128a8,8,0,0,1-8,8H120v64a8,8,0,0,1-13.66,5.66l-72-72a8,8,0,0,1,0-11.32l72-72A8,8,0,0,1,120,56v64h96A8,8,0,0,1,224,128Z\"/>"],"lock-simple":["<path d=\"M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z\"/>","<path d=\"M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96Z\"/>"],"robot":["<path d=\"M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z\"/>","<path d=\"M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48ZM172,96a12,12,0,1,1-12,12A12,12,0,0,1,172,96ZM96,184H80a16,16,0,0,1,0-32H96ZM84,120a12,12,0,1,1,12-12A12,12,0,0,1,84,120Zm60,64H112V152h32Zm32,0H160V152h16a16,16,0,0,1,0,32Z\"/>"],"x":["<path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>","<path d=\"M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM181.66,170.34a8,8,0,0,1-11.32,11.32L128,139.31,85.66,181.66a8,8,0,0,1-11.32-11.32L116.69,128,74.34,85.66A8,8,0,0,1,85.66,74.34L128,116.69l42.34-42.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>"]};
 
 const ph = (n, f, sz = 20) => `<svg width="${sz}" height="${sz}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${PH[n][f ? 1 : 0]}</svg>`;
 Object.assign(I, {
@@ -509,13 +532,13 @@ function buildItem(kind, e, text) {
 }
 async function pool(tasks, n = 6) { const res = []; let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < tasks.length) { const k = i++; res[k] = await tasks[k](); } })); return res; }
 function index(items) {
-  S.items = items.filter(x => !(x.kind === "read" && !(x.fm.trang || x.fm.phut || x.fm["ghi-nho"] || x.fm["cau-noi"]))).sort((a, b) => b.t.localeCompare(a.t));
+  S.items = items.filter(x => !(x.kind === "read" && !(x.fm.trang || x.fm.chuong || x.fm["ghi-chep"] || x.fm.phut || x.fm["ghi-nho"] || x.fm["cau-noi"] || x.fm["kien-thuc"]))).sort((a, b) => b.t.localeCompare(a.t));
   S.byPath = Object.fromEntries(items.map(x => [x.path.toLowerCase(), x]));
 }
 async function sync(quiet) {   // đồng bộ kiểu "delta": chỉ hỏi Dropbox những gì đã đổi kể từ lần trước
   if (S.loading) return; S.loading = true; S.error = ""; if (!quiet) render(); else renderTop();
   try {
-    const base = abs("00 Andy").toLowerCase(), coverDir = abs(COVER_DIR).toLowerCase(), contactsP = abs(CONTACTS).toLowerCase(), tplDir = abs(TPL_DIR).toLowerCase();
+    const base = abs("00 Andy").toLowerCase(), coverDir = abs(COVER_DIR).toLowerCase(), contactsP = abs(CONTACTS).toLowerCase(), tplDir = abs(TPL_DIR).toLowerCase(), hbDir = abs(HABIT_DIR).toLowerCase();
     let cur = LS.get("cursor"), j = null, reset = false;
     if (cur) { try { j = await rpc("files/list_folder/continue", { cursor: cur }); } catch (e) { if (e.status === 409) cur = null; else throw e; } }
     if (!cur) { reset = true; j = await rpc("files/list_folder", { path: abs("00 Andy"), recursive: true, limit: 2000 }); }
@@ -535,11 +558,11 @@ async function sync(quiet) {   // đồng bộ kiểu "delta": chỉ hỏi Dropb
         const meta = { kind, path: e.path_display, name: e.name, mod: e.server_modified };
         if (cache[k] && cache[k].rev === e.rev && cache[k].text != null) Object.assign(cache[k], meta); else todo.push([k, e, meta]);
       } else if (k === contactsP) contactsE = e;
-      else if (parent === tplDir && /\.md$/i.test(e.name)) { if (!(cache[k] && cache[k].rev === e.rev && cache[k].text != null)) todo.push([k, e, { path: e.path_display, name: e.name, mod: e.server_modified }]); else Object.assign(cache[k], { path: e.path_display, name: e.name, mod: e.server_modified }); }
+      else if ((parent === tplDir || parent === hbDir) && /\.md$/i.test(e.name)) { if (!(cache[k] && cache[k].rev === e.rev && cache[k].text != null)) todo.push([k, e, { path: e.path_display, name: e.name, mod: e.server_modified }]); else Object.assign(cache[k], { path: e.path_display, name: e.name, mod: e.server_modified }); }
       else if (parent === base && /^avatar\.(jpe?g|png|webp|gif)$/i.test(e.name)) { LS.set("avatarP", k); if (LS.get("avatarRev") !== e.rev) { LS.set("avatarRev", e.rev); S.avatarStale = e.path_display; } }
       else if (parent === coverDir) { const n = norm(e.name.replace(/\.[^.]+$/, "")); if (!coverFiles[n] || coverFiles[n].rev !== e.rev) coversChanged = true; coverFiles[n] = { p: k, path: e.path_display, rev: e.rev }; }
     }
-    if (reset) for (const c in cache) if ((cache[c].kind || c.startsWith(tplDir + "/")) && !seen.has(c)) delete cache[c];
+    if (reset) for (const c in cache) if ((cache[c].kind || c.startsWith(tplDir + "/") || c.startsWith(hbDir + "/")) && !seen.has(c)) delete cache[c];
     await pool(todo.map(([k, e, meta]) => async () => { try { cache[k] = { rev: e.rev, text: (await download(e.path_display)).text, ...meta }; } catch (er) { console.warn(er); } }));
     if (contactsE && (!cache[contactsP] || cache[contactsP].rev !== contactsE.rev)) { try { cache[contactsP] = { rev: contactsE.rev, text: (await download(contactsE.path_display)).text }; } catch {} }
     if (cache[contactsP]) S.contacts = parseContacts(cache[contactsP].text);
@@ -627,11 +650,17 @@ function carryOver() {   // việc chưa xong của ngày gần nhất trước 
 }
 
 /* ---------- Sách đang đọc ---------- */
+const READ_KEYS = ["sach", "tong-trang", "trang", "chuong", "ghi-chep"], READ_OLD = ["phut", "ghi-nho", "cau-noi", "kien-thuc", "suy-nghi", "cau-hoi"];
+function readNotes(f) {   // ghi chép gộp; bài cũ (5 ô riêng) được ghép lại
+  if (f["ghi-chep"]) return String(f["ghi-chep"]).trim();
+  return [f["ghi-nho"], f["cau-noi"] ? `“${f["cau-noi"]}”` : "", f["kien-thuc"], f["suy-nghi"], f["cau-hoi"]].map(x => clean(x)).filter(Boolean).join("\n\n");
+}
+function readVal(k, v) { v = v ?? ""; if (k === "tong-trang" || k === "trang") return v === "" ? "" : +v; return k === "ghi-chep" ? String(v).replace(/\r/g, "").trim() : clean(v); }
 function readingBooks() {
   const by = new Map();
   for (const it of S.items.filter(x => x.kind === "read" && x.book)) {
-    const k = norm(it.book), b = by.get(k) || { name: it.book, last: "", at: 0, tot: 0, note: "" };
-    if (it.day > b.last) { b.last = it.day; b.note = it.fm["ghi-nho"] || it.fm["cau-noi"] || b.note; if (+it.fm["tong-trang"]) b.tot = +it.fm["tong-trang"]; }
+    const k = norm(it.book), b = by.get(k) || { name: it.book, last: "", at: 0, tot: 0, note: "", ch: "" };
+    if (it.day > b.last) { b.last = it.day; b.ch = clean(it.fm.chuong) || b.ch; if (+it.fm["tong-trang"]) b.tot = +it.fm["tong-trang"]; }
     b.at = Math.max(b.at, +it.fm.trang || 0); if (!b.tot && +it.fm["tong-trang"]) b.tot = +it.fm["tong-trang"];
     by.set(k, b);
   }
@@ -670,12 +699,10 @@ function head(it, i = 0, menu = true) {
   return `<div class="ph"><span class="who">${esc(it.sender)}</span>${it.folder ? `<span class="sep">›</span><span class="fold">${esc(it.folder)}</span>` : ""}<span class="time" title="${esc(it.t)}">${esc(whenShort(it.t, it.showTime))}</span>${i === 0 ? `<span class="badge b-${it.kind}">${esc(badgeOf(it))}</span>` : ""}${menu && i === 0 ? postMenu(it) : ""}</div>`;
 }
 function readHtml(it, full) {
-  const f = it.fm, tot = +f["tong-trang"] || 0, at = +f.trang || 0, pct = tot ? Math.min(100, Math.round(at / tot * 100)) : (+f["tien-do"] || 0);
-  let h = `<div class="meta">${f.phut ? `<span><b style="color:#0f0f0f">${esc(f.phut)}</b> phút</span>` : ""}${at ? `<span>đến trang <b style="color:#0f0f0f">${esc(at)}</b>${tot ? "/" + esc(tot) : ""}</span>` : ""}</div>`;
+  const f = it.fm, tot = +f["tong-trang"] || 0, at = +f.trang || 0, pct = tot ? Math.min(100, Math.round(at / tot * 100)) : (+f["tien-do"] || 0), notes = readNotes(f);
+  let h = `<div class="meta">${f.chuong ? `<span>Đang đọc <b style="color:#0f0f0f">${esc(f.chuong)}</b></span>` : ""}${at ? `<span>đến trang <b style="color:#0f0f0f">${esc(at)}</b>${tot ? "/" + esc(tot) : ""}</span>` : ""}</div>`;
   if (pct) h += `<div class="bar"><div style="width:${pct}%"></div></div>`;
-  if (f["ghi-nho"]) h += `<div class="md"><p>${inline(f["ghi-nho"])}</p></div>`;
-  if (f["cau-noi"]) h += `<div class="md"><blockquote>“${inline(f["cau-noi"])}”</blockquote></div>`;
-  if (full) for (const [k, l] of [["kien-thuc", "Kiến thức quan trọng"], ["suy-nghi", "Điều khiến tôi suy nghĩ"], ["cau-hoi", "Câu hỏi trong đầu tôi"]]) if (f[k]) h += `<div class="md"><h4>${l}</h4><p>${inline(f[k])}</p></div>`;
+  if (notes) h += `<div class="md">${md(notes)}</div>`;
   return h;
 }
 function tasksHtml(it) {
@@ -775,39 +802,187 @@ function viewDetail() {
     ${it.cm.map((c, i) => { const ed = S.cmEdit && S.cmEdit.path === it.path && S.cmEdit.i === i; return `<div class="cm">${cmAv(c, "s")}<div class="pcol"><div style="display:flex;justify-content:space-between;align-items:center;font-size:14px"><b>${cmName(c)}</b><span style="display:flex;align-items:center;gap:2px"><span class="time">${esc(whenShort(c.time))}</span>${ed ? "" : `<button class="cmed" data-act="cmedit" data-p="${esc(it.path)}" data-i="${i}" title="Sửa bình luận" aria-label="Sửa bình luận">${ph("repeat", 0, 15)}</button>`}</span></div>${ed ? `<textarea id="cm-ed" class="cmta" rows="${Math.min(14, Math.max(3, c.text.split("\n").length + 1))}">${esc(c.text)}</textarea><div class="cmbar"><span class="hint">Để trống rồi Lưu = xóa bình luận · Ctrl+Enter để lưu</span><button class="btn-o" data-act="cmcancel">Hủy</button><button class="btn" data-act="cmsave" data-p="${esc(it.path)}" data-i="${i}">Lưu</button></div>` : `<div class="md" style="margin-top:2px">${md(c.text)}</div>`}</div></div>`; }).join("")}${aiPending(it)}
     <div class="reply">${avatar("Andy", "s")}<label class="field" style="flex:1">${it.kind === "mail" ? "Trả lời, FWD hoặc việc cần làm" : it.kind === "note" ? "Viết tiếp ý tưởng" : "Ghi thêm"}<textarea id="cmbox" rows="2" placeholder="Viết bình luận…  (Enter gửi · Shift+Enter xuống dòng)"></textarea></label><button class="btn" data-act="comment" style="margin-top:20px">Gửi</button></div>` : ""}</section>`;
 }
-function readStreak() {
-  const days = new Set(S.items.filter(x => x.kind === "read").map(x => x.day));
-  let n = 0, d = days.has(today()) ? today() : addDays(today(), -1);
-  while (days.has(d)) { n++; d = addDays(d, -1); } return n;
+/* ---------- Thói quen: điểm 0–3 mỗi ngày, chuỗi, bảng tháng, cả năm ---------- */
+const HABIT_DIR = "00 Andy/Thói quen", HABIT_LIST = HABIT_DIR + "/Danh sách.md", HB_MAX = 3;
+const HB_COLORS = ["#f1f1f1", "#fff0b0", "#ffd23f", "#c98f00"];
+function hbParseList(t) {
+  const out = []; const body = splitFm(t || "").body;
+  for (const sec of body.split(/^## /m).slice(1)) {
+    const lines = sec.split(/\r?\n/), name = clean(lines[0]); if (!name) continue;
+    const get = k => { const l = lines.find(x => new RegExp("^\\s*-\\s*" + k + "\\s*:", "i").test(x)); return l ? clean(l.replace(/^[^:]*:/, "")) : ""; };
+    out.push({ id: get("Mã") || "h" + (out.length + 1), name, goal: get("Mục tiêu"), levels: [get("Mức 1"), get("Mức 2"), get("Mức 3")], start: get("Bắt đầu"), active: !/ngừng/i.test(get("Trạng thái")) });
+  }
+  return out;
+}
+const hbListText = list => `---\nloai: thoi-quen\n---\n# Thói quen cần thay đổi\n\n> Mỗi thói quen có 3 mức: làm được mức nào trước khi thói quen cũ xảy ra thì được bấy nhiêu điểm. Điểm hằng ngày nằm trong các file theo tháng (vd 2026-12.md).\n\n` +
+  list.map(h => `## ${clean(h.name)}\n- Mã: ${h.id}\n- Mục tiêu: ${clean(h.goal)}\n- Mức 1: ${clean(h.levels[0])}\n- Mức 2: ${clean(h.levels[1])}\n- Mức 3: ${clean(h.levels[2])}\n- Bắt đầu: ${h.start || today()}\n- Trạng thái: ${h.active ? "đang theo dõi" : "ngừng"}\n`).join("\n");
+function hbParseMonth(t, ym) {   // bảng Markdown: | Ngày | Tên (h1) | … | Tổng |
+  const sc = {}, rows = String(t || "").split(/\r?\n/).filter(l => /^\s*\|/.test(l)); if (!rows.length) return sc;
+  const cells = l => l.trim().replace(/^\||\|$/g, "").split("|").map(x => x.trim());
+  const ids = cells(rows[0]).map(h => (h.match(/\((h\d+)\)\s*$/) || [])[1] || null);
+  for (const r of rows.slice(1)) {
+    const c = cells(r), d = parseInt(c[0], 10); if (!d || d > 31) continue;
+    const key = `${ym}-${String(d).padStart(2, "0")}`;
+    ids.forEach((id, i) => { if (!id) return; const v = parseInt(c[i], 10); if (v >= 0 && v <= 3) (sc[key] ||= {})[id] = v; });
+  }
+  return sc;
+}
+function hbMonthText(ym, scores, list) {
+  const days = Object.keys(scores).filter(k => k.startsWith(ym + "-")).sort();
+  const used = new Set(); days.forEach(d => Object.keys(scores[d]).forEach(id => used.add(id)));
+  const cols = list.filter(h => used.has(h.id) || h.active); [...used].filter(id => !cols.some(h => h.id === id)).forEach(id => cols.push({ id, name: id }));
+  const [y, m] = ym.split("-");
+  let t = `---\nloai: thoi-quen-thang\nthang: ${ym}\n---\n# Điểm thói quen tháng ${+m}/${y}\n\n| Ngày | ${cols.map(h => `${clean(h.name).replace(/\|/g, "/")} (${h.id})`).join(" | ")} | Tổng |\n|---|${cols.map(() => "---|").join("")}---|\n`;
+  for (const d of days) { const s = scores[d], tot = cols.reduce((a, h) => a + (s[h.id] || 0), 0); t += `| ${d.slice(8)} | ${cols.map(h => s[h.id] ?? "").join(" | ")} | ${tot} |\n`; }
+  const all = days.reduce((a, d) => a + cols.reduce((b, h) => b + (scores[d][h.id] || 0), 0), 0);
+  return t + `\n**Tổng tháng: ${all} điểm**\n`;
+}
+function hbData() {
+  const dir = abs(HABIT_DIR).toLowerCase() + "/", lp = abs(HABIT_LIST).toLowerCase(), scores = {};
+  const list = cache[lp] ? hbParseList(cache[lp].text) : [];
+  for (const k in cache) { const m = k.slice(dir.length).match(/^(\d{4}-\d{2})\.md$/); if (k.startsWith(dir) && m && cache[k].text != null) Object.assign(scores, hbParseMonth(cache[k].text, m[1])); }
+  return { list, scores };
+}
+const hbDayTotal = (s, d) => Object.values(s[d] || {}).reduce((a, b) => a + b, 0);
+function hbStreak(ok, upto = today()) { let n = 0, d = ok(upto) ? upto : addDays(upto, -1); while (ok(d)) { n++; d = addDays(d, -1); } return n; }
+function hbBest(ok, from) { let best = 0, cur = 0, d = from; const end = today(); for (let i = 0; i < 4000 && d <= end; i++, d = addDays(d, 1)) { if (ok(d)) { cur++; best = Math.max(best, cur); } else cur = 0; } return best; }
+let hbQueue = Promise.resolve();
+function hbWrite(path, fn) {   // ghi lần lượt; luôn đọc bản mới nhất trên Dropbox trước khi ghi
+  hbQueue = hbQueue.then(async () => {
+    let cur; try { cur = await download(path); } catch (e) { if (e.status === 409) cur = { text: "", rev: null }; else throw e; }
+    const next = fn(cur.text), m = await upload(path, next, cur.rev);
+    cache[m.path_lower] = { rev: m.rev, text: next, path: m.path_display, name: m.name, mod: m.server_modified }; saveCache();
+  }).catch(e => { toast("Không lưu được điểm: " + (e.summary || e.message), 6000); });
+  return hbQueue;
+}
+function hbSet(date, id, v) {
+  const ym = date.slice(0, 7), path = abs(`${HABIT_DIR}/${ym}.md`), k = path.toLowerCase(), { list } = hbData();
+  const apply = text => { const sc = hbParseMonth(text, ym); (sc[date] ||= {})[id] = v; return hbMonthText(ym, sc, list); };
+  cache[k] = { ...(cache[k] || {}), text: apply(cache[k] ? cache[k].text : "") }; render();   // hiện ngay, ghi sau
+  return hbWrite(path, apply);
 }
 function viewProfile() {
-  const name = LS.get("pname") || "Andy", full = LS.get("pfull") || "", bio = LS.get("pbio") ?? "Sống có chủ đích — làm ít việc hơn nhưng làm tốt hơn.";
-  const lists = { posts: S.items.filter(x => x.kind !== "mail"), liked: S.items.filter(x => x.liked), lesson: S.items.filter(x => x.kind === "lesson"), read: S.items.filter(x => x.kind === "read") };
-  const best = taskStats()[0];
-  return topBar("Trang cá nhân") + `<section class="panel">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:26px 26px 10px;flex-wrap:wrap">
-      <div style="flex:1;min-width:220px"><div style="font-size:26px;font-weight:700">${esc(name)}</div>
-        <div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:14px;color:#555;flex-wrap:wrap">${full ? `<span>${esc(full)}</span>` : ""}<span style="display:flex;align-items:center;gap:4px;font-size:12px;background:#f1f1f1;border-radius:99px;padding:2px 9px">${I.lock}Chỉ mình tôi</span></div>
-        <p style="margin:14px 0 0;line-height:1.5">${esc(bio)}</p>
-        <button class="chip" data-act="editprofile" style="margin-top:12px">Sửa hồ sơ</button></div>
-      <div style="display:flex;flex-direction:column;align-items:center;gap:10px"><div class="bigav">${S.avatar ? `<img src="${esc(S.avatar)}" alt="Ảnh đại diện">` : esc(name[0] || "A")}</div>
-        <label class="btn-o" style="cursor:pointer">Đổi ảnh đại diện<input id="avfile" type="file" accept="image/*" style="display:none"></label></div>
+  const name = LS.get("pname") || "Andy", bio = LS.get("pbio") ?? "Sống có chủ đích — làm ít việc hơn nhưng làm tốt hơn.";
+  const { list, scores } = hbData(), act = list.filter(h => h.active), td = today(), ym = S.hbMonth || td.slice(0, 7), y = td.slice(0, 4);
+  const val = (d, id) => (scores[d] || {})[id];
+  const hStreak = h => hbStreak(d => (val(d, h.id) || 0) >= 1), allOk = d => hbDayTotal(scores, d) >= 1;
+  const first = Object.keys(scores).sort()[0] || td;
+  const yearTotal = Object.keys(scores).filter(d => d.startsWith(y)).reduce((a, d) => a + hbDayTotal(scores, d), 0);
+  const mDays = Object.keys(scores).filter(d => d.startsWith(td.slice(0, 7))), monthTotal = mDays.reduce((a, d) => a + hbDayTotal(scores, d), 0);
+  const fullDays = Object.keys(scores).filter(d => d.startsWith(y) && act.length && act.every(h => val(d, h.id) === 3)).length;
+  const elapsed = +td.slice(8), maxN = Math.max(1, act.length) * 3, maxAllowed = HB_MAX + (act.some(h => hStreak(h) >= 30) ? 1 : 0);
+  const todayTot = act.reduce((a, h) => a + (val(td, h.id) || 0), 0);
+  // biểu đồ
+  const range = S.hbRange || "month"; let bars = [], bmax = maxN, btitle;
+  if (range === "week") { btitle = "Điểm 7 ngày gần nhất"; for (let i = 6; i >= 0; i--) { const d = addDays(td, -i); bars.push({ v: hbDayTotal(scores, d), l: `${+d.slice(8)}/${+d.slice(5, 7)}` }); } }
+  else if (range === "month") { btitle = `Điểm mỗi ngày · tháng ${+td.slice(5, 7)}`; for (let i = 1; i <= elapsed; i++) { const d = `${td.slice(0, 7)}-${String(i).padStart(2, "0")}`; bars.push({ v: hbDayTotal(scores, d), l: String(i) }); } }
+  else { btitle = `Điểm mỗi tháng · ${y}`; for (let i = 1; i <= 12; i++) { const p = `${y}-${String(i).padStart(2, "0")}`; bars.push({ v: Object.keys(scores).filter(d => d.startsWith(p)).reduce((a, d) => a + hbDayTotal(scores, d), 0), l: "T" + i }); } bmax = Math.max(1, ...bars.map(b => b.v)); }
+  const barsHtml = `<div class="hbbars">${bars.map(b => `<div class="hbb"><span>${b.v || ""}</span><i style="height:${Math.max(3, Math.round(b.v / bmax * 130))}px;background:${b.v ? "#0f0f0f" : "#ededed"}"></i></div>`).join("")}</div><div class="hbbl">${bars.map(b => `<span>${b.l}</span>`).join("")}</div>`;
+  // bảng tháng
+  const [yy, mm] = ym.split("-").map(Number), nd = new Date(yy, mm, 0).getDate(), rows = list.filter(h => h.active || Object.keys(scores).some(d => d.startsWith(ym) && val(d, h.id) != null));
+  const dkey = i => `${ym}-${String(i).padStart(2, "0")}`;
+  const grid = rows.length ? `<div class="hbgrid-w"><div class="hbgrid" style="grid-template-columns:104px repeat(${nd}, minmax(12px, 1fr)) 34px">
+      <span></span>${Array.from({ length: nd }, (_, i) => `<span class="hbdn">${i + 1}</span>`).join("")}<span class="hbdn" style="text-align:right;color:var(--ink);font-weight:600">Tổng</span>
+      ${rows.map(h => { let tot = 0; return `<span class="hbrn" title="${esc(h.name)}">${esc(h.name)}</span>${Array.from({ length: nd }, (_, i) => { const d = dkey(i + 1), v = val(d, h.id); if (d > td) return `<span class="hbc fut"></span>`; tot += v || 0; return `<button class="hbc" data-act="hbcell" data-d="${d}" data-id="${h.id}" style="background:${v == null ? "#fff" : HB_COLORS[v]};color:${v === 3 ? "#fff" : v ? "#3d2e00" : "#9a9a9a"};${v == null ? "border:1px solid #ececec;" : ""}${d === td ? "outline:2px solid #0f0f0f;outline-offset:-2px;" : ""}" title="${+d.slice(8)}/${mm}: ${v ?? "chưa ghi"} — bấm để đổi">${v ?? ""}</button>`; }).join("")}<span class="hbtot">${tot}</span>`; }).join("")}
+      <span class="hbrn" style="color:var(--mute);font-weight:400">Cộng mỗi ngày</span>${Array.from({ length: nd }, (_, i) => { const d = dkey(i + 1); return `<span class="hbdt">${d > td || !scores[d] ? "" : hbDayTotal(scores, d)}</span>`; }).join("")}<span class="hbtot">${Object.keys(scores).filter(d => d.startsWith(ym)).reduce((a, d) => a + hbDayTotal(scores, d), 0)}</span>
+    </div></div>` : '<div class="empty">Chưa có thói quen nào.</div>';
+  // cả năm
+  const months = Array.from({ length: 12 }, (_, i) => { const p = `${y}-${String(i + 1).padStart(2, "0")}`; return Object.keys(scores).filter(d => d.startsWith(p)).reduce((a, d) => a + hbDayTotal(scores, d), 0); }), mmax = Math.max(1, ...months);
+  // quản lý
+  const ed = S.hbEdit, editing = ed && (ed === "new" ? { id: "", name: "", goal: "", levels: ["", "", ""] } : list.find(h => h.id === ed));
+  const form = h => `<div class="tpform" style="padding:14px 22px;background:#fcfcfc;border-top:1px solid var(--line)">
+      <label class="field">Thói quen cần thay đổi<input id="hb-name" value="${esc(h.name)}" placeholder="vd: Hút thuốc ngay khi thức dậy"></label>
+      <label class="field">Mục tiêu<input id="hb-goal" value="${esc(h.goal)}" placeholder="vd: Làm điều tốt cho cơ thể trước điếu thuốc đầu tiên"></label>
+      <div class="row">${[0, 1, 2].map(i => `<label class="field">Mức ${i + 1} · ${i + 1} điểm<input id="hb-l${i}" value="${esc(h.levels[i] || "")}" placeholder="${["vd: Uống nước", "vd: + Tập thể dục", "vd: + Tắm xong"][i]}"></label>`).join("")}</div>
+      <div class="cmbar">${ed !== "new" ? `<button class="lnk" style="color:#b3261e;margin-right:auto;font-size:13px;font-weight:600;text-decoration:none" data-act="hbstop" data-id="${h.id}">${S.hbStopAsk === h.id ? "Bấm lần nữa để ngừng theo dõi" : "Ngừng theo dõi"}</button>` : `<span class="hint" style="margin-right:auto">Lưu tại ${esc(HABIT_LIST)}</span>`}<button class="btn-o" data-act="hbcancel">Hủy</button><button class="btn" data-act="hbsave" data-id="${esc(h.id)}">Lưu</button></div></div>`;
+  const stopped = list.filter(h => !h.active);
+  return topBar("Trang cá nhân") + `
+  <section class="panel" style="padding:18px 22px;display:flex;align-items:center;gap:16px">
+    <div class="bigav" style="width:56px;height:56px;font-size:22px;flex:0 0 56px">${S.avatar ? `<img src="${esc(S.avatar)}" alt="Ảnh đại diện">` : esc(name[0] || "A")}</div>
+    <div style="flex:1;min-width:0"><div style="font-size:20px;font-weight:700">${esc(name)}</div><div style="font-size:14px;color:#6b6b6b;margin-top:2px">${esc(bio)}</div></div>
+    <button class="btn-o sm" data-act="editprofile">Sửa</button><label class="btn-o sm" style="cursor:pointer">Đổi ảnh<input id="avfile" type="file" accept="image/*" style="display:none"></label>
+  </section>
+  <section class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 22px 10px">
+      <div><h2 style="margin:0;font-size:17px">Hôm nay · ${["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"][new Date(td + "T12:00").getDay()]}, ${+td.slice(8)}/${+td.slice(5, 7)}</h2><div class="hint" style="margin-top:3px">Chọn mức bạn làm được trước khi thói quen cũ xảy ra</div></div>
+      ${act.length ? `<div style="text-align:right"><div style="font-size:26px;font-weight:700;line-height:1">${todayTot}<span style="font-size:15px;color:#8a8a8a"> / ${maxN}</span></div><div class="hint" style="margin-top:4px">điểm hôm nay</div></div>` : ""}
     </div>
-    <div class="grid4" style="padding:14px 26px 20px">
-      <div class="stat"><b>${readStreak()}</b><span>ngày đọc liên tiếp</span></div>
-      <div class="stat"><b>${best ? best.streak : 0}</b><span>chuỗi việc dài nhất</span></div>
-      <div class="stat"><b>${lists.lesson.length}</b><span>bài học</span></div>
-      <div class="stat"><b>${lists.liked.length}</b><span>bài đã thả tim</span></div>
+    ${act.map(h => { const v = val(td, h.id), st = hStreak(h); return `<div class="hbrow">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div style="min-width:0"><div style="font-size:15px;font-weight:700">${esc(h.name)}</div>${h.goal ? `<div class="hint" style="margin-top:2px;font-size:13px">Mục tiêu: ${esc(h.goal)}</div>` : ""}</div>
+        <span class="hbst">${ph("fire", 0, 14)}Chuỗi ${st} ngày</span></div>
+      <div class="hbopts">${[0, 1, 2, 3].map(n => `<button class="hbopt${v === n ? " on" : ""}" data-act="hbset" data-d="${td}" data-id="${h.id}" data-v="${n}" aria-pressed="${v === n}" style="${v === n ? `background:${n ? HB_COLORS[n] : "#f1f1f1"};border-color:#0f0f0f` : ""}"><b>${n} điểm</b><span>${esc(n ? h.levels[n - 1] || "Mức " + n : "Chưa làm")}</span></button>`).join("")}</div></div>`; }).join("")}
+    ${!act.length && ed !== "new" ? `<div class="empty">Chưa có thói quen nào. Thêm thói quen đầu tiên bạn muốn thay đổi, kèm 3 mức điểm.</div>` : ""}
+    ${ed === "new" ? form(editing) : ""}
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 22px 16px;border-top:1px solid var(--line)">
+      <span class="hint">${act.length >= maxAllowed ? `Tối đa ${maxAllowed} thói quen cùng lúc. Mở thêm khi một thói quen đạt chuỗi 30 ngày.` : `Đang theo dõi ${act.length}/${maxAllowed} thói quen`}</span>
+      ${ed === "new" ? "" : `<button class="btn-o sm" data-act="hbnew" ${act.length >= maxAllowed ? "disabled" : ""}>+ Thêm thói quen</button>`}</div>
+  </section>
+  ${list.length ? `<section class="panel" style="padding:18px 22px 20px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0;font-size:17px">Thông tin chi tiết</h2>
+      <div class="seg" role="tablist">${[["week", "7 ngày"], ["month", "Tháng"], ["year", "Năm"]].map(([k, l]) => `<button role="tab" aria-selected="${range === k}" class="${range === k ? "on" : ""}" data-act="hbrange" data-r="${k}">${l}</button>`).join("")}</div></div>
+    <div class="hbstats">
+      <div><span>Tổng điểm năm ${y}</span><b>${yearTotal}</b></div>
+      <div><span>Điểm tháng ${+td.slice(5, 7)}</span><b>${monthTotal}</b><small>TB ${(monthTotal / elapsed).toFixed(1).replace(".", ",")} điểm/ngày</small></div>
+      <div><span>Chuỗi hiện tại</span><b>${hbStreak(allOk)}<em> ngày</em></b><small>dài nhất ${hbBest(allOk, first)} ngày</small></div>
+      <div><span>Ngày đạt điểm tối đa</span><b>${fullDays}</b><small>mọi thói quen đạt mức 3</small></div>
     </div>
-    <div class="ptabs" role="tablist">${[["posts", "Bài đăng"], ["liked", "Đã thả tim"], ["lesson", "Bài học"], ["read", "Đọc sách"]].map(([k, l]) => `<button class="ptab${S.ptab === k ? " on" : ""}" data-act="ptab" data-t="${k}">${l}</button>`).join("")}</div>
-    ${feedList(lists[S.ptab], "Chưa có bài nào.")}</section>
-    <section class="panel" style="padding:18px 22px;display:flex;flex-direction:column;gap:12px">
-      <h2 style="margin:0;font-size:15px">Kết nối &amp; riêng tư</h2>
-      <div style="display:flex;justify-content:space-between;gap:12px;font-size:14px;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:8px"><span class="dot"></span>Dropbox đã kết nối</span><span style="color:#6b6b6b;font-size:13px">${esc(root())}</span></div>
-      <div style="display:flex;justify-content:space-between;gap:12px;font-size:14px"><span>Đồng bộ lần cuối</span><span style="color:#6b6b6b;font-size:13px">${S.synced ? esc(when(stamp(S.synced))) : "—"} · ${S.items.length} bài</span></div>
-      <p style="margin:0;font-size:13px;color:#6b6b6b;line-height:1.5">Chỉ tài khoản Dropbox của bạn mở được dữ liệu. Mã đăng nhập lưu trong trình duyệt này — đừng dùng trên máy dùng chung.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn-o" data-act="sync">Đồng bộ ngay</button><button class="btn-o" data-act="changeroot">Đổi thư mục vault</button><button class="btn-d" data-act="logout">Đăng xuất</button></div>
-    </section>`;
+    <div style="display:flex;justify-content:space-between;margin-top:18px"><b style="font-size:13px">${btitle}</b><span class="hint">${range === "year" ? "" : `tối đa ${maxN} điểm/ngày`}</span></div>
+    ${barsHtml}
+    <div style="margin-top:18px"><b style="font-size:13px">Theo từng thói quen</b>
+      ${act.map(h => { const ok = d => (val(d, h.id) || 0) >= 1, m = mDays.reduce((a, d) => a + (val(d, h.id) || 0), 0), last = Array.from({ length: 14 }, (_, i) => val(addDays(td, i - 13), h.id) || 0);
+        return `<div class="hbhr"><span style="font-weight:600">${esc(h.name)}</span><span><b>${m}</b> <small>điểm tháng</small></span><span><b>${hbStreak(ok)}</b> <small>ngày · dài nhất ${hbBest(ok, first)}</small></span><span class="hbsp">${last.map(v => `<i style="height:${4 + v * 6}px;background:${v ? "#0f0f0f" : "#e6e6e6"}"></i>`).join("")}</span></div>`; }).join("")}</div>
+    <div class="hint" style="margin-top:10px">Chuỗi: số ngày liên tiếp đạt ít nhất 1 điểm. Hôm nay chưa ghi thì chuỗi tính đến hôm qua.</div>
+  </section>
+  <section class="panel" style="padding:18px 22px 20px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:17px">Bảng điểm tháng ${mm}/${yy}</h2>
+      <span style="display:flex;gap:6px"><button class="rnd" data-act="hbmonth" data-m="-1" aria-label="Tháng trước">${ph("caret-left", 0, 16)}</button><button class="rnd" data-act="hbmonth" data-m="1" aria-label="Tháng sau" ${ym >= td.slice(0, 7) ? "disabled" : ""}>${ph("caret-right", 0, 16)}</button></span></div>
+    <div class="hint" style="margin-top:3px">Bấm một ô để đổi điểm ngày đó (0 → 1 → 2 → 3) · màu càng đậm điểm càng cao</div>
+    ${grid}
+    <div class="hblg">${[0, 1, 2, 3].map(n => `<span><i style="background:${HB_COLORS[n]}"></i>${n}</span>`).join("")}<span><i style="background:#fff;border:2px solid #0f0f0f;box-sizing:border-box"></i>hôm nay</span><span><i style="background:#fff;border:1px solid #ececec;box-sizing:border-box"></i>chưa ghi</span></div>
+  </section>
+  <section class="panel" style="padding:18px 22px 20px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:17px">Cả năm ${y}</h2><span><b>${yearTotal}</b> <span class="hint">điểm</span></span></div>
+    <div class="hbyear">${months.map((v, i) => `<div><div class="hbyb"><i style="height:${v ? Math.max(6, Math.round(v / mmax * 70)) : 4}px;background:${v ? "#ffd23f" : "#ededed"}"></i></div><span>T${i + 1}</span><b>${v || "–"}</b></div>`).join("")}</div>
+  </section>
+  <section class="panel">
+    <div style="padding:16px 22px 10px"><h2 style="margin:0;font-size:17px">Sửa thói quen</h2><div class="hint" style="margin-top:3px">Mỗi thói quen có 3 mức. Làm được mức nào trước khi thói quen cũ xảy ra thì được bấy nhiêu điểm.</div></div>
+    ${act.map(h => ed === h.id ? form(h) : `<div class="hbli"><div style="min-width:0"><b>${esc(h.name)}</b><div class="hint">${h.levels.map((l, i) => `${i + 1}đ: ${esc(l || "—")}`).join(" · ")}</div></div><button class="cmed" data-act="hbedit" data-id="${h.id}" aria-label="Sửa thói quen" title="Sửa">${I.edit}</button></div>`).join("")}
+    ${stopped.length ? `<div class="hbli" style="background:#fafafa"><span class="hint">Đã ngừng: ${stopped.map(h => `${esc(h.name)} <button class="lnk" data-act="hbresume" data-id="${h.id}" ${act.length >= maxAllowed ? "disabled" : ""}>theo dõi lại</button>`).join(" · ")}</span></div>` : ""}
+  </section>` : ""}
+  <section class="panel" style="padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:#6b6b6b">
+    <span style="display:flex;align-items:center;gap:8px"><span class="dot"></span>Dropbox đã kết nối · đồng bộ ${S.synced ? esc(when(stamp(S.synced))) : "—"}</span>
+    <span style="display:flex;gap:8px"><button class="btn-o sm" data-act="sync">Đồng bộ ngay</button><button class="btn-o sm" data-act="changeroot">Đổi thư mục</button><button class="btn-d sm" data-act="logout">Đăng xuất</button></span>
+  </section>`;
+}
+async function hbAction(act, el) {
+  const id = el.dataset.id, { list } = hbData();
+  switch (act) {
+    case "hbset": hbSet(el.dataset.d, id, +el.dataset.v); return;
+    case "hbcell": { const v = (hbData().scores[el.dataset.d] || {})[id]; hbSet(el.dataset.d, id, v == null ? 1 : (v + 1) % 4); return; }
+    case "hbrange": S.hbRange = el.dataset.r; render(); return;
+    case "hbmonth": { const [y, m] = (S.hbMonth || today().slice(0, 7)).split("-").map(Number), d = new Date(y, m - 1 + +el.dataset.m, 1); S.hbMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; render(); return; }
+    case "hbnew": S.hbEdit = "new"; render(); setTimeout(() => $("#hb-name")?.focus(), 0); return;
+    case "hbedit": S.hbEdit = id; S.hbStopAsk = null; render(); return;
+    case "hbcancel": S.hbEdit = null; S.hbStopAsk = null; render(); return;
+    case "hbsave": {
+      const g = k => (($("#" + k) || {}).value || "").trim(), h = { name: g("hb-name"), goal: g("hb-goal"), levels: [g("hb-l0"), g("hb-l1"), g("hb-l2")] };
+      if (!h.name) return toast("Nhập thói quen cần thay đổi");
+      if (h.levels.some(l => !l)) return toast("Điền đủ 3 mức điểm");
+      el.disabled = true;
+      await hbWrite(abs(HABIT_LIST), t => { const l = hbParseList(t);
+        if (id) { const x = l.find(z => z.id === id); if (x) Object.assign(x, h); }
+        else { const n = Math.max(0, ...l.map(z => +String(z.id).replace(/\D/g, "") || 0)) + 1; l.push({ ...h, id: "h" + n, start: today(), active: true }); }
+        return hbListText(l); });
+      S.hbEdit = null; render(); toast("✓ Đã lưu thói quen"); return;
+    }
+    case "hbstop":
+      if (S.hbStopAsk !== id) { S.hbStopAsk = id; render(); return; }
+      await hbWrite(abs(HABIT_LIST), t => { const l = hbParseList(t); const x = l.find(z => z.id === id); if (x) x.active = false; return hbListText(l); });
+      S.hbEdit = null; S.hbStopAsk = null; render(); toast("Đã ngừng theo dõi · điểm cũ vẫn giữ"); return;
+    case "hbresume":
+      await hbWrite(abs(HABIT_LIST), t => { const l = hbParseList(t); const x = l.find(z => z.id === id); if (x) x.active = true; return hbListText(l); });
+      render(); toast("✓ Theo dõi lại"); return;
+  }
 }
 function sideHtml() {
   const st = taskStats().slice(0, 3), books = readingBooks().slice(0, 3);
@@ -818,7 +993,7 @@ function sideHtml() {
   const bookRow = b => {
     const c = S.covers[norm(b.name)], pct = b.tot ? Math.min(100, Math.round(b.at / b.tot * 100)) : 0;
     return `<div class="book"><label class="cover" title="Bấm để tải ảnh bìa lên">${c ? `<img src="${esc(c)}" alt="">` : esc(initials(b.name))}<input type="file" accept="image/*" data-cover="${esc(b.name)}" style="display:none"></label>
-      <div class="bcol"><div class="bt" title="${esc(b.name)}">${esc(b.name)}</div><div class="bs">${b.fresh ? "Chưa ghi buổi đọc nào" : b.at ? `Trang ${b.at}${b.tot ? "/" + b.tot + " · " + pct + "%" : ""}` : "Đang đọc"}${b.last ? " · " + esc(when(b.last, false)) : ""}</div>${b.note ? `<div class="bd">${esc(b.note)}</div>` : ""}</div>
+      <div class="bcol"><div class="bt" title="${esc(b.name)}">${esc(b.name)}</div><div class="bs">${b.fresh ? "Chưa ghi buổi đọc nào" : [b.ch ? esc(b.ch) : "", b.at ? `trang ${b.at}${b.tot ? "/" + b.tot : ""}` : ""].filter(Boolean).join(" · ") || "Đang đọc"}</div>${b.last ? `<div class="bd">${esc(when(b.last, false))}</div>` : ""}</div>
       <button class="readon" data-act="readon" data-b="${esc(b.name)}">Đọc tiếp</button></div>`;
   };
   return `<div class="sbar">${I.search(18)}<input id="q2" type="search" placeholder="Tìm kiếm" value="${esc(S.view === "search" ? "" : S.q2 || "")}" aria-label="Tìm kiếm"><button class="flt" data-act="nav" data-k="search" aria-label="Tìm nâng cao">${I.filter}</button></div>
@@ -877,9 +1052,8 @@ function renderCompose() {
   } else if (c.kind === "read") {
     const r = c.read || {};
     f = `<div class="row"><label class="field" style="flex:2 1 240px">Sách<input id="r-sach" list="dl-b" value="${esc(r.sach || "")}"></label><label class="field">Tổng số trang<input id="r-tong-trang" type="number" min="0" value="${esc(r["tong-trang"] ?? "")}"></label></div>${dl("dl-b", readingBooks().map(b => b.name))}
-      <div class="row"><label class="field">Đọc đến trang<input id="r-trang" type="number" min="0" value="${esc(r.trang ?? "")}"></label><label class="field">Số phút<input id="r-phut" type="number" min="0" value="${esc(r.phut ?? "")}"></label></div>
-      <label class="field">Điều đáng nhớ<input id="r-ghi-nho" value="${esc(r["ghi-nho"] || "")}"></label>
-      <div class="keep">${[["cau-noi", "Một câu nói / ý tưởng đáng nhớ"], ["kien-thuc", "Một kiến thức quan trọng"], ["suy-nghi", "Một điều khiến tôi suy nghĩ"], ["cau-hoi", "Một câu hỏi xuất hiện trong đầu tôi"]].map(([k, l]) => `<label class="field">${l}<textarea id="r-${k}" rows="3">${esc(r[k] || "")}</textarea></label>`).join("")}</div>`;
+      <div class="row"><label class="field" style="flex:2 1 240px">Chương đang đọc<input id="r-chuong" value="${esc(r.chuong || "")}" placeholder="vd: Chương 7 · Tự do"></label><label class="field">Đọc đến trang<input id="r-trang" type="number" min="0" value="${esc(r.trang ?? "")}"></label></div>
+      <label class="field">Ghi chép<textarea id="r-ghi-chep" rows="9" placeholder="Câu đáng nhớ, kiến thức, suy nghĩ, câu hỏi… viết tự do, dòng trống để tách ý">${esc(r["ghi-chep"] ?? readNotes(r))}</textarea></label>`;
   } else {
     const t = c.tasks || [];
     f = `<div class="field">3 việc phải làm ${c.edit ? "" : "hôm nay"}${[0, 1, 2].map(i => `<input id="t-${i}" list="dl-task" value="${esc(t[i] || "")}" placeholder="Việc ${i + 1}" style="margin-top:6px;font-size:15px">`).join("")}</div>${dl("dl-task", taskStats().map(s => s.name))}
@@ -898,7 +1072,7 @@ function grabCompose() {   // giữ lại chữ đang gõ khi đổi tab
   if (c.kind === "note") Object.assign(c, { group: v("c-group"), body: v("c-body") });
   if (c.kind === "lesson" && c.lk === "course") Object.assign(c, { title: v("c-title"), topic: v("c-topic"), body: v("c-body"), takeaway: v("c-takeaway"), apply: v("c-apply") });
   if (c.kind === "lesson" && c.lk === "daily") c.daily = { "noi-dung": v("c-noi-dung"), "lam-duoc": v("c-lam-duoc"), "chua-lam": v("c-chua-lam"), "thay-doi": v("c-thay-doi"), grat: [0, 1, 2, 3, 4].map(i => v("c-g" + i) || "") };
-  if (c.kind === "read") { c.read ||= {}; for (const k of ["sach", "tong-trang", "trang", "phut", "ghi-nho", "cau-noi", "kien-thuc", "suy-nghi", "cau-hoi"]) { const x = v("r-" + k); if (x !== undefined) c.read[k] = x; } }
+  if (c.kind === "read") { c.read ||= {}; for (const k of READ_KEYS) { const x = v("r-" + k); if (x !== undefined) c.read[k] = x; } }
   if (c.kind === "task") c.tasks = [0, 1, 2].map(i => v("t-" + i) ?? "");
 }
 async function prefillToday() {   // nạp bài học / nhật ký đọc / việc cần làm của hôm nay nếu đã có
@@ -946,7 +1120,7 @@ async function submitCompose() {
         await modify(it, x => replaceMain(x, dailyLessonMd(c.daily || {}, c.dailyDate || it.name), false));
       } else if (c.kind === "read") {
         const r = c.read || {}; if (!clean(r.sach)) throw new Error("Nhập tên sách.");
-        await modify(it, x => { for (const k of ["sach", "tong-trang", "trang", "phut", "ghi-nho", "cau-noi", "kien-thuc", "suy-nghi", "cau-hoi"]) { let v = r[k] ?? ""; if (["tong-trang", "trang", "phut"].includes(k)) v = v === "" ? "" : +v; else v = clean(v); x = setFm(x, k, v); } return x; });
+        await modify(it, x => { for (const k of READ_KEYS) x = setFm(x, k, readVal(k, r[k] ?? (k === "ghi-chep" ? readNotes(r) : ""))); for (const k of READ_OLD) if (splitFm(x).fm[k] !== undefined) x = setFm(x, k, ""); return x; });
       } else {
         const body = taskMd(c.tasks || [], null); if (!body) throw new Error("Nhập ít nhất một việc.");
         await modify(it, x => replaceMain(x, taskMd(c.tasks || [], x), false));
@@ -979,10 +1153,8 @@ async function submitCompose() {
       let text, rev;
       try { const cur = await download(path); text = cur.text; rev = cur.rev; }
       catch (e) { if (e.status !== 409) throw e; text = `---\ncssclasses:\n  - an-page\nloai: doc-sach\nngay: ${td}\n---\n\`\`\`dataviewjs\nawait dv.view("${SYS}/scripts/doc-sach", { mode: "day" })\n\`\`\`\n`; }
-      for (const k of ["sach", "tong-trang", "trang", "phut", "ghi-nho", "cau-noi", "kien-thuc", "suy-nghi", "cau-hoi"]) {
-        let v = r[k] ?? ""; if (["tong-trang", "trang", "phut"].includes(k)) v = v === "" ? "" : +v; else v = clean(v);
-        text = setFm(text, k, v);
-      }
+      for (const k of READ_KEYS) text = setFm(text, k, readVal(k, r[k] ?? (k === "ghi-chep" ? readNotes(r) : "")));
+      for (const k of READ_OLD) if (splitFm(text).fm[k] !== undefined) text = setFm(text, k, "");
       await upload(path, text, rev);
     } else {   // việc cần làm hôm nay
       if (!taskMd(c.tasks || [], null)) throw new Error("Nhập ít nhất một việc.");
@@ -1224,6 +1396,7 @@ document.addEventListener("click", async ev => {
       case "sync": await sync(); break;
       case "mtab": case "tpnew": case "tpedit": case "tpcancel": case "tpsave": case "tpopen": case "tpcopy": case "tpcopys": case "tpdel":
       case "ctnew": case "ctedit": case "ctcancel": case "ctcopy": case "ctsave": case "ctdel": await mailAction(act, el); break;
+      case "hbset": case "hbcell": case "hbrange": case "hbmonth": case "hbnew": case "hbedit": case "hbcancel": case "hbsave": case "hbstop": case "hbresume": await hbAction(act, el); break;
       case "cmedit": S.cmEdit = { path: p, i: +el.dataset.i }; render(); setTimeout(() => { const t = $("#cm-ed"); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }, 0); break;
       case "reloadapp": location.replace(location.pathname + "?v=" + Date.now()); break;
       case "cmcancel": S.cmEdit = null; render(); break;
@@ -1435,7 +1608,7 @@ async function mailAction(act, el) {
 }
 
 /* ---------- tự kiểm tra bản mới (trình duyệt hay giữ bản cũ trong bộ nhớ đệm) ---------- */
-const APP_VER = "2026-12-12.6";
+const APP_VER = "2026-12-12.7";
 async function checkUpdate() {
   try {
     const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
