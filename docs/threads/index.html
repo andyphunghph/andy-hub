@@ -80,6 +80,20 @@ main{width:100%;max-width:640px;min-width:0;display:flex;flex-direction:column;a
 .act svg{width:20px;height:20px}
 .act:hover{background:#f2f2f2}
 .upd{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#101010;color:#fff;border-radius:99px;padding:8px 8px 8px 18px;font-size:14px;display:flex;align-items:center;gap:12px;z-index:60;box-shadow:0 6px 24px rgba(0,0,0,.18)}.upd button{border:0;background:#fff;color:#101010;border-radius:99px;padding:5px 14px;font-weight:600;cursor:pointer}
+.mtabs{display:flex;gap:4px;padding:12px 20px;border-bottom:1px solid var(--line)}
+.mtab{border:0;background:none;border-radius:10px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--mute2);cursor:pointer}.mtab:hover{background:#f4f4f4}.mtab.on{background:#efefef;color:var(--ink)}
+.tphead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.tpcard{padding:14px 20px;border-bottom:1px solid var(--line)}.tpcard.on{background:#fcfcfc}
+.tpname{border:0;background:none;padding:0;font:inherit;font-size:15px;font-weight:700;text-align:left;cursor:pointer;color:var(--ink)}
+.tpsubj{font-size:13px;margin-top:6px;display:flex;gap:8px;align-items:baseline}.tpsubj span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.4px}
+.tpbody{font-size:14px;color:#333;margin-top:6px;white-space:pre-wrap;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tpbody.full{display:block}
+.tpform{display:flex;flex-direction:column;gap:10px}.tpform textarea{font-family:inherit}
+.btn-o.sm,.btn.sm{padding:4px 12px;font-size:13px}
+.lnk{border:0;background:none;padding:0;font:inherit;font-size:12px;color:var(--mute);text-decoration:underline;cursor:pointer}.lnk.mail{font-size:14px;color:var(--ink);text-decoration:none}.lnk.mail:hover{text-decoration:underline}
+.bqin{padding:8px 14px;font-size:14px;border-radius:12px}
+.cmed.danger{color:#b3261e;font-size:12px;font-weight:600}
+.tbl.ctbl td{vertical-align:middle}.tbl.ctbl .acts{text-align:right;white-space:nowrap}.tbl.ctbl .acts>*{display:inline-flex;vertical-align:middle;margin-left:4px}
+.edrow input{width:100%;box-sizing:border-box;border:1px solid var(--line2);border-radius:8px;padding:6px 9px;font:inherit;font-size:14px}.edrow input:focus{outline:none;border-color:var(--ink)}
 .cmed{border:0;background:none;color:#9a9a9a;cursor:pointer;padding:3px 5px;border-radius:6px;display:flex}.cmed:hover{background:#f2f2f2;color:var(--ink)}
 .cmta{width:100%;box-sizing:border-box;border:1px solid var(--line2);border-radius:12px;padding:8px 12px;font:inherit;font-size:15px;line-height:1.45;margin-top:4px;resize:vertical}.cmta:focus{outline:none;border-color:var(--ink)}
 .cmbar{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:6px}.cmbar .hint{margin-right:auto}.act:disabled{opacity:.4;cursor:default}.act.liked{color:var(--heart)}
@@ -501,7 +515,7 @@ function index(items) {
 async function sync(quiet) {   // đồng bộ kiểu "delta": chỉ hỏi Dropbox những gì đã đổi kể từ lần trước
   if (S.loading) return; S.loading = true; S.error = ""; if (!quiet) render(); else renderTop();
   try {
-    const base = abs("00 Andy").toLowerCase(), coverDir = abs(COVER_DIR).toLowerCase(), contactsP = abs(CONTACTS).toLowerCase();
+    const base = abs("00 Andy").toLowerCase(), coverDir = abs(COVER_DIR).toLowerCase(), contactsP = abs(CONTACTS).toLowerCase(), tplDir = abs(TPL_DIR).toLowerCase();
     let cur = LS.get("cursor"), j = null, reset = false;
     if (cur) { try { j = await rpc("files/list_folder/continue", { cursor: cur }); } catch (e) { if (e.status === 409) cur = null; else throw e; } }
     if (!cur) { reset = true; j = await rpc("files/list_folder", { path: abs("00 Andy"), recursive: true, limit: 2000 }); }
@@ -521,10 +535,11 @@ async function sync(quiet) {   // đồng bộ kiểu "delta": chỉ hỏi Dropb
         const meta = { kind, path: e.path_display, name: e.name, mod: e.server_modified };
         if (cache[k] && cache[k].rev === e.rev && cache[k].text != null) Object.assign(cache[k], meta); else todo.push([k, e, meta]);
       } else if (k === contactsP) contactsE = e;
+      else if (parent === tplDir && /\.md$/i.test(e.name)) { if (!(cache[k] && cache[k].rev === e.rev && cache[k].text != null)) todo.push([k, e, { path: e.path_display, name: e.name, mod: e.server_modified }]); else Object.assign(cache[k], { path: e.path_display, name: e.name, mod: e.server_modified }); }
       else if (parent === base && /^avatar\.(jpe?g|png|webp|gif)$/i.test(e.name)) { LS.set("avatarP", k); if (LS.get("avatarRev") !== e.rev) { LS.set("avatarRev", e.rev); S.avatarStale = e.path_display; } }
       else if (parent === coverDir) { const n = norm(e.name.replace(/\.[^.]+$/, "")); if (!coverFiles[n] || coverFiles[n].rev !== e.rev) coversChanged = true; coverFiles[n] = { p: k, path: e.path_display, rev: e.rev }; }
     }
-    if (reset) for (const c in cache) if (cache[c].kind && !seen.has(c)) delete cache[c];
+    if (reset) for (const c in cache) if ((cache[c].kind || c.startsWith(tplDir + "/")) && !seen.has(c)) delete cache[c];
     await pool(todo.map(([k, e, meta]) => async () => { try { cache[k] = { rev: e.rev, text: (await download(e.path_display)).text, ...meta }; } catch (er) { console.warn(er); } }));
     if (contactsE && (!cache[contactsP] || cache[contactsP].rev !== contactsE.rev)) { try { cache[contactsP] = { rev: contactsE.rev, text: (await download(contactsE.path_display)).text }; } catch {} }
     if (cache[contactsP]) S.contacts = parseContacts(cache[contactsP].text);
@@ -724,7 +739,8 @@ function todayCard() {
 }
 function viewFeed() {
   const list = S.filter === "all" ? S.items.filter(x => x.kind !== "task") : S.items.filter(x => x.kind === S.filter);   // việc cần làm chỉ ở trang Việc cần làm
-  return topBar(TITLE[S.filter] || "Dành cho bạn") + `<section class="panel">
+  if (S.filter === "mail" && (S.mtab || "feed") !== "feed") return topBar("Email") + `<section class="panel">${mailTabs()}${S.mtab === "tpl" ? viewTpls() : viewBook()}</section>`;
+  return topBar(TITLE[S.filter] || "Dành cho bạn") + `<section class="panel">${S.filter === "mail" ? mailTabs() : ""}
     <button class="quick" data-act="compose">${avatar("Andy")}<span class="ph">Có gì mới?</span><span class="btn-o">Đăng</span></button>
     ${S.error ? `<div class="empty err">${esc(S.error)}</div>` : ""}${S.loading && !S.items.length ? '<div class="empty">Đang tải từ Dropbox…</div>' : feedList(list, "Chưa có bài nào.")}</section>`;
 }
@@ -1206,6 +1222,8 @@ document.addEventListener("click", async ev => {
       case "open": if (ev.target.closest("a")) return; if (S.view !== "detail") S.prevNav = navKey(); S.prev = S.view === "detail" ? S.prev : S.view; S.detail = S.byPath[p.toLowerCase()]; S.view = "detail"; S.menu = null; render(); window.scrollTo(0, 0); break;
       case "back": S.view = S.view === "detail" ? (S.prev || "feed") : "feed"; S.detail = null; render(); break;
       case "sync": await sync(); break;
+      case "mtab": case "tpnew": case "tpedit": case "tpcancel": case "tpsave": case "tpopen": case "tpcopy": case "tpcopys": case "tpdel":
+      case "ctnew": case "ctedit": case "ctcancel": case "ctcopy": case "ctsave": case "ctdel": await mailAction(act, el); break;
       case "cmedit": S.cmEdit = { path: p, i: +el.dataset.i }; render(); setTimeout(() => { const t = $("#cm-ed"); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }, 0); break;
       case "reloadapp": location.replace(location.pathname + "?v=" + Date.now()); break;
       case "cmcancel": S.cmEdit = null; render(); break;
@@ -1261,11 +1279,13 @@ document.addEventListener("click", async ev => {
 });
 document.addEventListener("input", ev => {
   if (ev.target.id === "c-sender") { const av = $(".mbody .av"), n = ev.target.value.trim() || "?"; if (av) { av.textContent = initials(n); av.style.background = `hsl(${hue(n)} 30% 42%)`; } }
+  if (ev.target.id === "bq") { S.bq = ev.target.value; clearTimeout(S.qt); S.qt = setTimeout(() => { render(); const b = $("#bq"); if (b) { b.focus(); b.setSelectionRange(b.value.length, b.value.length); } }, 200); }
   if (ev.target.id === "q") { S.q = ev.target.value; clearTimeout(S.qt); S.qt = setTimeout(render, 200); }
   if (ev.target.id === "q2") { S.q = ev.target.value; S.q2 = ""; clearTimeout(S.qt); S.qt = setTimeout(() => { S.view = "search"; S.detail = null; render(); const q = $("#q"); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }, 250); }
 });
 document.addEventListener("keydown", ev => {
   if (ev.target && ev.target.id === "cm-ed") { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); const b = $('[data-act="cmsave"]'); b && b.click(); } else if (ev.key === "Escape") { S.cmEdit = null; render(); } return; }
+  if (ev.target.closest && ev.target.closest(".edrow") && ev.key === "Enter") { ev.preventDefault(); $('[data-act="ctsave"]')?.click(); }
   if (ev.target.id === "cmbox" && ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); $('[data-act="comment"]').click(); }
   if (ev.target.closest && ev.target.closest(".mask") && ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); ($('[data-act="post"]') || $('[data-act="aisend"]') || $('[data-act="aisave"]'))?.click(); }
   if (ev.key === "Escape" && (S.compose || S.ai)) { S.compose = null; S.ai = null; $(".mask")?.remove(); }
@@ -1310,8 +1330,112 @@ async function saveCmEdit(path, idx) {   // sửa (hoặc xóa nếu để trố
   } catch (e) { toast("Không lưu được: " + (e.message || e.summary), 6000); }
 }
 const LOGO = document.querySelector('link[rel="icon"]').href;
+/* ---------- Email: Email mẫu + Danh bạ ---------- */
+const TPL_DIR = "00 Andy/Email mẫu";
+function parseContactsFull(t) {   // "- Tên gọi | Tên trên email | địa chỉ"
+  return String(t || "").split(/\r?\n/).filter(l => /^\s*-\s+/.test(l)).map(l => { const p = l.replace(/^\s*-\s+/, "").split("|").map(s => s.trim()); return { name: p[0] || "", cn: p[1] || "", email: p[2] || "" }; }).filter(c => c.name || c.email);
+}
+const contactLine = c => `- ${clean(c.name)} |${clean(c.cn) ? " " + clean(c.cn) + " " : " "}| ${clean(c.email)}`.trimEnd();
+function contactsFull() { const cp = abs(CONTACTS).toLowerCase(); return cache[cp] ? parseContactsFull(cache[cp].text) : []; }
+async function editContacts(fn) {   // fn(list) → list mới; giữ nguyên tiêu đề và lời dặn trong file
+  const path = abs(CONTACTS), cp = path.toLowerCase();
+  let cur; try { cur = await download(path); } catch (e) { if (e.status === 409) cur = { text: "# Danh bạ email\n", rev: null }; else throw e; }
+  const lines = cur.text.split(/\r?\n/), first = lines.findIndex(l => /^\s*-\s+/.test(l));
+  const head = (first < 0 ? lines : lines.slice(0, first)).join("\n").replace(/\s*$/, ""), tail = first < 0 ? [] : lines.slice(first).filter(l => !/^\s*-\s+/.test(l) && l.trim());
+  const list = fn(parseContactsFull(cur.text));
+  const next = head + "\n\n" + list.map(contactLine).join("\n") + "\n" + (tail.length ? "\n" + tail.join("\n") + "\n" : "");
+  const m = await upload(path, next, cur.rev);
+  cache[cp] = { rev: m.rev, text: next }; saveCache(); S.contacts = parseContacts(next);
+}
+function tplsFromCache() {
+  const dir = abs(TPL_DIR).toLowerCase() + "/", out = [];
+  for (const k in cache) if (k.startsWith(dir) && k.endsWith(".md") && cache[k].text != null) {
+    const { fm, body } = splitFm(cache[k].text);
+    out.push({ key: k, path: cache[k].path || k, name: clean(fm.ten) || (cache[k].name || k.split("/").pop()).replace(/\.md$/i, ""), subject: clean(fm["tieu-de"]), body: body.replace(/^\s+|\s+$/g, ""), mod: cache[k].mod || "" });
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name, "vi"));
+}
+const tplText = t => `---\nloai: email-mau\nten: ${JSON.stringify(t.name)}\ntieu-de: ${JSON.stringify(t.subject || "")}\n---\n${t.body.trim()}\n`;
+async function saveTpl(key) {
+  const v = id => (($("#" + id) || {}).value || "").trim();
+  const t = { name: v("tp-name"), subject: v("tp-subj"), body: ($("#tp-body") || {}).value || "" };
+  if (!t.name) return toast("Đặt tên cho email mẫu");
+  const old = key && key !== "new" ? cache[key] : null, text = tplText(t);
+  const path = old ? (old.path || key) : abs(`${TPL_DIR}/${safeName(t.name)}.md`);
+  const m = await upload(path, text, old ? old.rev : undefined);
+  if (old && m.path_lower !== key) delete cache[key];
+  cache[m.path_lower] = { rev: m.rev, text, path: m.path_display, name: m.name, mod: m.server_modified }; saveCache();
+  S.mx = {}; render(); toast("✓ Đã lưu email mẫu");
+}
+async function copyText(t, msg) { try { await navigator.clipboard.writeText(t); toast(msg || "✓ Đã chép"); } catch { toast("Trình duyệt không cho chép"); } }
+function mailTabs() {
+  const t = S.mtab || "feed";
+  return `<div class="mtabs" role="tablist">${[["feed", "Luồng email"], ["tpl", "Email mẫu"], ["book", "Danh bạ"]].map(([k, l]) => `<button role="tab" aria-selected="${t === k}" class="mtab${t === k ? " on" : ""}" data-act="mtab" data-t="${k}">${l}</button>`).join("")}</div>`;
+}
+function viewTpls() {
+  const mx = S.mx || {}, list = tplsFromCache();
+  const form = (t, key) => `<div class="tpform"><label class="field">Tên mẫu<input id="tp-name" value="${esc(t.name || "")}" placeholder="vd: Gửi bộ chứng từ xuất hàng"></label>
+      <label class="field">Tiêu đề email<input id="tp-subj" value="${esc(t.subject || "")}" placeholder="vd: 出货资料 - MIVN - [Mã lô]"></label>
+      <label class="field">Nội dung<textarea id="tp-body" rows="10" placeholder="Nội dung email… dùng [ ] cho phần cần điền, vd [Ngày tàu chạy]">${esc(t.body || "")}</textarea></label>
+      <div class="cmbar"><span class="hint">Lưu tại ${esc(TPL_DIR)}</span><button class="btn-o" data-act="tpcancel">Hủy</button><button class="btn" data-act="tpsave" data-k="${esc(key)}">Lưu</button></div></div>`;
+  return `<div class="tphead"><span class="hint">${list.length} email mẫu · bấm “Chép” rồi dán vào Outlook</span><button class="btn" data-act="tpnew">+ Email mẫu mới</button></div>
+    ${mx.edit === "new" ? `<div class="tpcard on">${form({}, "new")}</div>` : ""}
+    ${list.length ? list.map(t => mx.edit === t.key ? `<div class="tpcard on">${form(t, t.key)}</div>` : `<div class="tpcard">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><button class="tpname" data-act="tpopen" data-k="${esc(t.key)}">${esc(t.name)}</button>
+        <span style="display:flex;gap:6px;flex:0 0 auto"><button class="btn-o sm" data-act="tpcopy" data-k="${esc(t.key)}">Chép</button><button class="cmed" data-act="tpedit" data-k="${esc(t.key)}" title="Sửa" aria-label="Sửa email mẫu">${I.edit}</button><button class="cmed${mx.del === t.key ? " danger" : ""}" data-act="tpdel" data-k="${esc(t.key)}" title="${mx.del === t.key ? "Bấm lần nữa để xóa" : "Xóa"}" aria-label="Xóa email mẫu">${mx.del === t.key ? "Xóa?" : I.close}</button></span></div>
+      ${t.subject ? `<div class="tpsubj"><span>Tiêu đề</span>${esc(t.subject)}<button class="lnk" data-act="tpcopys" data-k="${esc(t.key)}">chép</button></div>` : ""}
+      <div class="tpbody${mx.open === t.key ? " full" : ""}">${esc(t.body)}</div></div>`).join("") : mx.edit === "new" ? "" : '<div class="empty">Chưa có email mẫu nào. Lưu những email bạn hay gửi (gửi chứng từ, xin booking, nhắc thanh toán…) để lần sau chỉ cần chép.</div>'}`;
+}
+function viewBook() {
+  const mx = S.mx || {}, q = (S.bq || "").trim().toLowerCase();
+  const all = contactsFull().map((c, i) => ({ ...c, i })), list = q ? all.filter(c => [c.name, c.cn, c.email].join(" ").toLowerCase().includes(q)) : all;
+  const row = c => `<tr class="edrow"><td><input id="ct-name" value="${esc(c.name || "")}" placeholder="Tên bạn đặt"></td><td><input id="ct-cn" value="${esc(c.cn || "")}" placeholder="Tên trên email"></td><td><input id="ct-email" type="email" value="${esc(c.email || "")}" placeholder="ten@congty.com"></td>
+      <td class="acts"><button class="btn-o sm" data-act="ctcancel">Hủy</button><button class="btn sm" data-act="ctsave" data-i="${c.i ?? -1}">Lưu</button></td></tr>`;
+  return `<div class="tphead"><input class="search bqin" id="bq" type="search" placeholder="Tìm tên hoặc email…" value="${esc(S.bq || "")}" aria-label="Tìm trong danh bạ" style="flex:1;max-width:320px"><button class="btn" data-act="ctnew">+ Thêm liên hệ</button></div>
+    <div style="overflow-x:auto"><table class="tbl ctbl"><thead><tr><th>Tên gọi</th><th>Tên trên email</th><th>Địa chỉ email</th><th></th></tr></thead><tbody>
+    ${mx.cedit === -1 ? row({}) : ""}
+    ${list.map(c => mx.cedit === c.i ? row(c) : `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.cn) || '<span style="color:#bbb">—</span>'}</td><td>${c.email ? `<button class="lnk mail" data-act="ctcopy" data-v="${esc(c.email)}" title="Bấm để chép">${esc(c.email)}</button>` : '<span style="color:#bbb">—</span>'}</td>
+      <td class="acts"><button class="cmed" data-act="ctedit" data-i="${c.i}" title="Sửa" aria-label="Sửa liên hệ">${I.edit}</button><button class="cmed${mx.cdel === c.i ? " danger" : ""}" data-act="ctdel" data-i="${c.i}" title="${mx.cdel === c.i ? "Bấm lần nữa để xóa" : "Xóa"}" aria-label="Xóa liên hệ">${mx.cdel === c.i ? "Xóa?" : I.close}</button></td></tr>`).join("")}
+    </tbody></table></div>${!all.length && mx.cedit !== -1 ? '<div class="empty">Danh bạ trống.</div>' : q && !list.length ? '<div class="empty">Không tìm thấy.</div>' : ""}
+    <div class="hint" style="padding:12px 20px 16px">${all.length} liên hệ · lưu tại ${esc(CONTACTS)} · Tên gọi là tên hiện khi chọn Người gửi lúc ghi email.</div>`;
+}
+async function mailAction(act, el) {
+  const mx = (S.mx ||= {}), k = el.dataset.k, tp = k && tplsFromCache().find(t => t.key === k);
+  switch (act) {
+    case "mtab": S.mtab = el.dataset.t; S.mx = {}; render(); return true;
+    case "tpnew": S.mx = { edit: "new" }; render(); setTimeout(() => $("#tp-name")?.focus(), 0); return true;
+    case "tpedit": S.mx = { edit: k }; render(); setTimeout(() => $("#tp-body")?.focus(), 0); return true;
+    case "tpcancel": S.mx = {}; render(); return true;
+    case "tpsave": el.disabled = true; try { await saveTpl(k); } catch (e) { el.disabled = false; toast("Không lưu được: " + (e.summary || e.message), 6000); } return true;
+    case "tpopen": mx.open = mx.open === k ? null : k; render(); return true;
+    case "tpcopy": if (tp) await copyText(tp.body, "✓ Đã chép nội dung email mẫu"); return true;
+    case "tpcopys": if (tp) await copyText(tp.subject, "✓ Đã chép tiêu đề"); return true;
+    case "tpdel":
+      if (mx.del !== k) { mx.del = k; render(); setTimeout(() => { if (S.mx && S.mx.del === k) { S.mx.del = null; render(); } }, 3000); return true; }
+      try { await rpc("files/delete_v2", { path: cache[k].path || k }); delete cache[k]; saveCache(); S.mx = {}; render(); toast("✓ Đã xóa email mẫu"); } catch (e) { toast("Không xóa được: " + (e.summary || e.message)); } return true;
+    case "ctnew": S.mx = { cedit: -1 }; render(); setTimeout(() => $("#ct-name")?.focus(), 0); return true;
+    case "ctedit": S.mx = { cedit: +el.dataset.i }; render(); setTimeout(() => $("#ct-name")?.focus(), 0); return true;
+    case "ctcancel": S.mx = {}; render(); return true;
+    case "ctcopy": await copyText(el.dataset.v, "✓ Đã chép " + el.dataset.v); return true;
+    case "ctsave": {
+      const c = { name: $("#ct-name").value.trim(), cn: $("#ct-cn").value.trim(), email: $("#ct-email").value.trim() }, i = +el.dataset.i;
+      if (!c.name) return toast("Nhập tên gọi"), true;
+      if (c.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) return toast("Địa chỉ email chưa đúng"), true;
+      el.disabled = true;
+      try { await editContacts(l => { if (i >= 0 && l[i]) l[i] = c; else l.push(c); return l; }); S.mx = {}; render(); toast("✓ Đã lưu liên hệ"); }
+      catch (e) { el.disabled = false; toast("Không lưu được: " + (e.summary || e.message), 6000); } return true;
+    }
+    case "ctdel": {
+      const i = +el.dataset.i;
+      if (mx.cdel !== i) { mx.cdel = i; render(); setTimeout(() => { if (S.mx && S.mx.cdel === i) { S.mx.cdel = null; render(); } }, 3000); return true; }
+      try { await editContacts(l => l.filter((_, j) => j !== i)); S.mx = {}; render(); toast("✓ Đã xóa liên hệ"); } catch (e) { toast("Không xóa được: " + (e.summary || e.message)); } return true;
+    }
+  }
+  return false;
+}
+
 /* ---------- tự kiểm tra bản mới (trình duyệt hay giữ bản cũ trong bộ nhớ đệm) ---------- */
-const APP_VER = "2026-12-12.5";
+const APP_VER = "2026-12-12.6";
 async function checkUpdate() {
   try {
     const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
