@@ -117,6 +117,8 @@ main{width:100%;max-width:640px;min-width:0;display:flex;flex-direction:column;a
 .hbli{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 22px;border-top:1px solid var(--line)}
 .rnd{width:32px;height:32px;border-radius:50%;border:1px solid #e3e3e3;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}.rnd:disabled{opacity:.35;cursor:default}
 .btn-d.sm{padding:4px 12px;font-size:13px}
+.miss{padding:12px 22px;border-top:1px solid var(--line)}.mtop{display:flex;gap:10px;align-items:baseline}.mdate{font-size:12px;color:var(--mute);white-space:nowrap;min-width:64px}.mtxt{font-size:15px;font-weight:600}
+.mrow{display:flex;gap:8px;margin-top:8px;padding-left:74px}.mreason{flex:1;border:1px solid var(--line2);border-radius:10px;padding:7px 11px;font:inherit;font-size:14px}.mreason:focus{outline:none;border-color:var(--ink)}
 .cmed{border:0;background:none;color:#9a9a9a;cursor:pointer;padding:3px 5px;border-radius:6px;display:flex}.cmed:hover{background:#f2f2f2;color:var(--ink)}
 .cmta{width:100%;box-sizing:border-box;border:1px solid var(--line2);border-radius:12px;padding:8px 12px;font:inherit;font-size:15px;line-height:1.45;margin-top:4px;resize:vertical}.cmta:focus{outline:none;border-color:var(--ink)}
 .cmbar{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:6px}.cmbar .hint{margin-right:auto}.act:disabled{opacity:.4;cursor:default}.act.liked{color:var(--heart)}
@@ -527,7 +529,7 @@ function buildItem(kind, e, text) {
     }
   }
   if (kind === "read") { it.sender = "Andy"; it.folder = "Đọc sách"; it.book = clean(fm.sach); it.parts = [""]; }
-  if (kind === "task") { it.sender = "Andy"; it.folder = "Việc cần làm"; it.tasks = parseTasks(main); it.parts = [""]; }
+  if (kind === "task") { it.sender = "Andy"; it.folder = "Việc cần làm"; it.tasks = parseTasks(main.split(/^## Lý do chưa hoàn thành\s*$/m)[0]); it.reasons = parseReasons(main); it.parts = [""]; }
   return it;
 }
 async function pool(tasks, n = 6) { const res = []; let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < tasks.length) { const k = i++; res[k] = await tasks[k](); } })); return res; }
@@ -784,9 +786,33 @@ function viewFollowing() {
   return topBar("Đang theo dõi") + `<section class="panel"><div class="todaycard" style="background:#fff"><span class="hint" style="font-size:13px">Những bài đang có bình luận (trả lời, FWD, việc cần theo) — bài có bình luận mới nhất ở trên.</span></div>${feedList(list, "Chưa có bài nào đang theo dõi. Viết bình luận vào một bài để theo dõi nó.")}</section>`;
 }
 function viewLiked() { return topBar("Việc quan trọng") + `<section class="panel">${feedList(S.items.filter(x => x.liked), "Chưa thả tim bài nào.")}</section>`; }
-const TASK_NUDGE = "Hôm nay chưa có việc nào. Viết ra 3 việc quan trọng nhất trước khi bắt đầu ngày làm việc.";
+const TASK_NUDGE = "Thêm việc cần làm - đừng biến hôm nay thành ngày thất bại";
+const REASON_H = "## Lý do chưa hoàn thành";
+function parseReasons(body) {   // "- Việc → lý do"
+  const i = body.search(/^## Lý do chưa hoàn thành\s*$/m), out = {}; if (i < 0) return out;
+  for (const l of body.slice(i).split(/\r?\n/).slice(1)) { if (/^#/.test(l)) break; const m = l.match(/^\s*-\s+(.+?)\s+→\s+(.*)$/); if (m) out[norm(m[1])] = m[2].trim(); }
+  return out;
+}
+function setReasonSection(text, reasons, names) {
+  const { raw, body } = splitFm(text); let b = body;
+  const i = b.search(/^## Lý do chưa hoàn thành\s*$/m);
+  if (i >= 0) { const rest = b.slice(i).split(/\r?\n/); let j = 1; while (j < rest.length && !/^#/.test(rest[j])) j++; b = b.slice(0, i).replace(/\s*$/, "\n") + (j < rest.length ? "\n" + rest.slice(j).join("\n") : ""); }
+  const lines = names.filter(n => clean(reasons[norm(n)])).map(n => `- ${clean(n)} → ${clean(reasons[norm(n)])}`);
+  if (lines.length) { const c = b.search(/^## Bình luận\s*$/m), sec = `${REASON_H}\n${lines.join("\n")}\n`; b = c < 0 ? b.replace(/\s*$/, "\n\n") + sec : b.slice(0, c).replace(/\s*$/, "\n\n") + sec + "\n" + b.slice(c); }
+  return raw + b.replace(/\n{3,}/g, "\n\n");
+}
 function viewTasks() {
-  return topBar("Việc cần làm") + `<section class="panel">${todayCard()}</section>
+  const td = today(), all = taskItems(), total = all.reduce((a, x) => a + x.tasks.length, 0), done = all.reduce((a, x) => a + x.tasks.filter(t => t.done).length, 0);
+  const missed = all.filter(x => x.day < td).sort((a, b) => b.day.localeCompare(a.day)).flatMap(x => x.tasks.filter(t => !t.done).map(t => ({ it: x, t, r: (x.reasons || {})[norm(t.text)] || "" })));
+  const noReason = missed.filter(m => !m.r).length;
+  const stats = `<section class="panel" style="padding:16px 22px"><div class="hbstats" style="margin:0;grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div><span>Tổng số việc đã ghi</span><b>${total}</b><small>${all.length} ngày</small></div>
+      <div><span>Đã hoàn thành</span><b>${done}</b><small>${total ? Math.round(done / total * 100) : 0}% số việc</small></div>
+      <div><span>Chưa hoàn thành</span><b>${missed.length}</b><small>${noReason ? `${noReason} việc chưa ghi lý do` : missed.length ? "đã ghi đủ lý do" : "các ngày trước"}</small></div></div></section>`;
+  const missHtml = `<section class="panel"><div class="tabs" style="border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:2px"><b style="font-size:15px">Việc chưa hoàn thành</b><span class="hint">Ghi lý do để nhìn ra điều gì thường cản bạn. Enter để lưu.</span></div>
+    ${missed.length ? missed.map((m, i) => `<div class="miss"><div class="mtop"><span class="mdate">${esc(when(m.it.day, false))}</span><span class="mtxt">${esc(m.t.text)}</span></div>
+      <div class="mrow"><input class="mreason" id="rs-${i}" data-p="${esc(m.it.path)}" data-n="${esc(m.t.text)}" value="${esc(m.r)}" placeholder="Lý do: vì sao việc này chưa xong?" aria-label="Lý do chưa hoàn thành: ${esc(m.t.text)}"><button class="btn-o sm" data-act="rsave" data-i="${i}">Lưu</button></div></div>`).join("") : '<div class="empty">Chưa có việc nào bị bỏ lỡ. Giữ vững!</div>'}</section>`;
+  return topBar("Việc cần làm") + `<section class="panel">${todayCard()}</section>${stats}${missHtml}
     <section class="panel"><div class="tabs" style="border-bottom:1px solid var(--line)"><b style="font-size:15px">Lịch sử theo ngày</b></div>${feedList(taskItems().filter(x => x !== todayTask()), "Chưa có ngày nào.")}</section>`;
 }
 function viewDetail() {
@@ -1123,7 +1149,7 @@ async function submitCompose() {
         await modify(it, x => { for (const k of READ_KEYS) x = setFm(x, k, readVal(k, r[k] ?? (k === "ghi-chep" ? readNotes(r) : ""))); for (const k of READ_OLD) if (splitFm(x).fm[k] !== undefined) x = setFm(x, k, ""); return x; });
       } else {
         const body = taskMd(c.tasks || [], null); if (!body) throw new Error("Nhập ít nhất một việc.");
-        await modify(it, x => replaceMain(x, taskMd(c.tasks || [], x), false));
+        await modify(it, x => { const rs = parseReasons(splitFm(x).body); const y = replaceMain(x, taskMd(c.tasks || [], x), false); return setReasonSection(y, rs, parseTasks(splitFm(y).body).map(t => t.text)); });
       }
     } else if (c.kind === "mail" || c.kind === "note") {   // ======= BÀI MỚI =======
       const body = String(c.body || "").trim(); if (!body) throw new Error("Chưa có nội dung.");
@@ -1168,7 +1194,15 @@ async function submitCompose() {
     await refreshOne(path).catch(() => sync(true)); render();
   } catch (e) { c.busy = false; c.err = e.message === "NEED_LOGIN" ? "Phiên đăng nhập hết hạn — tải lại trang." : (e.message || String(e)); renderCompose(); }
 }
-async function ensureTodayTasks() {   // từ 13/12: mỗi ngày bắt đầu trống, không chuyển việc sang ngày sau
+async function ensureTodayTasks() {   // từ 13/12: mỗi ngày bắt đầu trống. Dọn trang hôm nay mà bản cũ đã tự chép việc dở dang sang.
+  const td = today(); if (td > "2026-12-14" || LS.get("carryfix") === td) return;
+  const it = todayTask(); if (!it || !it.tasks.length || it.tasks.some(t => t.done)) return;
+  const prev = taskItems().filter(x => x.day < td).sort((a, b) => b.day.localeCompare(a.day))[0]; if (!prev) return;
+  const open = prev.tasks.filter(t => !t.done).map(t => norm(t.text));
+  if (it.tasks.length === open.length && it.tasks.every(t => open.includes(norm(t.text)))) {
+    try { await rpc("files/delete_v2", { path: it.path }); delete cache[it.path.toLowerCase()]; saveCache(); index(itemsFromCache()); render(); toast("Đã xóa việc cũ tự chuyển sang hôm nay"); } catch (e) { console.warn(e); return; }
+  }
+  LS.set("carryfix", td);
   return;
   const co = carryOver(); if (!co.length) return;
   const path = abs(`${DIRS.task}/${today()}.md`);
@@ -1400,6 +1434,7 @@ document.addEventListener("click", async ev => {
       case "hbset": case "hbcell": case "hbrange": case "hbmonth": case "hbnew": case "hbedit": case "hbcancel": case "hbsave": case "hbstop": case "hbresume": await hbAction(act, el); break;
       case "cmedit": S.cmEdit = { path: p, i: +el.dataset.i }; render(); setTimeout(() => { const t = $("#cm-ed"); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }, 0); break;
       case "reloadapp": location.replace(location.pathname + "?v=" + Date.now()); break;
+      case "rsave": await saveReason($("#rs-" + el.dataset.i)); break;
       case "cmcancel": S.cmEdit = null; render(); break;
       case "cmsave": await saveCmEdit(p, +el.dataset.i); break;
       case "like": {
@@ -1460,6 +1495,7 @@ document.addEventListener("input", ev => {
 });
 document.addEventListener("keydown", ev => {
   if (ev.target && ev.target.id === "cm-ed") { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); const b = $('[data-act="cmsave"]'); b && b.click(); } else if (ev.key === "Escape") { S.cmEdit = null; render(); } return; }
+  if (ev.target.classList && ev.target.classList.contains("mreason") && ev.key === "Enter") { ev.preventDefault(); saveReason(ev.target); return; }
   if (ev.target.closest && ev.target.closest(".edrow") && ev.key === "Enter") { ev.preventDefault(); $('[data-act="ctsave"]')?.click(); }
   if (ev.target.id === "cmbox" && ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); $('[data-act="comment"]').click(); }
   if (ev.target.closest && ev.target.closest(".mask") && ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); ($('[data-act="post"]') || $('[data-act="aisend"]') || $('[data-act="aisave"]'))?.click(); }
@@ -1610,13 +1646,19 @@ async function mailAction(act, el) {
 }
 
 /* ---------- tự kiểm tra bản mới (trình duyệt hay giữ bản cũ trong bộ nhớ đệm) ---------- */
-const APP_VER = "2026-12-13.1";
+const APP_VER = "2026-12-13.2";
 async function checkUpdate() {
   try {
     const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
     const v = (t.match(/const APP_VER = "([^"]+)"/) || [])[1];
     if (v && v !== APP_VER && !$(".upd")) { const d = document.createElement("div"); d.className = "upd"; d.innerHTML = `Có bản Andy hub mới <button data-act="reloadapp">Tải lại</button>`; document.body.appendChild(d); }
   } catch {}
+}
+async function saveReason(inp) {
+  if (!inp) return; const it = S.byPath[inp.dataset.p.toLowerCase()]; if (!it) return;
+  const rs = { ...(it.reasons || {}), [norm(inp.dataset.n)]: inp.value.trim() };
+  try { await modify(it, x => setReasonSection(x, rs, parseTasks(splitFm(x).body.split(/^## Lý do chưa hoàn thành\s*$/m)[0]).map(t => t.text))); await refreshOne(it.path); render(); toast("✓ Đã lưu lý do"); }
+  catch (e) { toast("Không lưu được: " + (e.summary || e.message), 6000); }
 }
 /* ---------- khởi động ---------- */
 function clearLocal() { ["cursor", "coverfiles", "covers", "avatarP", "avatarRev", "avatarData", "arcbooks", "arcAt", "syncedAt"].forEach(k => LS.set(k, null)); S.covers = {}; S.avatar = null; S.arcBooks = []; }
