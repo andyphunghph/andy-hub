@@ -154,7 +154,7 @@ aside.side{zoom:.9;position:sticky;top:0;align-self:start;padding:14px 28px 20px
 .sbar input{flex:1;border:0;background:none;font-size:15px;outline:none;color:var(--ink);min-width:0}
 .sbar .flt{border:0;background:none;color:#aaa;cursor:pointer;padding:2px}
 .sbox{padding:16px 10px 2px}
-.tasksbox .sitem{padding:8px 0}.tasksbox .st .tn{background:#ffeb85;border-radius:5px;padding:1px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tasksbox .sitem{padding:6px 0}.tasksbox h2 .tn{font-size:inherit;background:#ffeb85;border-radius:6px;padding:1px 7px;margin-left:-7px}.tasksbox .more{display:block;margin-top:8px}.tasksbox .st .tn{background:#ffeb85;border-radius:5px;padding:1px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .sbox h2{margin:0;font-size:17px;font-weight:700}
 .sbox .sub{font-size:13px;color:var(--mute);margin-top:2px}
 .sitem{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 0;cursor:pointer;line-height:1.25}
@@ -693,7 +693,7 @@ function badgeOf(it) {
 }
 function postMenu(it) {
   const open = S.menu === it.path;
-  return `<div class="menu"><button class="more-b" data-act="menu" data-p="${esc(it.path)}" aria-label="Thêm" aria-expanded="${open}">${I.more}</button>${open ? `<div class="menu-pop">${canAI(it) ? `<button data-act="askai" data-p="${esc(it.path)}" style="display:flex;align-items:center;gap:8px">${ci("bubble", 0, 16)}Hỏi Groq AI</button>` : ""}<button data-act="copy" data-p="${esc(it.path)}">Chép đường dẫn file</button>${it.kind === "mail" || it.kind === "note" || it.kind === "task" ? `<button data-act="del" data-p="${esc(it.path)}" style="color:#b3261e">Xóa bài</button>` : ""}</div>` : ""}</div>`;
+  return `<div class="menu"><button class="more-b" data-act="menu" data-p="${esc(it.path)}" aria-label="Thêm" aria-expanded="${open}">${I.more}</button>${open ? `<div class="menu-pop">${canAI(it) ? `<button data-act="askai" data-p="${esc(it.path)}" style="display:flex;align-items:center;gap:8px">${ci("bubble", 0, 16)}Hỏi Groq AI</button>` : ""}${it.kind === "lesson" && it.daily ? `<button data-act="tocourse" data-p="${esc(it.path)}">Chuyển sang Bài học đang học</button>` : ""}<button data-act="copy" data-p="${esc(it.path)}">Chép đường dẫn file</button>${it.kind === "mail" || it.kind === "note" || it.kind === "task" ? `<button data-act="del" data-p="${esc(it.path)}" style="color:#b3261e">Xóa bài</button>` : ""}</div>` : ""}</div>`;
 }
 function head(it, i = 0, menu = true) {
   return `<div class="ph"><span class="who">${esc(it.sender)}</span>${it.folder ? `<span class="sep">›</span><span class="fold">${esc(it.folder)}</span>` : ""}<span class="time" title="${esc(it.t)}">${esc(whenShort(it.t, it.showTime))}</span>${i === 0 ? `<span class="badge b-${it.kind}">${esc(badgeOf(it))}</span>` : ""}${menu && i === 0 ? postMenu(it) : ""}</div>`;
@@ -707,8 +707,7 @@ function readHtml(it, full) {
 }
 function tasksHtml(it) {
   if (!it.tasks.length) return '<div class="md"><p style="color:#8a8a8a">(chưa có việc nào)</p></div>';
-  const st = new Map(taskStats().map(s => [norm(s.name), s]));
-  return `<div class="tasks">${it.tasks.map((t, i) => { const s = st.get(norm(t.text)); return `<button class="task${t.done ? " done" : ""}" data-act="tick" data-p="${esc(it.path)}" data-i="${i}" aria-pressed="${t.done}"><span class="ck">${t.done ? I.check : ""}</span><span class="tt">${esc(t.text)}</span>${s && s.streak ? `<span class="streak">🔥 ${s.streak} ngày</span>` : ""}</button>`; }).join("")}</div>`;
+  return `<div class="tasks">${it.tasks.map((t, i) => { return `<button class="task${t.done ? " done" : ""}" data-act="tick" data-p="${esc(it.path)}" data-i="${i}" aria-pressed="${t.done}"><span class="ck">${t.done ? I.check : ""}</span><span class="tt">${esc(t.text)}</span></button>`; }).join("")}</div>`;
 }
 function partHtml(it, i, full) {     // nội dung một phần của bài
   const n = it.parts.length, cnt = n > 1 ? `<span class="cnt">${i + 1}/${n}</span>` : "";
@@ -761,8 +760,7 @@ function feedList(list, emptyMsg) { const L = S.limit || 60; return list.length 
 function todayCard() {
   const it = todayTask();
   if (it) return `<div class="todaycard"><div class="ph"><h3>3 việc phải làm hôm nay</h3><span class="time">${it.tasks.filter(t => t.done).length}/${it.tasks.length} xong</span></div>${tasksHtml(it)}<div class="acts"><button class="act" data-act="edit" data-p="${esc(it.path)}">${I.edit}Sửa danh sách</button></div></div>`;
-  const co = carryOver();
-  return `<div class="todaycard"><div class="ph"><h3>3 việc phải làm hôm nay</h3></div><p style="margin:6px 0 10px;color:#6b6b6b;font-size:14px">${co.length ? `Chuyển từ hôm trước (chưa xong): ${co.map(esc).join(" · ")}` : "Hôm nay chưa đặt việc nào."}</p><button class="btn-o" data-act="compose" data-k="task">Đặt 3 việc hôm nay</button></div>`;
+  return `<div class="todaycard"><div class="ph"><h3>3 việc phải làm hôm nay</h3></div><p style="margin:6px 0 10px;color:#6b6b6b;font-size:14px">${TASK_NUDGE}</p><button class="btn-o" data-act="compose" data-k="task">Đặt 3 việc hôm nay</button></div>`;
 }
 function viewFeed() {
   const list = S.filter === "all" ? S.items.filter(x => x.kind !== "task") : S.items.filter(x => x.kind === S.filter);   // việc cần làm chỉ ở trang Việc cần làm
@@ -786,11 +784,9 @@ function viewFollowing() {
   return topBar("Đang theo dõi") + `<section class="panel"><div class="todaycard" style="background:#fff"><span class="hint" style="font-size:13px">Những bài đang có bình luận (trả lời, FWD, việc cần theo) — bài có bình luận mới nhất ở trên.</span></div>${feedList(list, "Chưa có bài nào đang theo dõi. Viết bình luận vào một bài để theo dõi nó.")}</section>`;
 }
 function viewLiked() { return topBar("Việc quan trọng") + `<section class="panel">${feedList(S.items.filter(x => x.liked), "Chưa thả tim bài nào.")}</section>`; }
+const TASK_NUDGE = "Hôm nay chưa có việc nào. Viết ra 3 việc quan trọng nhất trước khi bắt đầu ngày làm việc.";
 function viewTasks() {
-  const st = taskStats();
   return topBar("Việc cần làm") + `<section class="panel">${todayCard()}</section>
-    <section class="panel"><div class="tabs" style="border-bottom:1px solid var(--line)"><b style="font-size:15px">Tất cả việc · xếp theo chuỗi</b></div>
-    ${st.length ? `<table class="tbl"><thead><tr><th>Việc</th><th style="text-align:right">Chuỗi</th><th style="text-align:right">Hoàn thành</th><th style="text-align:right">Lần cuối</th></tr></thead><tbody>${st.map(s => `<tr><td>${s.today === "done" ? "✅ " : s.today === "open" ? "⭕ " : ""}${esc(s.name)}</td><td class="n">${s.streak ? "🔥 " + s.streak : "—"}</td><td class="n">${s.total}</td><td class="n">${s.last ? esc(when(s.last, false)) : "—"}</td></tr>`).join("")}</tbody></table>` : '<div class="empty">Chưa có việc nào. Đặt 3 việc đầu tiên ở ô phía trên.</div>'}</section>
     <section class="panel"><div class="tabs" style="border-bottom:1px solid var(--line)"><b style="font-size:15px">Lịch sử theo ngày</b></div>${feedList(taskItems().filter(x => x !== todayTask()), "Chưa có ngày nào.")}</section>`;
 }
 function viewDetail() {
@@ -985,11 +981,9 @@ async function hbAction(act, el) {
   }
 }
 function sideHtml() {
-  const st = taskStats().slice(0, 3), books = readingBooks().slice(0, 3);
-  const taskRow = s => `<button class="sitem" data-act="${s.today === "open" || s.today === "done" ? "tickname" : "go"}" data-v="tasks" data-n="${esc(s.name)}">
-      <div class="st">${s.today ? `<span class="ck" style="width:18px;height:18px;flex-basis:18px;${s.today === "done" ? "background:#0f0f0f;border-color:#0f0f0f" : ""}">${s.today === "done" ? I.check : ""}</span>` : ""}<span class="tn">${esc(s.name)}</span></div>
-      <div class="sd">${s.streak ? `Chuỗi ${s.streak} ngày liên tiếp` : "Chưa có chuỗi"} · ${s.today === "done" ? "hôm nay đã xong" : s.today === "open" ? "hôm nay chưa xong — bấm để tích" : "không có trong hôm nay"}</div>
-      <span class="spill">${s.total} hoàn thành</span></button>`;
+  const tt = todayTask(), books = readingBooks().slice(0, 3);
+  const taskRow = (t, i) => `<button class="sitem" data-act="tick" data-p="${esc(tt.path)}" data-i="${i}" aria-pressed="${t.done}">
+      <div class="st"><span class="ck" style="width:18px;height:18px;flex-basis:18px;${t.done ? "background:#0f0f0f;border-color:#0f0f0f" : ""}">${t.done ? I.check : ""}</span><span class="tn"${t.done ? ' style="text-decoration:line-through;opacity:.6"' : ""}>${esc(t.text)}</span></div></button>`;
   const bookRow = b => {
     const c = S.covers[norm(b.name)], pct = b.tot ? Math.min(100, Math.round(b.at / b.tot * 100)) : 0;
     return `<div class="book"><label class="cover" title="Bấm để tải ảnh bìa lên">${c ? `<img src="${esc(c)}" alt="">` : esc(initials(b.name))}<input type="file" accept="image/*" data-cover="${esc(b.name)}" style="display:none"></label>
@@ -997,9 +991,9 @@ function sideHtml() {
       <button class="readon" data-act="readon" data-b="${esc(b.name)}">Đọc tiếp</button></div>`;
   };
   return `<div class="sbar">${I.search(18)}<input id="q2" type="search" placeholder="Tìm kiếm" value="${esc(S.view === "search" ? "" : S.q2 || "")}" aria-label="Tìm kiếm"><button class="flt" data-act="nav" data-k="search" aria-label="Tìm nâng cao">${I.filter}</button></div>
-    <div class="sbox tasksbox"><h2>Việc cần làm</h2><div class="sub">3 việc có chuỗi cao nhất · tích khi xong</div>
-      ${st.length ? st.map(taskRow).join("") : '<p class="sd" style="color:#8a8a8a;font-size:13px;margin:12px 0">Chưa có việc nào.</p>'}
-      <button class="more" data-act="go" data-v="tasks">Hiển thị thêm</button></div>
+    <div class="sbox tasksbox"><h2><span class="tn">Việc cần làm</span></h2><div class="sub">Hôm nay${tt && tt.tasks.length ? ` · ${tt.tasks.filter(t => t.done).length}/${tt.tasks.length} xong` : ""}</div>
+      ${tt && tt.tasks.length ? tt.tasks.map(taskRow).join("") : `<p class="sd" style="color:#6b6b6b;font-size:13px;margin:10px 0;line-height:1.45">${TASK_NUDGE}</p><button class="btn-o sm" data-act="compose" data-k="task">Viết 3 việc hôm nay</button>`}
+      <button class="more" data-act="go" data-v="tasks">Lịch sử theo ngày</button></div>
     <div class="sbox" style="padding-top:10px"><h2 style="font-size:17px">Sách đang đọc</h2>
       ${books.length ? books.map(bookRow).join("") : '<p class="sd" style="color:#8a8a8a;font-size:13px;margin:12px 0">Chưa có sách nào — ghi buổi đọc đầu tiên bằng nút Đăng › Đọc sách.</p>'}
       <button class="more" data-act="filterread">Xem nhật ký đọc</button></div>`;
@@ -1022,6 +1016,12 @@ function composeFromItem(it) {   // mở hộp đăng bài ở chế độ sửa
   if (it.kind === "mail") Object.assign(c, { sender: it.sender, folder: it.folder, time: it.t.replace(" ", "T"), subj: it.subject, body: it.main });
   if (it.kind === "note") Object.assign(c, { group: it.folder, body: it.main });
   if (it.kind === "lesson" && !it.daily) Object.assign(c, { title: it.title, topic: it.topic, body: it.main.replace(/^#\s+.*$/m, "").trim() });
+  if (it.kind === "lesson" && it.daily && S.toCourse) {   // chuyển "Bài học hôm nay" → "Bài học đang học"
+    const sec = it.sec, nd = String(sec["Nội dung ngày hôm nay"] || "").trim(), first = (nd.split(/\r?\n/).find(l => l.trim()) || "").replace(/^[#>*\-\s]+/, "").trim();
+    const extra = ["Điều tôi đã làm được", "Điều tôi chưa làm được", "Điều tôi cần thay đổi", "5 điều biết ơn"].filter(k => hasText(sec[k])).map(k => `### ${k}\n${String(sec[k]).trim()}`).join("\n\n");
+    const useT = first && first.length <= 80, rest = useT ? nd.replace(/^\s*[^\n]*\n?/, "").trim() : nd;
+    Object.assign(c, { edit: null, lk: "course", title: useT ? first : "", topic: "", body: [rest, extra].filter(Boolean).join("\n\n"), moveFrom: it.path, date: it.name });
+  }
   if (it.kind === "lesson" && it.daily) { const s = it.sec; c.daily = { "noi-dung": (s["Nội dung ngày hôm nay"] || "").trim(), "lam-duoc": bl(s["Điều tôi đã làm được"]), "chua-lam": bl(s["Điều tôi chưa làm được"]), "thay-doi": bl(s["Điều tôi cần thay đổi"]), grat: bl(s["5 điều biết ơn"]).split("\n").filter(Boolean) }; c.dailyDate = it.name; }
   if (it.kind === "read") c.read = { ...it.fm };
   if (it.kind === "task") c.tasks = it.tasks.map(t => t.text);
@@ -1041,7 +1041,7 @@ function renderCompose() {
       <label class="field">Nội dung<textarea id="c-body" rows="8" placeholder="Có gì mới? · gõ [[ ]] để nhắc tới ghi chú khác">${esc(c.body || "")}</textarea></label>
       <div class="hint">Bài dài tự tách thành chuỗi. Muốn tự ngắt: viết một dòng chỉ có ---</div>`;
   else if (c.kind === "lesson") {
-    if (!c.edit) f = `<div class="tabs" style="padding:0;border:0">${[["course", "Bài học đang học"], ["daily", "Bài học hôm nay"]].map(([k, l]) => `<button class="chip${c.lk === k ? " on" : ""}" data-act="lk" data-k="${k}">${l}</button>`).join("")}</div>`;
+    if (!c.edit && !c.moveFrom) f = `<div class="tabs" style="padding:0;border:0">${[["course", "Bài học đang học"], ["daily", "Bài học hôm nay"]].map(([k, l]) => `<button class="chip${c.lk === k ? " on" : ""}" data-act="lk" data-k="${k}">${l}</button>`).join("")}</div>`;
     if (c.lk === "daily") {
       const d = c.daily || {};
       f += [["noi-dung", "Nội dung ngày hôm nay", 4], ["lam-duoc", "Điều tôi đã làm được", 3], ["chua-lam", "Điều tôi chưa làm được", 3], ["thay-doi", "Điều tôi cần thay đổi", 3]].map(([k, l, r]) => `<label class="field">${l}<textarea id="c-${k}" rows="${r}">${esc(d[k] || "")}</textarea></label>`).join("")
@@ -1060,7 +1060,7 @@ function renderCompose() {
       <div class="hint">Gõ lại đúng tên việc cũ để nối chuỗi. Việc chưa tích sẽ tự chuyển sang ngày hôm sau.</div>`;
   }
   const who = c.kind === "mail" ? (c.sender || "?") : "Andy";
-  const title = c.edit ? "Sửa bài" : c.kind === "lesson" && c.lk === "daily" ? "Bài học hôm nay" : c.kind === "read" ? "Nhật ký đọc hôm nay" : c.kind === "task" ? "Việc cần làm hôm nay" : "Bài mới";
+  const title = c.moveFrom ? "Chuyển sang Bài học đang học" : c.edit ? "Sửa bài" : c.kind === "lesson" && c.lk === "daily" ? "Bài học hôm nay" : c.kind === "read" ? "Nhật ký đọc hôm nay" : c.kind === "task" ? "Việc cần làm hôm nay" : "Bài mới";
   m.innerHTML = `<div class="mhead"><button data-act="closecompose">Hủy</button><b>${title}</b><span style="width:30px"></span></div>
     <div class="mbox">${c.edit ? "" : `<div class="tabs" role="tablist">${kinds.map(([k, l]) => `<button class="chip${c.kind === k ? " on" : ""}" data-act="kind" data-k="${k}">${l}</button>`).join("")}</div>`}
     <div class="mbody">${avatar(who)}<div class="mcol">${f}${c.err ? `<div class="err">${esc(c.err)}</div>` : ""}</div></div>
@@ -1139,9 +1139,10 @@ async function submitCompose() {
       if (c.kind === "mail") await addContact(fm["nguoi-gui"]).catch(() => {});
     } else if (c.kind === "lesson" && c.lk === "course") {
       const title = clean(c.title); if (!title) throw new Error("Nhập tên bài học.");
-      path = abs(`${DIRS.lesson}/${td} ${safeName(title)}.md`);
+      const dd = c.date || td; path = abs(`${DIRS.lesson}/${dd} ${safeName(title)}.md`);
       c.busy = true; renderCompose();
-      await upload(path, `---\nloai: bai-hoc\nngay: ${td}\nchu-de: ${yv(clean(c.topic))}\nnguon: \n---\n# ${title}\n\n## Nội dung\n${String(c.body || "").trim()}\n\n## Điều tôi rút ra\n${listMd(c.takeaway)}\n\n## Áp dụng thế nào\n${listMd(c.apply)}\n`);
+      await upload(path, `---\nloai: bai-hoc\nngay: ${dd}\nchu-de: ${yv(clean(c.topic))}\nnguon: \n---\n# ${title}\n\n## Nội dung\n${String(c.body || "").trim()}\n\n## Điều tôi rút ra\n${listMd(c.takeaway)}\n\n## Áp dụng thế nào\n${listMd(c.apply)}\n`);
+      if (c.moveFrom) { await rpc("files/delete_v2", { path: c.moveFrom }).catch(() => {}); delete cache[c.moveFrom.toLowerCase()]; saveCache(); index(itemsFromCache()); }
     } else if (c.kind === "lesson") {
       path = abs(`${DIRS.lesson}/${td}.md`); c.busy = true; renderCompose();
       let rev, old = ""; try { const cur = await download(path); rev = cur.rev; old = cur.text; } catch (e) { if (e.status !== 409) throw e; }
@@ -1167,8 +1168,8 @@ async function submitCompose() {
     await refreshOne(path).catch(() => sync(true)); render();
   } catch (e) { c.busy = false; c.err = e.message === "NEED_LOGIN" ? "Phiên đăng nhập hết hạn — tải lại trang." : (e.message || String(e)); renderCompose(); }
 }
-async function ensureTodayTasks() {   // tạo trang việc hôm nay từ việc chưa xong hôm trước (quy tắc chuyển ngày)
-  if (todayTask()) return;
+async function ensureTodayTasks() {   // từ 13/12: mỗi ngày bắt đầu trống, không chuyển việc sang ngày sau
+  return;
   const co = carryOver(); if (!co.length) return;
   const path = abs(`${DIRS.task}/${today()}.md`);
   try { await rpc("files/get_metadata", { path }); await refreshOne(path); render(); return; } catch {}   // đã có (tạo ở máy khác) thì thôi
@@ -1415,6 +1416,7 @@ document.addEventListener("click", async ev => {
       }
       case "menu": S.menu = S.menu === p ? null : p; render(); break;
       case "copy": await navigator.clipboard.writeText(relOf(p || S.detail.path)).catch(() => {}); S.menu = null; toast("Đã chép đường dẫn"); render(); break;
+      case "tocourse": { const it = S.byPath[p.toLowerCase()]; S.menu = null; S.toCourse = true; S.compose = composeFromItem(it); S.toCourse = false; renderCompose(); break; }
       case "edit": { const it = S.byPath[(p || S.detail.path).toLowerCase()]; S.menu = null; S.compose = composeFromItem(it); renderCompose(); break; }
       case "del": {
         const it = S.byPath[(p || S.detail.path).toLowerCase()]; S.menu = null;
@@ -1608,7 +1610,7 @@ async function mailAction(act, el) {
 }
 
 /* ---------- tự kiểm tra bản mới (trình duyệt hay giữ bản cũ trong bộ nhớ đệm) ---------- */
-const APP_VER = "2026-12-12.7";
+const APP_VER = "2026-12-13.1";
 async function checkUpdate() {
   try {
     const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
