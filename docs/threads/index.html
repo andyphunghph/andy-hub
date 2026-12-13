@@ -119,6 +119,11 @@ main{width:100%;max-width:640px;min-width:0;display:flex;flex-direction:column;a
 .btn-d.sm{padding:4px 12px;font-size:13px}
 .miss{padding:12px 22px;border-top:1px solid var(--line)}.mtop{display:flex;gap:10px;align-items:baseline}.mdate{font-size:12px;color:var(--mute);white-space:nowrap;min-width:64px}.mtxt{font-size:15px;font-weight:600}
 .mrow{display:flex;gap:8px;margin-top:8px;padding-left:74px}.mreason{flex:1;border:1px solid var(--line2);border-radius:10px;padding:7px 11px;font:inherit;font-size:14px}.mreason:focus{outline:none;border-color:var(--ink)}
+.hbgrp{border-top:1px solid var(--line)}.hbgh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 22px 4px}.hbgh b{font-size:15px}
+.hbgrp .hbrow{border-top:0;padding-top:10px}.hbgrp .hbrow+.hbrow{border-top:1px dashed #ececec}
+.btn-o:disabled{opacity:.4;cursor:default}
+.hbgf{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 22px 14px}
+.hbst.pos{color:#14532d;background:#dcfce7}.hbtag{font-size:10px;font-weight:700;color:#14532d;background:#dcfce7;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
 .cmed{border:0;background:none;color:#9a9a9a;cursor:pointer;padding:3px 5px;border-radius:6px;display:flex}.cmed:hover{background:#f2f2f2;color:var(--ink)}
 .cmta{width:100%;box-sizing:border-box;border:1px solid var(--line2);border-radius:12px;padding:8px 12px;font:inherit;font-size:15px;line-height:1.45;margin-top:4px;resize:vertical}.cmta:focus{outline:none;border-color:var(--ink)}
 .cmbar{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:6px}.cmbar .hint{margin-right:auto}.act:disabled{opacity:.4;cursor:default}.act.liked{color:var(--heart)}
@@ -832,12 +837,12 @@ function hbParseList(t) {
   for (const sec of body.split(/^## /m).slice(1)) {
     const lines = sec.split(/\r?\n/), name = clean(lines[0]); if (!name) continue;
     const get = k => { const l = lines.find(x => new RegExp("^\\s*-\\s*" + k + "\\s*:", "i").test(x)); return l ? clean(l.replace(/^[^:]*:/, "")) : ""; };
-    out.push({ id: get("Mã") || "h" + (out.length + 1), name, goal: get("Mục tiêu"), levels: [get("Mức 1"), get("Mức 2"), get("Mức 3")], start: get("Bắt đầu"), active: !/ngừng/i.test(get("Trạng thái")) });
+    out.push({ id: get("Mã") || "h" + (out.length + 1), name, goal: get("Mục tiêu"), levels: [get("Mức 1"), get("Mức 2"), get("Mức 3")], start: get("Bắt đầu"), active: !/ngừng/i.test(get("Trạng thái")), type: /tích cực/i.test(get("Loại")) ? "pos" : "neg" });
   }
   return out;
 }
-const hbListText = list => `---\nloai: thoi-quen\n---\n# Thói quen cần thay đổi\n\n> Mỗi thói quen có 3 mức: làm được mức nào trước khi thói quen cũ xảy ra thì được bấy nhiêu điểm. Điểm hằng ngày nằm trong các file theo tháng (vd 2026-12.md).\n\n` +
-  list.map(h => `## ${clean(h.name)}\n- Mã: ${h.id}\n- Mục tiêu: ${clean(h.goal)}\n- Mức 1: ${clean(h.levels[0])}\n- Mức 2: ${clean(h.levels[1])}\n- Mức 3: ${clean(h.levels[2])}\n- Bắt đầu: ${h.start || today()}\n- Trạng thái: ${h.active ? "đang theo dõi" : "ngừng"}\n`).join("\n");
+const hbListText = list => `---\nloai: thoi-quen\n---\n# Thói quen\n\n> Mỗi thói quen có 3 mức, làm được mức nào thì được bấy nhiêu điểm. Loại "cần thay đổi": mức làm được trước khi thói quen cũ xảy ra. Loại "tích cực": mức làm được trong ngày. Điểm hằng ngày nằm trong các file theo tháng (vd 2026-12.md).\n\n` +
+  list.map(h => `## ${clean(h.name)}\n- Mã: ${h.id}\n- Loại: ${h.type === "pos" ? "tích cực" : "cần thay đổi"}\n- Mục tiêu: ${clean(h.goal)}\n- Mức 1: ${clean(h.levels[0])}\n- Mức 2: ${clean(h.levels[1])}\n- Mức 3: ${clean(h.levels[2])}\n- Bắt đầu: ${h.start || today()}\n- Trạng thái: ${h.active ? "đang theo dõi" : "ngừng"}\n`).join("\n");
 function hbParseMonth(t, ym) {   // bảng Markdown: | Ngày | Tên (h1) | … | Tổng |
   const sc = {}, rows = String(t || "").split(/\r?\n/).filter(l => /^\s*\|/.test(l)); if (!rows.length) return sc;
   const cells = l => l.trim().replace(/^\||\|$/g, "").split("|").map(x => x.trim());
@@ -892,7 +897,9 @@ function viewProfile() {
   const yearTotal = Object.keys(scores).filter(d => d.startsWith(y)).reduce((a, d) => a + hbDayTotal(scores, d), 0);
   const mDays = Object.keys(scores).filter(d => d.startsWith(td.slice(0, 7))), monthTotal = mDays.reduce((a, d) => a + hbDayTotal(scores, d), 0);
   const fullDays = Object.keys(scores).filter(d => d.startsWith(y) && act.length && act.every(h => val(d, h.id) === 3)).length;
-  const elapsed = +td.slice(8), maxN = Math.max(1, act.length) * 3, maxAllowed = HB_MAX + (act.some(h => hStreak(h) >= 30) ? 1 : 0);
+  const elapsed = +td.slice(8), maxN = Math.max(1, act.length) * 3, maxFor = t => HB_MAX + (act.some(h => h.type === t && hStreak(h) >= 30) ? 1 : 0), cnt = t => act.filter(h => h.type === t).length;
+  const GT = { neg: { title: "Thói quen cần thay đổi", hint: "Chọn mức bạn làm được trước khi thói quen cũ xảy ra", empty: "Thêm thói quen bạn muốn bỏ, kèm 3 mức thay thế.", name: "Thói quen cần thay đổi", nph: "vd: Hút thuốc ngay khi thức dậy", gph: "vd: Làm điều tốt cho cơ thể trước điếu thuốc đầu tiên", lph: ["vd: Uống nước", "vd: + Tập thể dục", "vd: + Tắm xong"] },
+    pos: { title: "Thói quen tích cực", hint: "Chọn mức bạn làm được hôm nay", empty: "Thêm thói quen tốt bạn muốn xây dựng, kèm 3 mức.", name: "Thói quen muốn xây dựng", nph: "vd: Đọc sách mỗi ngày", gph: "vd: Đọc hết 12 cuốn trong năm 2027", lph: ["vd: Đọc 5 trang", "vd: Đọc 15 trang", "vd: Đọc 1 chương + ghi chép"] } };
   const todayTot = act.reduce((a, h) => a + (val(td, h.id) || 0), 0);
   // biểu đồ
   const range = S.hbRange || "month"; let bars = [], bmax = maxN, btitle;
@@ -901,7 +908,7 @@ function viewProfile() {
   else { btitle = `Điểm mỗi tháng · ${y}`; for (let i = 1; i <= 12; i++) { const p = `${y}-${String(i).padStart(2, "0")}`; bars.push({ v: Object.keys(scores).filter(d => d.startsWith(p)).reduce((a, d) => a + hbDayTotal(scores, d), 0), l: "T" + i }); } bmax = Math.max(1, ...bars.map(b => b.v)); }
   const barsHtml = `<div class="hbbars">${bars.map(b => `<div class="hbb"><span>${b.v || ""}</span><i style="height:${Math.max(3, Math.round(b.v / bmax * 130))}px;background:${b.v ? "#0f0f0f" : "#ededed"}"></i></div>`).join("")}</div><div class="hbbl">${bars.map(b => `<span>${b.l}</span>`).join("")}</div>`;
   // bảng tháng
-  const [yy, mm] = ym.split("-").map(Number), nd = new Date(yy, mm, 0).getDate(), rows = list.filter(h => h.active || Object.keys(scores).some(d => d.startsWith(ym) && val(d, h.id) != null));
+  const [yy, mm] = ym.split("-").map(Number), nd = new Date(yy, mm, 0).getDate(), rows = list.filter(h => h.active || Object.keys(scores).some(d => d.startsWith(ym) && val(d, h.id) != null)).sort((a, b) => (a.type === "pos") - (b.type === "pos"));
   const dkey = i => `${ym}-${String(i).padStart(2, "0")}`;
   const grid = rows.length ? `<div class="hbgrid-w"><div class="hbgrid" style="grid-template-columns:104px repeat(${nd}, minmax(12px, 1fr)) 34px">
       <span></span>${Array.from({ length: nd }, (_, i) => `<span class="hbdn">${i + 1}</span>`).join("")}<span class="hbdn" style="text-align:right;color:var(--ink);font-weight:600">Tổng</span>
@@ -911,12 +918,22 @@ function viewProfile() {
   // cả năm
   const months = Array.from({ length: 12 }, (_, i) => { const p = `${y}-${String(i + 1).padStart(2, "0")}`; return Object.keys(scores).filter(d => d.startsWith(p)).reduce((a, d) => a + hbDayTotal(scores, d), 0); }), mmax = Math.max(1, ...months);
   // quản lý
-  const ed = S.hbEdit, editing = ed && (ed === "new" ? { id: "", name: "", goal: "", levels: ["", "", ""] } : list.find(h => h.id === ed));
-  const form = h => `<div class="tpform" style="padding:14px 22px;background:#fcfcfc;border-top:1px solid var(--line)">
-      <label class="field">Thói quen cần thay đổi<input id="hb-name" value="${esc(h.name)}" placeholder="vd: Hút thuốc ngay khi thức dậy"></label>
-      <label class="field">Mục tiêu<input id="hb-goal" value="${esc(h.goal)}" placeholder="vd: Làm điều tốt cho cơ thể trước điếu thuốc đầu tiên"></label>
-      <div class="row">${[0, 1, 2].map(i => `<label class="field">Mức ${i + 1} · ${i + 1} điểm<input id="hb-l${i}" value="${esc(h.levels[i] || "")}" placeholder="${["vd: Uống nước", "vd: + Tập thể dục", "vd: + Tắm xong"][i]}"></label>`).join("")}</div>
-      <div class="cmbar">${ed !== "new" ? `<button class="lnk" style="color:#b3261e;margin-right:auto;font-size:13px;font-weight:600;text-decoration:none" data-act="hbstop" data-id="${h.id}">${S.hbStopAsk === h.id ? "Bấm lần nữa để ngừng theo dõi" : "Ngừng theo dõi"}</button>` : `<span class="hint" style="margin-right:auto">Lưu tại ${esc(HABIT_LIST)}</span>`}<button class="btn-o" data-act="hbcancel">Hủy</button><button class="btn" data-act="hbsave" data-id="${esc(h.id)}">Lưu</button></div></div>`;
+  const ed = S.hbEdit, editing = ed && (ed === "new" ? { id: "", name: "", goal: "", levels: ["", "", ""], type: S.hbNewType || "neg" } : list.find(h => h.id === ed));
+  const form = h => { const g = GT[h.type || "neg"]; return `<div class="tpform" style="padding:14px 22px;background:#fcfcfc;border-top:1px solid var(--line)">
+      <label class="field">${g.name}<input id="hb-name" value="${esc(h.name)}" placeholder="${g.nph}"></label>
+      <label class="field">Mục tiêu<input id="hb-goal" value="${esc(h.goal)}" placeholder="${g.gph}"></label>
+      <div class="row">${[0, 1, 2].map(i => `<label class="field">Mức ${i + 1} · ${i + 1} điểm<input id="hb-l${i}" value="${esc(h.levels[i] || "")}" placeholder="${g.lph[i]}"></label>`).join("")}</div>
+      <div class="cmbar">${ed !== "new" ? `<button class="lnk" style="color:#b3261e;margin-right:auto;font-size:13px;font-weight:600;text-decoration:none" data-act="hbstop" data-id="${h.id}">${S.hbStopAsk === h.id ? "Bấm lần nữa để ngừng theo dõi" : "Ngừng theo dõi"}</button>` : `<span class="hint" style="margin-right:auto">Lưu tại ${esc(HABIT_LIST)}</span>`}<button class="btn-o" data-act="hbcancel">Hủy</button><button class="btn" data-act="hbsave" data-id="${esc(h.id)}">Lưu</button></div></div>`; };
+  const hbRowHtml = h => { const v = val(td, h.id), st = hStreak(h); return `<div class="hbrow">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div style="min-width:0"><div style="font-size:15px;font-weight:700">${esc(h.name)}</div>${h.goal ? `<div class="hint" style="margin-top:2px;font-size:13px">Mục tiêu: ${esc(h.goal)}</div>` : ""}</div>
+        <span class="hbst${h.type === "pos" ? " pos" : ""}">${ph("fire", 0, 14)}Chuỗi ${st} ngày</span></div>
+      <div class="hbopts">${[0, 1, 2, 3].map(n => `<button class="hbopt${v === n ? " on" : ""}" data-act="hbset" data-d="${td}" data-id="${h.id}" data-v="${n}" aria-pressed="${v === n}" style="${v === n ? `background:${n ? HB_COLORS[n] : "#f1f1f1"};border-color:#0f0f0f` : ""}"><b>${n} điểm</b><span>${esc(n ? h.levels[n - 1] || "Mức " + n : "Chưa làm")}</span></button>`).join("")}</div></div>`; };
+  const group = t => { const g = GT[t], hs = act.filter(h => h.type === t), mx = maxFor(t), full = hs.length >= mx, adding = ed === "new" && (S.hbNewType || "neg") === t;
+    return `<div class="hbgrp"><div class="hbgh"><div><b>${g.title}</b><div class="hint" style="margin-top:2px">${g.hint}</div></div><span class="hint">${hs.length}/${mx}</span></div>
+      ${hs.map(hbRowHtml).join("")}
+      ${!hs.length && !adding ? `<div class="empty" style="padding:14px 22px">${g.empty}</div>` : ""}
+      ${adding ? form(editing) : ""}
+      <div class="hbgf"><span class="hint">${full ? `Tối đa ${mx} thói quen. Mở thêm khi một thói quen ${t === "pos" ? "tích cực" : "cần thay đổi"} đạt chuỗi 30 ngày.` : ""}</span>${adding ? "" : `<button class="btn-o sm" data-act="hbnew" data-t="${t}" ${full ? "disabled" : ""}>+ Thêm thói quen</button>`}</div></div>`; };
   const stopped = list.filter(h => !h.active);
   return topBar("Trang cá nhân") + `
   <section class="panel" style="padding:18px 22px;display:flex;align-items:center;gap:16px">
@@ -926,18 +943,10 @@ function viewProfile() {
   </section>
   <section class="panel">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 22px 10px">
-      <div><h2 style="margin:0;font-size:17px">Hôm nay · ${["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"][new Date(td + "T12:00").getDay()]}, ${+td.slice(8)}/${+td.slice(5, 7)}</h2><div class="hint" style="margin-top:3px">Chọn mức bạn làm được trước khi thói quen cũ xảy ra</div></div>
+      <div><h2 style="margin:0;font-size:17px">Hôm nay · ${["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"][new Date(td + "T12:00").getDay()]}, ${+td.slice(8)}/${+td.slice(5, 7)}</h2><div class="hint" style="margin-top:3px">Ghi điểm cho từng thói quen · mỗi thói quen tối đa 3 điểm</div></div>
       ${act.length ? `<div style="text-align:right"><div style="font-size:26px;font-weight:700;line-height:1">${todayTot}<span style="font-size:15px;color:#8a8a8a"> / ${maxN}</span></div><div class="hint" style="margin-top:4px">điểm hôm nay</div></div>` : ""}
     </div>
-    ${act.map(h => { const v = val(td, h.id), st = hStreak(h); return `<div class="hbrow">
-      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div style="min-width:0"><div style="font-size:15px;font-weight:700">${esc(h.name)}</div>${h.goal ? `<div class="hint" style="margin-top:2px;font-size:13px">Mục tiêu: ${esc(h.goal)}</div>` : ""}</div>
-        <span class="hbst">${ph("fire", 0, 14)}Chuỗi ${st} ngày</span></div>
-      <div class="hbopts">${[0, 1, 2, 3].map(n => `<button class="hbopt${v === n ? " on" : ""}" data-act="hbset" data-d="${td}" data-id="${h.id}" data-v="${n}" aria-pressed="${v === n}" style="${v === n ? `background:${n ? HB_COLORS[n] : "#f1f1f1"};border-color:#0f0f0f` : ""}"><b>${n} điểm</b><span>${esc(n ? h.levels[n - 1] || "Mức " + n : "Chưa làm")}</span></button>`).join("")}</div></div>`; }).join("")}
-    ${!act.length && ed !== "new" ? `<div class="empty">Chưa có thói quen nào. Thêm thói quen đầu tiên bạn muốn thay đổi, kèm 3 mức điểm.</div>` : ""}
-    ${ed === "new" ? form(editing) : ""}
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 22px 16px;border-top:1px solid var(--line)">
-      <span class="hint">${act.length >= maxAllowed ? `Tối đa ${maxAllowed} thói quen cùng lúc. Mở thêm khi một thói quen đạt chuỗi 30 ngày.` : `Đang theo dõi ${act.length}/${maxAllowed} thói quen`}</span>
-      ${ed === "new" ? "" : `<button class="btn-o sm" data-act="hbnew" ${act.length >= maxAllowed ? "disabled" : ""}>+ Thêm thói quen</button>`}</div>
+    ${group("neg")}${group("pos")}
   </section>
   ${list.length ? `<section class="panel" style="padding:18px 22px 20px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0;font-size:17px">Thông tin chi tiết</h2>
@@ -951,8 +960,8 @@ function viewProfile() {
     <div style="display:flex;justify-content:space-between;margin-top:18px"><b style="font-size:13px">${btitle}</b><span class="hint">${range === "year" ? "" : `tối đa ${maxN} điểm/ngày`}</span></div>
     ${barsHtml}
     <div style="margin-top:18px"><b style="font-size:13px">Theo từng thói quen</b>
-      ${act.map(h => { const ok = d => (val(d, h.id) || 0) >= 1, m = mDays.reduce((a, d) => a + (val(d, h.id) || 0), 0), last = Array.from({ length: 14 }, (_, i) => val(addDays(td, i - 13), h.id) || 0);
-        return `<div class="hbhr"><span style="font-weight:600">${esc(h.name)}</span><span><b>${m}</b> <small>điểm tháng</small></span><span><b>${hbStreak(ok)}</b> <small>ngày · dài nhất ${hbBest(ok, first)}</small></span><span class="hbsp">${last.map(v => `<i style="height:${4 + v * 6}px;background:${v ? "#0f0f0f" : "#e6e6e6"}"></i>`).join("")}</span></div>`; }).join("")}</div>
+      ${[...act].sort((a, b) => (a.type === "pos") - (b.type === "pos")).map(h => { const ok = d => (val(d, h.id) || 0) >= 1, m = mDays.reduce((a, d) => a + (val(d, h.id) || 0), 0), last = Array.from({ length: 14 }, (_, i) => val(addDays(td, i - 13), h.id) || 0);
+        return `<div class="hbhr"><span style="font-weight:600">${h.type === "pos" ? '<span class="hbtag">tích cực</span>' : ""}${esc(h.name)}</span><span><b>${m}</b> <small>điểm tháng</small></span><span><b>${hbStreak(ok)}</b> <small>ngày · dài nhất ${hbBest(ok, first)}</small></span><span class="hbsp">${last.map(v => `<i style="height:${4 + v * 6}px;background:${v ? "#0f0f0f" : "#e6e6e6"}"></i>`).join("")}</span></div>`; }).join("")}</div>
     <div class="hint" style="margin-top:10px">Chuỗi: số ngày liên tiếp đạt ít nhất 1 điểm. Hôm nay chưa ghi thì chuỗi tính đến hôm qua.</div>
   </section>
   <section class="panel" style="padding:18px 22px 20px">
@@ -967,9 +976,9 @@ function viewProfile() {
     <div class="hbyear">${months.map((v, i) => `<div><div class="hbyb"><i style="height:${v ? Math.max(6, Math.round(v / mmax * 70)) : 4}px;background:${v ? "#ffd23f" : "#ededed"}"></i></div><span>T${i + 1}</span><b>${v || "–"}</b></div>`).join("")}</div>
   </section>
   <section class="panel">
-    <div style="padding:16px 22px 10px"><h2 style="margin:0;font-size:17px">Sửa thói quen</h2><div class="hint" style="margin-top:3px">Mỗi thói quen có 3 mức. Làm được mức nào trước khi thói quen cũ xảy ra thì được bấy nhiêu điểm.</div></div>
-    ${act.map(h => ed === h.id ? form(h) : `<div class="hbli"><div style="min-width:0"><b>${esc(h.name)}</b><div class="hint">${h.levels.map((l, i) => `${i + 1}đ: ${esc(l || "—")}`).join(" · ")}</div></div><button class="cmed" data-act="hbedit" data-id="${h.id}" aria-label="Sửa thói quen" title="Sửa">${I.edit}</button></div>`).join("")}
-    ${stopped.length ? `<div class="hbli" style="background:#fafafa"><span class="hint">Đã ngừng: ${stopped.map(h => `${esc(h.name)} <button class="lnk" data-act="hbresume" data-id="${h.id}" ${act.length >= maxAllowed ? "disabled" : ""}>theo dõi lại</button>`).join(" · ")}</span></div>` : ""}
+    <div style="padding:16px 22px 10px"><h2 style="margin:0;font-size:17px">Sửa thói quen</h2><div class="hint" style="margin-top:3px">Mỗi thói quen có 3 mức, làm được mức nào thì được bấy nhiêu điểm.</div></div>
+    ${[...act].sort((a, b) => (a.type === "pos") - (b.type === "pos")).map(h => ed === h.id ? form(h) : `<div class="hbli"><div style="min-width:0"><b>${h.type === "pos" ? '<span class="hbtag">tích cực</span>' : ""}${esc(h.name)}</b><div class="hint">${h.levels.map((l, i) => `${i + 1}đ: ${esc(l || "—")}`).join(" · ")}</div></div><button class="cmed" data-act="hbedit" data-id="${h.id}" aria-label="Sửa thói quen" title="Sửa">${I.edit}</button></div>`).join("")}
+    ${stopped.length ? `<div class="hbli" style="background:#fafafa"><span class="hint">Đã ngừng: ${stopped.map(h => `${esc(h.name)} <button class="lnk" data-act="hbresume" data-id="${h.id}" ${cnt(h.type) >= maxFor(h.type) ? "disabled" : ""}>theo dõi lại</button>`).join(" · ")}</span></div>` : ""}
   </section>` : ""}
   <section class="panel" style="padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:#6b6b6b">
     <span style="display:flex;align-items:center;gap:8px"><span class="dot"></span>Dropbox đã kết nối · đồng bộ ${S.synced ? esc(when(stamp(S.synced))) : "—"}</span>
@@ -983,7 +992,7 @@ async function hbAction(act, el) {
     case "hbcell": { const v = (hbData().scores[el.dataset.d] || {})[id]; hbSet(el.dataset.d, id, v == null ? 1 : (v + 1) % 4); return; }
     case "hbrange": S.hbRange = el.dataset.r; render(); return;
     case "hbmonth": { const [y, m] = (S.hbMonth || today().slice(0, 7)).split("-").map(Number), d = new Date(y, m - 1 + +el.dataset.m, 1); S.hbMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; render(); return; }
-    case "hbnew": S.hbEdit = "new"; render(); setTimeout(() => $("#hb-name")?.focus(), 0); return;
+    case "hbnew": S.hbEdit = "new"; S.hbNewType = el.dataset.t || "neg"; render(); setTimeout(() => $("#hb-name")?.focus(), 0); return;
     case "hbedit": S.hbEdit = id; S.hbStopAsk = null; render(); return;
     case "hbcancel": S.hbEdit = null; S.hbStopAsk = null; render(); return;
     case "hbsave": {
@@ -993,7 +1002,7 @@ async function hbAction(act, el) {
       el.disabled = true;
       await hbWrite(abs(HABIT_LIST), t => { const l = hbParseList(t);
         if (id) { const x = l.find(z => z.id === id); if (x) Object.assign(x, h); }
-        else { const n = Math.max(0, ...l.map(z => +String(z.id).replace(/\D/g, "") || 0)) + 1; l.push({ ...h, id: "h" + n, start: today(), active: true }); }
+        else { const n = Math.max(0, ...l.map(z => +String(z.id).replace(/\D/g, "") || 0)) + 1; l.push({ ...h, id: "h" + n, start: today(), active: true, type: S.hbNewType || "neg" }); }
         return hbListText(l); });
       S.hbEdit = null; render(); toast("✓ Đã lưu thói quen"); return;
     }
@@ -1646,7 +1655,7 @@ async function mailAction(act, el) {
 }
 
 /* ---------- tự kiểm tra bản mới (trình duyệt hay giữ bản cũ trong bộ nhớ đệm) ---------- */
-const APP_VER = "2026-12-13.3";
+const APP_VER = "2026-12-13.4";
 async function checkUpdate() {
   try {
     const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
