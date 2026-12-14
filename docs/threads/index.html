@@ -537,7 +537,7 @@ function buildItem(kind, e, text) {
       it.parts = chunk(main.replace(/^#\s+.*$/m, "").trim());
     }
   }
-  if (kind === "read") { it.sender = "Andy"; it.folder = "Đọc sách"; it.book = clean(fm.sach); it.parts = [""]; }
+  if (kind === "read") { it.sender = "Andy"; it.folder = "Đọc sách"; it.book = clean(fm.sach); it.parts = chunk(readNotes(fm)); }
   if (kind === "task") { it.sender = "Andy"; it.folder = "Việc cần làm"; it.tasks = parseTasks(main.split(/^## Lý do chưa hoàn thành\s*$/m)[0]); it.reasons = parseReasons(main); it.parts = [""]; }
   return it;
 }
@@ -709,11 +709,12 @@ function postMenu(it) {
 function head(it, i = 0, menu = true) {
   return `<div class="ph"><span class="who">${esc(it.sender)}</span>${it.folder ? `<span class="sep">›</span><span class="fold">${esc(it.folder)}</span>` : ""}<span class="time" title="${esc(it.t)}">${esc(whenShort(it.t, it.showTime))}</span>${i === 0 ? `<span class="badge b-${it.kind}">${esc(badgeOf(it))}</span>` : ""}${menu && i === 0 ? postMenu(it) : ""}</div>`;
 }
-function readHtml(it, full) {
-  const f = it.fm, tot = +f["tong-trang"] || 0, at = +f.trang || 0, pct = tot ? Math.min(100, Math.round(at / tot * 100)) : (+f["tien-do"] || 0), notes = readNotes(f);
+function readHtml(it, i, cnt) {   // phần 1 có chương/trang/tiến độ; ghi chép dài được tách thành chuỗi như Ghi chú
+  const f = it.fm, tot = +f["tong-trang"] || 0, at = +f.trang || 0, pct = tot ? Math.min(100, Math.round(at / tot * 100)) : (+f["tien-do"] || 0), notes = it.parts[i];
+  if (i > 0) return notes ? `<div class="md">${md(notes, cnt)}</div>` : "";
   let h = `<div class="meta">${f.chuong ? `<span>Đang đọc <b style="color:#0f0f0f">${esc(f.chuong)}</b></span>` : ""}${at ? `<span>đến trang <b style="color:#0f0f0f">${esc(at)}</b>${tot ? "/" + esc(tot) : ""}</span>` : ""}</div>`;
   if (pct) h += `<div class="bar"><div style="width:${pct}%"></div></div>`;
-  if (notes) h += `<div class="md">${md(notes)}</div>`;
+  if (notes) h += `<div class="md">${md(notes, cnt)}</div>`;
   return h;
 }
 function tasksHtml(it) {
@@ -722,7 +723,7 @@ function tasksHtml(it) {
 }
 function partHtml(it, i, full) {     // nội dung một phần của bài
   const n = it.parts.length, cnt = n > 1 ? `<span class="cnt">${i + 1}/${n}</span>` : "";
-  if (it.kind === "read") return readHtml(it, full);
+  if (it.kind === "read") return readHtml(it, i, cnt);
   if (it.kind === "task") return tasksHtml(it);
   let h = "";
   if (i === 0 && it.kind === "mail" && it.subject) h += `<div class="subj">${esc(it.subject)}</div>`;
@@ -1686,7 +1687,7 @@ async function mailAction(act, el) {
 }
 
 /* ---------- tự kiểm tra bản mới (trình duyệt hay giữ bản cũ trong bộ nhớ đệm) ---------- */
-const APP_VER = "2026-12-14.3";
+const APP_VER = "2026-12-14.4";
 async function checkUpdate() {
   try {
     const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
