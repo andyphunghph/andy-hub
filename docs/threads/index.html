@@ -1458,7 +1458,7 @@ document.addEventListener("click", async ev => {
       case "ptab": S.ptab = el.dataset.t; render(); break;
       case "open": if (ev.target.closest("a")) return; if (S.view !== "detail") S.prevNav = navKey(); S.prev = S.view === "detail" ? S.prev : S.view; S.detail = S.byPath[p.toLowerCase()]; S.view = "detail"; S.menu = null; render(); window.scrollTo(0, 0); break;
       case "back": S.view = S.view === "detail" ? (S.prev || "feed") : "feed"; S.detail = null; render(); break;
-      case "sync": await sync(); break;
+      case "sync": await sync(); loadArcBooks(true).then(loadCovers); break;
       case "mtab": case "tpnew": case "tpedit": case "tpcancel": case "tpsave": case "tpopen": case "tpcopy": case "tpcopys": case "tpdel":
       case "ctnew": case "ctedit": case "ctcancel": case "ctcopy": case "ctsave": case "ctdel": await mailAction(act, el); break;
       case "hbset": case "hbcell": case "hbrange": case "hbmonth": case "hbnew": case "hbedit": case "hbcancel": case "hbsave": case "hbstop": case "hbresume": await hbAction(act, el); break;
@@ -1686,7 +1686,7 @@ async function mailAction(act, el) {
 }
 
 /* ---------- tự kiểm tra bản mới (trình duyệt hay giữ bản cũ trong bộ nhớ đệm) ---------- */
-const APP_VER = "2026-12-14.2";
+const APP_VER = "2026-12-14.3";
 async function checkUpdate() {
   try {
     const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
