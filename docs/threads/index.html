@@ -124,6 +124,7 @@ main{width:100%;max-width:640px;min-width:0;display:flex;flex-direction:column;a
 .btn-o:disabled{opacity:.4;cursor:default}
 .hbgf{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 22px 14px}
 .hbst.pos{color:#14532d;background:#dcfce7}.hbtag{font-size:10px;font-weight:700;color:#14532d;background:#dcfce7;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.botv{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}.botv code{display:block;margin-top:4px;font-size:13px;word-break:break-all;color:#333}
 .cmed{border:0;background:none;color:#9a9a9a;cursor:pointer;padding:3px 5px;border-radius:6px;display:flex}.cmed:hover{background:#f2f2f2;color:var(--ink)}
 .cmta{width:100%;box-sizing:border-box;border:1px solid var(--line2);border-radius:12px;padding:8px 12px;font:inherit;font-size:15px;line-height:1.45;margin-top:4px;resize:vertical}.cmta:focus{outline:none;border-color:var(--ink)}
 .cmbar{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:6px}.cmbar .hint{margin-right:auto}.act:disabled{opacity:.4;cursor:default}.act.liked{color:var(--heart)}
@@ -748,7 +749,7 @@ function sideL() {
   const item = ([key, label, , , ic]) => `<button class="navi${k === key ? " on" : ""}${["note", "lesson", "read"].includes(key) ? " optional" : ""}" data-act="nav" data-k="${key}" aria-current="${k === key ? "page" : "false"}" aria-label="${label}">${I.nav[ic](k === key)}<span>${label}</span></button>`;
   return `<nav class="side-l" aria-label="Điều hướng chính">
     <div class="brand"><b data-act="nav" data-k="all"><span class="mk"><img src="${LOGO}" alt=""></span><span>andy hub</span></b>
-      <div class="hmenu"><button class="ibtn" data-act="menu" data-p="__app" aria-label="Menu" aria-expanded="${S.menu === "__app"}">${I.burger}</button>${S.menu === "__app" ? `<div class="menu-pop" style="left:0;right:auto"><button data-act="sync">Đồng bộ ngay${S.synced ? ` <span style="color:#999">· ${hm(S.synced)}</span>` : ""}</button><button data-act="aisettings">Cài đặt AI</button><button data-act="changeroot">Đổi thư mục vault</button><button data-act="logout" style="color:#b3261e">Đăng xuất</button><div style="padding:6px 12px 2px;font-size:11px;color:#999">Phiên bản ${APP_VER}</div></div>` : ""}</div></div>
+      <div class="hmenu"><button class="ibtn" data-act="menu" data-p="__app" aria-label="Menu" aria-expanded="${S.menu === "__app"}">${I.burger}</button>${S.menu === "__app" ? `<div class="menu-pop" style="left:0;right:auto"><button data-act="sync">Đồng bộ ngay${S.synced ? ` <span style="color:#999">· ${hm(S.synced)}</span>` : ""}</button><button data-act="botset">Kết nối bot Telegram</button><button data-act="aisettings">Cài đặt AI</button><button data-act="changeroot">Đổi thư mục vault</button><button data-act="logout" style="color:#b3261e">Đăng xuất</button><div style="padding:6px 12px 2px;font-size:11px;color:#999">Phiên bản ${APP_VER}</div></div>` : ""}</div></div>
     ${NAV.map(item).join("")}
     <div class="navsec"><span>Bảng feed khác</span></div>
     ${NAV2.map(item).join("")}
@@ -1475,6 +1476,15 @@ document.addEventListener("click", async ev => {
       case "closecompose": S.compose = null; $(".mask")?.remove(); break;
       case "askai": S.menu = null; render(); if (!botReady(ASK_BOT)) { goAISettings("Dán Groq API key (miễn phí) và bật Groq AI để dùng Hỏi Groq AI."); break; } S.ai = { path: p, mode: "ask" }; renderAI(); setTimeout(() => $("#ai-q")?.focus(), 30); break;
       case "aisettings": goAISettings(); break;
+      case "botset": { S.menu = null; render(); let m = $(".mask"); if (!m) { m = document.createElement("div"); m.className = "mask"; document.body.appendChild(m); }
+        const row = (k, label, v, note) => `<div class="botv"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${k}</b><button class="btn-o sm" data-act="botcopy" data-v="${esc(v)}">Chép</button></div><div class="hint">${label}</div><code>${esc(note ? v.slice(0, 6) + "…" + v.slice(-4) : v)}</code></div>`;
+        m.innerHTML = `<div class="mhead"><button data-act="closebot">Đóng</button><b>Kết nối bot Telegram</b><span style="width:30px"></span></div>
+          <div class="mbox"><div class="mbody" style="display:block"><p style="margin:0 0 12px;font-size:14px;line-height:1.5">Dán 3 giá trị này vào Cloudflare Worker (Settings → Variables and Secrets) để bot Telegram ghi thẳng vào Dropbox.</p>
+          ${row("DBX_KEY", "App key Dropbox · kiểu Text", LS.get("appKey") || "")}${row("DBX_REFRESH", "Refresh token · kiểu Secret, không gửi cho ai", LS.get("refresh") || "", true)}${row("DBX_ROOT", "Thư mục vault · kiểu Text", root())}
+          <div class="hint" style="margin-top:10px">Mã chat Telegram (CHAT_ID) có trong hướng dẫn của Claude.</div></div>
+          <div class="mfoot"><span class="lock">${I.lock}Chỉ hiện trên máy này</span><button class="btn" data-act="closebot">Xong</button></div></div>`; break; }
+      case "botcopy": await copyText(el.dataset.v, "✓ Đã chép"); break;
+      case "closebot": $(".mask")?.remove(); break;
       case "aiq": { const q = $("#ai-q"); if (q) { q.value = el.dataset.q; S.ai.q = el.dataset.q; } await aiSend(); break; }
       case "aisend": await aiSend(); break;
       case "allai": { S.menu = null; const it = S.byPath[p.toLowerCase()]; if (it) await allAI(it); break; }
@@ -1655,7 +1665,7 @@ async function mailAction(act, el) {
 }
 
 /* ---------- tự kiểm tra bản mới (trình duyệt hay giữ bản cũ trong bộ nhớ đệm) ---------- */
-const APP_VER = "2026-12-13.4";
+const APP_VER = "2026-12-14.1";
 async function checkUpdate() {
   try {
     const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
