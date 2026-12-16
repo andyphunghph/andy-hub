@@ -514,9 +514,9 @@ function buildItem(kind, e, text) {
   const { fm, body } = splitFm(text); const { main, cm } = splitComments(body);
   const name = e.name.replace(/\.md$/i, ""), mod = new Date(e.server_modified || Date.now());
   const it = { kind, path: e.path_display, name, fm, main, cm, rev: e.rev, liked: fm.tim === true };
-  if (kind === "mail" || kind === "note") {
+  if (kind === "mail" || kind === "note" || (kind === "read" && (fm["thoi-gian"] || /^\d{4}-\d{2}-\d{2} \d{4}/.test(name)))) {
     it.t = String(fm["thoi-gian"] || name.slice(0, 15).replace(/^(\d{4}-\d{2}-\d{2}) (\d{2})(\d{2}).*/, "$1 $2:$3"));
-    it.showTime = true;
+    it.showTime = true; it.day = it.t.slice(0, 10);
   } else {
     const d = String(fm.ngay || name.slice(0, 10)); const same = ymd(mod) === d;
     it.t = same ? `${d} ${hm(mod)}` : `${d} 00:00`; it.showTime = same; it.day = d;
@@ -667,11 +667,12 @@ function readNotes(f) {   // ghi chép gộp; bài cũ (5 ô riêng) được gh
   return [f["ghi-nho"], f["cau-noi"] ? `“${f["cau-noi"]}”` : "", f["kien-thuc"], f["suy-nghi"], f["cau-hoi"]].map(x => clean(x)).filter(Boolean).join("\n\n");
 }
 function readVal(k, v) { v = v ?? ""; if (k === "tong-trang" || k === "trang") return v === "" ? "" : +v; return k === "ghi-chep" ? String(v).replace(/\r/g, "").trim() : clean(v); }
+const readStart = b => ({ sach: b.name, "tong-trang": b.tot || "", chuong: b.ch || "", trang: b.at || "" });
 function readingBooks() {
   const by = new Map();
   for (const it of S.items.filter(x => x.kind === "read" && x.book)) {
-    const k = norm(it.book), b = by.get(k) || { name: it.book, last: "", at: 0, tot: 0, note: "", ch: "" };
-    if (it.day > b.last) { b.last = it.day; b.ch = clean(it.fm.chuong) || b.ch; if (+it.fm["tong-trang"]) b.tot = +it.fm["tong-trang"]; }
+    const k = norm(it.book), b = by.get(k) || { name: it.book, last: "", lastT: "", at: 0, tot: 0, note: "", ch: "" };
+    if (it.t > b.lastT) { b.lastT = it.t; b.last = it.day; b.ch = clean(it.fm.chuong) || b.ch; if (+it.fm["tong-trang"]) b.tot = +it.fm["tong-trang"]; }
     b.at = Math.max(b.at, +it.fm.trang || 0); if (!b.tot && +it.fm["tong-trang"]) b.tot = +it.fm["tong-trang"];
     by.set(k, b);
   }
@@ -1117,11 +1118,11 @@ function renderCompose() {
       <div class="hint">Gõ lại đúng tên việc cũ để nối chuỗi. Việc chưa tích sẽ tự chuyển sang ngày hôm sau.</div>`;
   }
   const who = c.kind === "mail" ? (c.sender || "?") : "Andy";
-  const title = c.moveFrom ? "Chuyển sang Bài học đang học" : c.edit ? "Sửa bài" : c.kind === "lesson" && c.lk === "daily" ? "Bài học hôm nay" : c.kind === "read" ? "Nhật ký đọc hôm nay" : c.kind === "task" ? "Việc cần làm hôm nay" : "Bài mới";
+  const title = c.moveFrom ? "Chuyển sang Bài học đang học" : c.edit ? "Sửa bài" : c.kind === "lesson" && c.lk === "daily" ? "Bài học hôm nay" : c.kind === "read" ? "Nhật ký đọc mới" : c.kind === "task" ? "Việc cần làm hôm nay" : "Bài mới";
   m.innerHTML = `<div class="mhead"><button data-act="closecompose">Hủy</button><b>${title}</b><span style="width:30px"></span></div>
     <div class="mbox">${c.edit ? "" : `<div class="tabs" role="tablist">${kinds.map(([k, l]) => `<button class="chip${c.kind === k ? " on" : ""}" data-act="kind" data-k="${k}">${l}</button>`).join("")}</div>`}
     <div class="mbody">${avatar(who)}<div class="mcol">${f}${c.err ? `<div class="err">${esc(c.err)}</div>` : ""}</div></div>
-    <div class="mfoot"><span class="lock">${I.lock}Chỉ mình tôi · lưu thành file .md trên Dropbox</span><button class="btn" data-act="post" ${c.busy ? "disabled" : ""}>${c.busy ? "Đang lưu…" : c.edit || c.kind === "read" || c.kind === "task" || (c.kind === "lesson" && c.lk === "daily") ? "Lưu" : "Đăng"}</button></div></div>`;
+    <div class="mfoot"><span class="lock">${I.lock}Chỉ mình tôi · lưu thành file .md trên Dropbox</span><button class="btn" data-act="post" ${c.busy ? "disabled" : ""}>${c.busy ? "Đang lưu…" : c.edit || c.kind === "task" || (c.kind === "lesson" && c.lk === "daily") ? "Lưu" : "Đăng"}</button></div></div>`;
 }
 function grabCompose() {   // giữ lại chữ đang gõ khi đổi tab
   const c = S.compose; if (!c) return; const v = id => { const e = document.getElementById(id); return e ? e.value : undefined; };
@@ -1139,9 +1140,7 @@ async function prefillToday() {   // nạp bài học / nhật ký đọc / vi�
     if (it) { const x = composeFromItem(it); c.daily = x.daily; } else c.daily = {};
   }
   if (c.kind === "read" && !c.read) {
-    const it = S.byPath[abs(`${DIRS.read}/${td}.md`).toLowerCase()];
-    if (it) c.read = { ...it.fm };
-    else { const b = readingBooks()[0]; c.read = b ? { sach: b.name, "tong-trang": b.tot || "" } : {}; }
+    const b = readingBooks()[0]; c.read = b ? readStart(b) : {};   // mỗi lần là một bài mới, chỉ mang theo sách/chương/trang gần nhất
   }
   if (c.kind === "task" && !c.tasks) { const it = todayTask(); c.tasks = it ? it.tasks.map(t => t.text) : carryOver(); }
 }
@@ -1207,10 +1206,10 @@ async function submitCompose() {
       await upload(path, replaceMain(base, dailyLessonMd(c.daily || {}, td), false), rev);
     } else if (c.kind === "read") {
       const r = c.read || {}; if (!clean(r.sach)) throw new Error("Nhập tên sách.");
-      path = abs(`${DIRS.read}/${td}.md`); c.busy = true; renderCompose();
-      let text, rev;
-      try { const cur = await download(path); text = cur.text; rev = cur.rev; }
-      catch (e) { if (e.status !== 409) throw e; text = `---\ncssclasses:\n  - an-page\nloai: doc-sach\nngay: ${td}\n---\n\`\`\`dataviewjs\nawait dv.view("${SYS}/scripts/doc-sach", { mode: "day" })\n\`\`\`\n`; }
+      const now = new Date(), ts = stamp(now); c.busy = true; renderCompose();
+      path = abs(`${DIRS.read}/${ts.replace(/:/, "")} ${safeName(clean(r.sach)).slice(0, 40)}.md`);
+      if (S.byPath[path.toLowerCase()]) path = path.replace(/\.md$/, ` ${String(now.getSeconds()).padStart(2, "0")}.md`);
+      let rev, text = `---\ncssclasses:\n  - an-page\nloai: doc-sach\nngay: ${td}\nthoi-gian: ${ts}\n---\n\`\`\`dataviewjs\nawait dv.view("${SYS}/scripts/doc-sach", { mode: "day" })\n\`\`\`\n`;
       for (const k of READ_KEYS) text = setFm(text, k, readVal(k, r[k] ?? (k === "ghi-chep" ? readNotes(r) : "")));
       for (const k of READ_OLD) if (splitFm(text).fm[k] !== undefined) text = setFm(text, k, "");
       await upload(path, text, rev);
@@ -1491,7 +1490,7 @@ document.addEventListener("click", async ev => {
         if (S.view === "detail") { S.view = S.prev || "feed"; S.detail = null; } render(); toast("Đã xóa"); break;
       }
       case "compose": { const k = el.dataset.k || (S.filter !== "all" && DIRS[S.filter] ? S.filter : "mail"); S.compose = { kind: k, lk: "course" }; await prefillToday(); renderCompose(); setTimeout(() => $(".mask textarea, .mask input")?.focus(), 30); break; }
-      case "readon": { S.compose = { kind: "read", lk: "course" }; await prefillToday(); const b = readingBooks().find(x => norm(x.name) === norm(el.dataset.b)); if (norm(S.compose.read.sach) !== norm(el.dataset.b)) S.compose.read = { sach: el.dataset.b, "tong-trang": b && b.tot ? b.tot : "" }; renderCompose(); setTimeout(() => $("#r-trang")?.focus(), 30); break; }
+      case "readon": { S.compose = { kind: "read", lk: "course" }; await prefillToday(); const b = readingBooks().find(x => norm(x.name) === norm(el.dataset.b)); if (norm(S.compose.read.sach) !== norm(el.dataset.b)) S.compose.read = b ? readStart(b) : { sach: el.dataset.b }; renderCompose(); setTimeout(() => $("#r-trang")?.focus(), 30); break; }
       case "kind": grabCompose(); S.compose.kind = el.dataset.k; S.compose.err = ""; await prefillToday(); renderCompose(); break;
       case "lk": grabCompose(); S.compose.lk = el.dataset.k; await prefillToday(); renderCompose(); break;
       case "closecompose": S.compose = null; $(".mask")?.remove(); break;
@@ -1687,7 +1686,7 @@ async function mailAction(act, el) {
 }
 
 /* ---------- tự kiểm tra bản mới (trình duyệt hay giữ bản cũ trong bộ nhớ đệm) ---------- */
-const APP_VER = "2026-12-14.4";
+const APP_VER = "2026-12-16.1";
 async function checkUpdate() {
   try {
     const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
