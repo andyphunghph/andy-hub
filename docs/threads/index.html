@@ -236,6 +236,24 @@ aside.side{zoom:.9;position:sticky;top:0;align-self:start;padding:14px 28px 20px
 .jnday h2{margin:0;font-size:17px;flex:1}
 .jnstrip{display:flex;gap:5px;align-items:center;margin-top:6px}
 .jnstrip i{width:22px;height:8px;border-radius:4px;background:#ececec;display:block}
+.jnrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line,#e5e5e5);border-radius:14px;background:#fff;padding:10px 14px;margin:8px 0;cursor:pointer;font:inherit;color:inherit}
+.jnrow:hover{background:#fafafa}.jnrow.later{opacity:.55}.jnrow b{font-size:14px;white-space:nowrap}.jnrow svg{margin-left:auto;flex:none;color:#999}
+.jnrow .ok{color:#2e7d32;font-size:12px}
+.jnprev{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:#444}
+.jnpill{font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;color:#222;white-space:nowrap}
+.jnfold{margin-left:auto;font-size:12px}
+.jnft{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:10px}
+.jnft .ok{color:#2e7d32;font-size:13px}
+.jnstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.jnstats div{background:#fafafa;border-radius:12px;padding:10px 12px}.jnstats b{display:block;font-size:20px}.jnstats span{font-size:12px;color:var(--mute,#888)}
+.jnins{font-size:13px;margin:4px 0 10px}
+.jnh3{font-size:14px;margin:16px 0 8px}
+.jngrid{display:grid;gap:3px;align-items:center}
+.jngd{border:0;background:none;text-align:left;font-size:12px;color:#555;cursor:pointer;padding:0;font:inherit;font-size:12px}
+.jnc{height:18px;border-radius:4px;border:1px solid #eee;font-size:10px;text-align:center;line-height:16px;color:#999}
+.jnleg{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:#777;margin-top:8px}.jnleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px;font-style:normal;font-size:9px;line-height:12px;text-align:center}
+.jnent{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #f0f0f0;background:none;padding:10px 0;cursor:pointer;font:inherit;color:inherit}
+.jnmind{font-size:14px;white-space:pre-wrap;margin-top:3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .jnslot{border:1px solid var(--line,#e5e5e5);border-radius:16px;padding:12px 14px;margin:10px 0;background:#fff}
 .jnslot.now{border-color:#0f0f0f;box-shadow:0 0 0 1px #0f0f0f}
 .jnslot.later{opacity:.55}
@@ -789,8 +807,9 @@ function topBar(title, backable) {
 }
 function renderTop() { const t = $(".top .sync"); if (t) t.innerHTML = `<span class="dot ${S.loading ? "busy" : S.error ? "err" : ""}"></span>${S.loading ? "Đang tải…" : S.error ? "Lỗi" : ""}`; }
 function jnGrab(d, h) { const e = $(`#jn-e-${h}`), m = $(`#jn-m-${h}`); if (e) jnDraft(d, h, "emo", e.value); if (m) jnDraft(d, h, "mind", m.value); }
+document.addEventListener("keydown", ev => { const t = ev.target; if (t && t.dataset && t.dataset.jn && ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); $(`[data-act="jnsave"][data-h="${t.dataset.h}"]`)?.click(); } });
 document.addEventListener("input", ev => { const t = ev.target; if (t && t.dataset && t.dataset.jn) jnDraft(S.jnDay || today(), +t.dataset.h, t.dataset.jn, t.value); });
-document.addEventListener("change", async ev => { const t = ev.target; if (t && t.dataset && t.dataset.jn) { const d = S.jnDay || today(), h = +t.dataset.h; jnDraft(d, h, t.dataset.jn, t.value); await jnSave(d, h); if (!typing()) render(); else { const ok = $(`#jn-${h} .jnhd`); if (ok && !ok.querySelector(".ok")) ok.insertAdjacentHTML("beforeend", '<span class="ok">✓ Đã lưu</span>'); } } });
+document.addEventListener("change", async ev => { const t = ev.target; if (t && t.dataset && t.dataset.jn) { const d = S.jnDay || today(), h = +t.dataset.h; jnDraft(d, h, t.dataset.jn, t.value); await jnSave(d, h); if (!typing()) render(); else { const f = $(`#jn-${h} .jnft`); if (f && f.firstElementChild) f.firstElementChild.outerHTML = '<span class="ok">✓ Đã lưu</span>'; } } });
 const typing = () => { const a = document.activeElement; return (a && /^(TEXTAREA|INPUT)$/.test(a.tagName) && a.id !== "q" && a.id !== "q2") || !!($("#cmbox") && $("#cmbox").value.trim()) || !!S.compose || !!S.ai; };
 const FILTERS = [["all", "Tất cả"], ["mail", "Email MIVN"], ["note", "Ghi chú"], ["lesson", "Bài học"], ["read", "Đọc sách"], ["task", "Việc cần làm"]];
 function feedList(list, emptyMsg) { const L = S.limit || 60; return list.length ? list.slice(0, L).map(postHtml).join("") + (list.length > L ? `<div style="padding:14px;text-align:center"><button class="chip" data-act="more">Xem thêm (${list.length - L})</button></div>` : "") : `<div class="empty">${emptyMsg}</div>`; }
@@ -899,28 +918,75 @@ function jnSave(d, h) {
   S.jnSaved = `${d}|${h}`;
   return hbWrite(path, apply, "Không lưu được journal");
 }
+function jnAll() {   // mọi ngày đã ghi: { "YYYY-MM-DD": {slot: {...}} }
+  const dir = abs(JN_DIR).toLowerCase() + "/", out = {};
+  for (const k in cache) { if (!k.startsWith(dir)) continue; const m = k.slice(dir.length).match(/^(\d{4}-\d{2}-\d{2})\.md$/); if (m && cache[k].text) out[m[1]] = jnParse(cache[k].text); }
+  return out;
+}
+const jnHas = x => x && (x.mood || clean(x.emo) || clean(x.mind));
 function viewJournal() {
+  const tab = S.jnTab || "write";
+  const tabs = `<div class="seg" role="tablist" style="margin-bottom:10px">${[["write", "Ghi hôm nay"], ["log", "Nhật ký"]].map(([k, l]) => `<button role="tab" aria-selected="${tab === k}" class="${tab === k ? "on" : ""}" data-act="jntab" data-t="${k}">${l}</button>`).join("")}</div>`;
+  return topBar("Journal") + `<section class="panel"><div style="padding:12px 16px 0">${tabs}</div>${tab === "log" ? jnLogView() : jnWriteView()}</section>`;
+}
+function jnWriteView() {
   const td = today(), d = S.jnDay || td, data = jnData(d), now = d === td ? jnNowSlot(d) : null, slots = jnSlots(d), dt = new Date(d + "T12:00");
-  const filled = slots.filter(h => { const x = data[h]; return x && (x.mood || x.emo || x.mind); }).length;
+  const open = S.jnOpen || {}, filled = slots.filter(h => jnHas(data[h])).length;
   const strip = slots.map(h => { const m = (data[h] || {}).mood; return `<i title="${jnLabel(h)}${m ? " · " + JN_MOODS[m - 1][1] : ""}" style="${m ? "background:" + JN_MOODS[m - 1][2] : ""}"></i>`; }).join("");
   const card = h => {
-    const v = jnSlotVal(d, h), later = !(v.mood || v.emo || v.mind) && (d === td && now !== null && h > now || (d === td && now === null && new Date().getHours() < slots[0])), emos = (v.emo || "").split(/\s*,\s*/).map(norm);
-    return `<div class="jnslot${h === now ? " now" : ""}${later ? " later" : ""}" id="jn-${h}">
-      <div class="jnhd"><b>${jnLabel(h)}</b>${h === now ? '<span class="tag">Bây giờ</span>' : ""}${S.jnSaved === `${d}|${h}` ? '<span class="ok">✓ Đã lưu</span>' : ""}</div>
+    const v = jnSlotVal(d, h), has = jnHas(v), later = !has && (d === td && now !== null && h > now || (d === td && now === null && new Date().getHours() < slots[0]));
+    const saved = S.jnSaved === `${d}|${h}`, isOpen = h === now ? open[`${d}|${h}`] !== false : !!open[`${d}|${h}`];
+    if (!isOpen) {   // thu gọn: một dòng tóm tắt, bấm để mở
+      const mood = v.mood ? `<span class="jnpill" style="background:${JN_MOODS[v.mood - 1][2]}">${JN_MOODS[v.mood - 1][1]}</span>` : "";
+      const prev = [clean(v.emo), clean(String(v.mind || "").split(/\r?\n/)[0])].filter(Boolean).join(" · ");
+      return `<button class="jnrow${later ? " later" : ""}" data-act="jnopen" data-h="${h}" aria-expanded="false"><b>${jnLabel(h)}</b>${mood}<span class="jnprev">${prev ? esc(prev) : `<span class="hint">${later ? "Chưa tới giờ" : "Chưa ghi · bấm để ghi"}</span>`}</span>${saved ? '<span class="ok">✓</span>' : ""}${ph("caret-right", 0, 14)}</button>`;
+    }
+    const emos = (v.emo || "").split(/\s*,\s*/).map(norm);
+    return `<div class="jnslot${h === now ? " now" : ""}" id="jn-${h}">
+      <div class="jnhd"><b>${jnLabel(h)}</b>${h === now ? '<span class="tag">Bây giờ</span>' : ""}<button class="lnk jnfold" data-act="jnclose" data-h="${h}">Thu gọn</button></div>
       <div class="jnmood" role="group" aria-label="Tâm trạng">${JN_MOODS.map(([n, l, c]) => `<button class="${v.mood === n ? "on" : ""}" style="${v.mood === n ? "background:" + c : ""}" data-act="jnmood" data-h="${h}" data-v="${n}" aria-pressed="${v.mood === n}">${l}</button>`).join("")}</div>
       <label for="jn-e-${h}">Cảm xúc</label><input id="jn-e-${h}" data-jn="emo" data-h="${h}" value="${esc(v.emo || "")}" placeholder="vd: lo lắng, hơi mệt, hào hứng">
       <div class="jnchips">${JN_EMO.map(e => `<button class="${emos.includes(norm(e)) ? "on" : ""}" data-act="jnemo" data-h="${h}" data-e="${esc(e)}">${esc(e)}</button>`).join("")}</div>
       <label for="jn-m-${h}">Đang có gì trong đầu?</label><textarea id="jn-m-${h}" data-jn="mind" data-h="${h}" placeholder="Chuyện gì đang xảy ra, mình đang nghĩ gì, điều gì làm mình vướng bận…">${esc(v.mind || "")}</textarea>
+      <div class="jnft">${saved ? '<span class="ok">✓ Đã lưu</span>' : '<span class="hint">Ctrl + Enter để lưu nhanh</span>'}<button class="btn" data-act="jnsave" data-h="${h}">Lưu</button></div>
     </div>`;
   };
-  return topBar("Journal") + `<section class="panel"><div class="todaycard" style="background:#fff">
+  return `<div class="todaycard" style="background:#fff">
     <div class="jnday"><button class="rnd" data-act="jnday" data-n="-1" aria-label="Ngày trước">${ph("caret-left", 0, 16)}</button>
       <h2>${d === td ? "Hôm nay · " : ""}${WD[dt.getDay()]}, ${+d.slice(8)}/${+d.slice(5, 7)}/${d.slice(0, 4)}</h2>
       ${d !== td ? `<button class="btn-o sm" data-act="jnday" data-n="0">Hôm nay</button>` : ""}
       <button class="rnd" data-act="jnday" data-n="1" aria-label="Ngày sau" ${d >= td ? "disabled" : ""}>${ph("caret-right", 0, 16)}</button></div>
-    <span class="hint">Đã ghi ${filled}/${slots.length} khung · tự lưu khi bạn rời ô hoặc chọn tâm trạng</span>
+    <span class="hint">Đã ghi ${filled}/${slots.length} khung</span>
     <div class="jnstrip">${strip}</div></div>
-    ${slots.map(card).join("")}</section>`;
+    <div style="padding:0 16px 12px">${slots.map(card).join("")}</div>`;
+}
+function jnLogView() {
+  const td = today(), all = jnAll(), n = S.jnRange === 30 ? 30 : 7, days = Array.from({ length: n }, (_, i) => addDays(td, -i));
+  const ents = []; for (const d of days) for (const h of JN_SLOTS) { const x = (all[d] || {})[h]; if (jnHas(x)) ents.push({ d, h, ...x }); }
+  const moods = ents.filter(e => e.mood), avg = moods.length ? (moods.reduce((a, e) => a + e.mood, 0) / moods.length) : 0;
+  const daysW = days.filter(d => JN_SLOTS.some(h => jnHas((all[d] || {})[h]))).length;
+  const bySlot = JN_SLOTS.map(h => { const m = moods.filter(e => e.h === h); return { h, n: m.length, avg: m.length ? m.reduce((a, e) => a + e.mood, 0) / m.length : 0 }; }).filter(x => x.n);
+  const lo = bySlot.length > 1 ? bySlot.reduce((a, b) => b.avg < a.avg ? b : a) : null, hi = bySlot.length > 1 ? bySlot.reduce((a, b) => b.avg > a.avg ? b : a) : null;
+  const emoC = {}; for (const e of ents) for (const w of String(e.emo || "").split(/\s*,\s*/).map(x => x.trim().toLowerCase()).filter(Boolean)) emoC[w] = (emoC[w] || 0) + 1;
+  const top = Object.entries(emoC).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const moodName = a => a ? JN_MOODS[Math.min(4, Math.max(0, Math.round(a) - 1))][1] : "—";
+  const grid = `<div class="jngrid" style="grid-template-columns:78px repeat(${JN_SLOTS.length}, 1fr)"><span></span>${JN_SLOTS.map(h => `<span class="hbdn">${String(h).padStart(2, "0")}</span>`).join("")}
+    ${days.map(d => `<button class="jngd" data-act="jngoto" data-d="${d}" title="Mở ngày ${+d.slice(8)}/${+d.slice(5, 7)}">${WD[new Date(d + "T12:00").getDay()].replace("Thứ ", "T").replace("Chủ nhật", "CN")} ${+d.slice(8)}/${+d.slice(5, 7)}</button>${JN_SLOTS.map(h => { const x = (all[d] || {})[h], m = x && x.mood; const off = !jnSlots(d).includes(h);
+      return `<span class="jnc" title="${jnLabel(h)}${m ? " · " + JN_MOODS[m - 1][1] : jnHas(x) ? " · có ghi" : ""}${x && clean(x.emo) ? " · " + esc(x.emo) : ""}" style="background:${off ? "transparent" : m ? JN_MOODS[m - 1][2] : jnHas(x) ? "#f5f5f5" : "#fff"};${off ? "border:0" : ""}">${!m && jnHas(x) ? "•" : ""}</span>`; }).join("")}`).join("")}</div>`;
+  const recent = ents.filter(e => clean(e.mind)).sort((a, b) => b.d.localeCompare(a.d) || b.h - a.h).slice(0, 12);
+  return `<div style="padding:0 16px 16px">
+    <div class="jnlhd"><div class="seg">${[[7, "7 ngày"], [30, "30 ngày"]].map(([k, l]) => `<button class="${n === k ? "on" : ""}" data-act="jnrange" data-r="${k}">${l}</button>`).join("")}</div></div>
+    <div class="jnstats">
+      <div><b>${daysW}/${n}</b><span>ngày có ghi</span></div>
+      <div><b>${ents.length}</b><span>khung đã ghi</span></div>
+      <div><b>${avg ? avg.toFixed(1) : "—"}</b><span>tâm trạng TB · ${moodName(avg)}</span></div>
+    </div>
+    ${lo && hi && lo.h !== hi.h ? `<p class="jnins">Khung thường <b>tốt nhất</b>: ${jnLabel(hi.h)} (${hi.avg.toFixed(1)}) · khung thường <b>thấp nhất</b>: ${jnLabel(lo.h)} (${lo.avg.toFixed(1)})</p>` : `<p class="jnins hint">Ghi tâm trạng thêm vài ngày để thấy khung giờ nào bạn thường tốt nhất và thấp nhất.</p>`}
+    <h3 class="jnh3">Bản đồ tâm trạng</h3>${grid}
+    <div class="jnleg">${JN_MOODS.map(([, l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join("")}<span><i style="background:#f5f5f5">•</i>Chỉ có ghi chép</span></div>
+    <h3 class="jnh3">Cảm xúc hay gặp</h3>${top.length ? `<div class="jnchips">${top.map(([w, c]) => `<button class="on" disabled>${esc(w)} · ${c}</button>`).join("")}</div>` : '<p class="hint">Chưa có cảm xúc nào được ghi.</p>'}
+    <h3 class="jnh3">Ghi chép gần đây</h3>${recent.length ? recent.map(e => `<button class="jnent" data-act="jngoto" data-d="${e.d}" data-h="${e.h}"><div class="hint">${WD[new Date(e.d + "T12:00").getDay()]}, ${+e.d.slice(8)}/${+e.d.slice(5, 7)} · ${jnLabel(e.h)}${e.mood ? ` · <span class="jnpill" style="background:${JN_MOODS[e.mood - 1][2]}">${JN_MOODS[e.mood - 1][1]}</span>` : ""}${clean(e.emo) ? " · " + esc(e.emo) : ""}</div><div class="jnmind">${esc(e.mind)}</div></button>`).join("") : '<p class="hint">Chưa có ghi chép nào trong khoảng này.</p>'}
+  </div>`;
 }
 const HABIT_DIR = "00 Andy/Thói quen", HABIT_LIST = HABIT_DIR + "/Danh sách.md", HB_MAX = 3;
 const HB_COLORS = ["#f1f1f1", "#fff0b0", "#ffd23f", "#c98f00"];
@@ -1547,6 +1613,12 @@ document.addEventListener("click", async ev => {
       case "sync": await sync(); loadArcBooks(true).then(loadCovers); break;
       case "mtab": case "tpnew": case "tpedit": case "tpcancel": case "tpsave": case "tpopen": case "tpcopy": case "tpcopys": case "tpdel":
       case "ctnew": case "ctedit": case "ctcancel": case "ctcopy": case "ctsave": case "ctdel": await mailAction(act, el); break;
+      case "jntab": S.jnTab = el.dataset.t; render(); window.scrollTo(0, 0); break;
+      case "jnrange": S.jnRange = +el.dataset.r; render(); break;
+      case "jngoto": { S.jnTab = "write"; S.jnDay = el.dataset.d; S.jnSaved = ""; if (el.dataset.h) (S.jnOpen ||= {})[`${el.dataset.d}|${el.dataset.h}`] = true; render(); window.scrollTo(0, 0); if (el.dataset.h) setTimeout(() => $(`#jn-${el.dataset.h}`)?.scrollIntoView({ block: "center" }), 30); break; }
+      case "jnopen": { const d = S.jnDay || today(), h = el.dataset.h; (S.jnOpen ||= {})[`${d}|${h}`] = true; render(); setTimeout(() => $(`#jn-m-${h}`)?.focus(), 30); break; }
+      case "jnclose": { const d = S.jnDay || today(), h = +el.dataset.h; jnGrab(d, h); (S.jnOpen ||= {})[`${d}|${h}`] = false; render(); break; }
+      case "jnsave": { const d = S.jnDay || today(), h = +el.dataset.h; jnGrab(d, h); await jnSave(d, h); render(); toast("✓ Đã lưu journal " + jnLabel(h)); break; }
       case "jnday": { const n = +el.dataset.n; S.jnDay = n ? addDays(S.jnDay || today(), n) : today(); if (S.jnDay > today()) S.jnDay = today(); S.jnSaved = ""; render(); break; }
       case "jnmood": { const d = S.jnDay || today(), h = +el.dataset.h, v = +el.dataset.v; jnGrab(d, h); jnDraft(d, h, "mood", jnSlotVal(d, h).mood === v ? 0 : v); render(); await jnSave(d, h); render(); break; }
       case "jnemo": { const d = S.jnDay || today(), h = +el.dataset.h; jnGrab(d, h); const cur = (jnSlotVal(d, h).emo || "").split(/\s*,\s*/).filter(Boolean), e = el.dataset.e, i = cur.findIndex(x => norm(x) === norm(e));
@@ -1776,7 +1848,7 @@ async function mailAction(act, el) {
 }
 
 /* ---------- tự kiểm tra bản mới (trình duyệt hay giữ bản cũ trong bộ nhớ đệm) ---------- */
-const APP_VER = "2026-12-22.2";
+const APP_VER = "2026-12-22.3";
 async function checkUpdate() {
   try {
     const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
