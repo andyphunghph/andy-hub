@@ -855,13 +855,14 @@ function viewDetail() {
     <div class="reply">${avatar("Andy", "s")}<label class="field" style="flex:1">${it.kind === "mail" ? "Trả lời, FWD hoặc việc cần làm" : it.kind === "note" ? "Viết tiếp ý tưởng" : "Ghi thêm"}<textarea id="cmbox" rows="2" placeholder="Viết bình luận…  (Enter gửi · Shift+Enter xuống dòng)"></textarea></label><button class="btn" data-act="comment" style="margin-top:20px">Gửi</button></div>` : ""}</section>`;
 }
 /* ---------- Thói quen: điểm 0–3 mỗi ngày, chuỗi, bảng tháng, cả năm ---------- */
-// ===== Journal: mỗi ngày 7 khung 2 tiếng (08–22), ghi tâm trạng, cảm xúc, điều đang diễn ra trong đầu =====
-const JN_DIR = "00 Andy/Journal", JN_SLOTS = [8, 10, 12, 14, 16, 18, 20];
+// ===== Journal: mỗi ngày các khung 2 tiếng (06–22 từ 23/12/2026, trước đó 08–22), ghi tâm trạng, cảm xúc, điều đang diễn ra trong đầu =====
+const JN_DIR = "00 Andy/Journal", JN_SLOTS = [6, 8, 10, 12, 14, 16, 18, 20], JN_EARLY_FROM = "2026-12-23";   // khung 06–08 có từ 23/12/2026
+const jnSlots = d => d >= JN_EARLY_FROM ? JN_SLOTS : JN_SLOTS.slice(1);
 const JN_MOODS = [[1, "Rất tệ", "#f4b4b4"], [2, "Tệ", "#f9d4b0"], [3, "Bình thường", "#ececec"], [4, "Tốt", "#cfe8c7"], [5, "Rất tốt", "#9fd69a"]];
 const JN_EMO = ["vui", "bình tĩnh", "hào hứng", "biết ơn", "tự tin", "mệt", "lo lắng", "căng thẳng", "bực bội", "buồn", "chán", "phân tâm"];
 const jnLabel = h => `${String(h).padStart(2, "0")}:00 – ${String(h + 2).padStart(2, "0")}:00`;
 const jnPath = d => abs(`${JN_DIR}/${d}.md`);
-function jnNowSlot() { const n = new Date(), h = n.getHours(); return h >= 8 && h < 22 ? JN_SLOTS[Math.floor((h - 8) / 2)] : null; }
+function jnNowSlot(d) { const h = new Date().getHours(), sl = jnSlots(d); return sl.find(x => h >= x && h < x + 2) ?? null; }
 function jnParse(text) {   // "## 08:00 – 10:00" / "**Tâm trạng:** 4/5 · Tốt" / "**Cảm xúc:** …" / phần còn lại = trong đầu
   const out = {}; if (!text) return out;
   const parts = splitFm(text).body.split(/^## (\d{2}):00.*$/m);
@@ -875,7 +876,7 @@ function jnParse(text) {   // "## 08:00 – 10:00" / "**Tâm trạng:** 4/5 · T
 function jnText(d, data) {
   const dt = new Date(d + "T12:00");
   let t = `---\nloai: journal\nngay: ${d}\n---\n# Journal · ${WD[dt.getDay()]}, ${+d.slice(8)}/${+d.slice(5, 7)}/${d.slice(0, 4)}\n`;
-  for (const h of JN_SLOTS) {
+  for (const h of JN_SLOTS) {   // giữ cả khung cũ nếu có dữ liệu
     const x = data[h]; if (!x || !(x.mood || clean(x.emo) || clean(x.mind))) continue;
     t += `\n## ${jnLabel(h)}\n`;
     if (x.mood) t += `**Tâm trạng:** ${x.mood}/5 · ${JN_MOODS[x.mood - 1][1]}\n`;
@@ -899,11 +900,11 @@ function jnSave(d, h) {
   return hbWrite(path, apply, "Không lưu được journal");
 }
 function viewJournal() {
-  const td = today(), d = S.jnDay || td, data = jnData(d), now = d === td ? jnNowSlot() : null, dt = new Date(d + "T12:00");
-  const filled = JN_SLOTS.filter(h => { const x = data[h]; return x && (x.mood || x.emo || x.mind); }).length;
-  const strip = JN_SLOTS.map(h => { const m = (data[h] || {}).mood; return `<i title="${jnLabel(h)}${m ? " · " + JN_MOODS[m - 1][1] : ""}" style="${m ? "background:" + JN_MOODS[m - 1][2] : ""}"></i>`; }).join("");
+  const td = today(), d = S.jnDay || td, data = jnData(d), now = d === td ? jnNowSlot(d) : null, slots = jnSlots(d), dt = new Date(d + "T12:00");
+  const filled = slots.filter(h => { const x = data[h]; return x && (x.mood || x.emo || x.mind); }).length;
+  const strip = slots.map(h => { const m = (data[h] || {}).mood; return `<i title="${jnLabel(h)}${m ? " · " + JN_MOODS[m - 1][1] : ""}" style="${m ? "background:" + JN_MOODS[m - 1][2] : ""}"></i>`; }).join("");
   const card = h => {
-    const v = jnSlotVal(d, h), later = !(v.mood || v.emo || v.mind) && (d === td && now !== null && h > now || (d === td && now === null && new Date().getHours() < 8)), emos = (v.emo || "").split(/\s*,\s*/).map(norm);
+    const v = jnSlotVal(d, h), later = !(v.mood || v.emo || v.mind) && (d === td && now !== null && h > now || (d === td && now === null && new Date().getHours() < slots[0])), emos = (v.emo || "").split(/\s*,\s*/).map(norm);
     return `<div class="jnslot${h === now ? " now" : ""}${later ? " later" : ""}" id="jn-${h}">
       <div class="jnhd"><b>${jnLabel(h)}</b>${h === now ? '<span class="tag">Bây giờ</span>' : ""}${S.jnSaved === `${d}|${h}` ? '<span class="ok">✓ Đã lưu</span>' : ""}</div>
       <div class="jnmood" role="group" aria-label="Tâm trạng">${JN_MOODS.map(([n, l, c]) => `<button class="${v.mood === n ? "on" : ""}" style="${v.mood === n ? "background:" + c : ""}" data-act="jnmood" data-h="${h}" data-v="${n}" aria-pressed="${v.mood === n}">${l}</button>`).join("")}</div>
@@ -917,9 +918,9 @@ function viewJournal() {
       <h2>${d === td ? "Hôm nay · " : ""}${WD[dt.getDay()]}, ${+d.slice(8)}/${+d.slice(5, 7)}/${d.slice(0, 4)}</h2>
       ${d !== td ? `<button class="btn-o sm" data-act="jnday" data-n="0">Hôm nay</button>` : ""}
       <button class="rnd" data-act="jnday" data-n="1" aria-label="Ngày sau" ${d >= td ? "disabled" : ""}>${ph("caret-right", 0, 16)}</button></div>
-    <span class="hint">Đã ghi ${filled}/7 khung · tự lưu khi bạn rời ô hoặc chọn tâm trạng</span>
+    <span class="hint">Đã ghi ${filled}/${slots.length} khung · tự lưu khi bạn rời ô hoặc chọn tâm trạng</span>
     <div class="jnstrip">${strip}</div></div>
-    ${JN_SLOTS.map(card).join("")}</section>`;
+    ${slots.map(card).join("")}</section>`;
 }
 const HABIT_DIR = "00 Andy/Thói quen", HABIT_LIST = HABIT_DIR + "/Danh sách.md", HB_MAX = 3;
 const HB_COLORS = ["#f1f1f1", "#fff0b0", "#ffd23f", "#c98f00"];
@@ -1775,7 +1776,7 @@ async function mailAction(act, el) {
 }
 
 /* ---------- tự kiểm tra bản mới (trình duyệt hay giữ bản cũ trong bộ nhớ đệm) ---------- */
-const APP_VER = "2026-12-22.1";
+const APP_VER = "2026-12-22.2";
 async function checkUpdate() {
   try {
     const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
