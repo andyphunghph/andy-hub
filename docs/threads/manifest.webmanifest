@@ -1,0 +1,23 @@
+{
+  "name": "Andy hub",
+  "short_name": "Andy hub",
+  "description": "Ghi chú, journal, thói quen và việc cần làm của Andy",
+  "id": "/andy-hub/threads/",
+  "start_url": "/andy-hub/threads/?app=1",
+  "scope": "/andy-hub/threads/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "vi",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Journal", "url": "/andy-hub/threads/?app=1&open=journal", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Việc cần làm", "url": "/andy-hub/threads/?app=1&open=tasks", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}
